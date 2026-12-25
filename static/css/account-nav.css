@@ -40,6 +40,7 @@
 
 #account-email {
   display: inline-block;
+  transform: translateY(4px);
   max-width: min(72vw, 34em);
   overflow: hidden;
   text-overflow: ellipsis;
