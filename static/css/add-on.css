@@ -57,7 +57,7 @@
   --text-color: white;
   --secondairy-text: #a4a5b8;
   --primary-color: hsl(0, 0%, 100%);
-  --accent-color: #0071ff;
+  --accent-color: #1a73e8;
 }
 
 .darkmode_button {
@@ -99,7 +99,7 @@
 }
 
 #theme-switch:hover {
-  color: #2eb8ac;
+  color: #1a73e8;
 }
 
 #theme-switch svg {
@@ -108,7 +108,7 @@
 }
 
 #theme-switch:hover svg {
-  fill: #2eb8ac !important;
+  fill: #1a73e8 !important;
   filter: none !important;
 }
 
@@ -174,8 +174,8 @@
 
 .theme-option:hover,
 .theme-option.theme-option-active {
-  background: rgba(46, 184, 172, 0.15);
-  color: #2eb8ac;
+  background: rgba(26, 115, 232, 0.15);
+  color: #1a73e8;
 }
 
 .theme-option i {
@@ -260,9 +260,9 @@ p.copyright {
 
 #telegram-btn:hover,
 #back-to-top:hover {
-  background-color: #2eb8ac;
+  background-color: #1a73e8;
   color: #fff !important;
-  border-color: #2eb8ac;
+  border-color: #1a73e8;
   transform: none !important;
 }
 
@@ -451,8 +451,8 @@ p.copyright {
 
 .service-button-primary:hover,
 .service-button-primary:focus {
-  background: #2eb8ac;
-  border-color: #2eb8ac;
+  background: #1a73e8;
+  border-color: #1a73e8;
   color: #fff !important;
 }
 
@@ -470,8 +470,8 @@ p.copyright {
 
 .service-button-secondary:hover,
 .service-button-secondary:focus {
-  background: #2eb8ac;
-  border-color: #2eb8ac;
+  background: #1a73e8;
+  border-color: #1a73e8;
   color: #fff !important;
 }
 
@@ -483,8 +483,8 @@ p.copyright {
 
 .darkmode .service-button-primary:hover,
 .darkmode .service-button-primary:focus {
-  background: #2eb8ac;
-  border-color: #2eb8ac;
+  background: #1a73e8;
+  border-color: #1a73e8;
   color: #fff !important;
 }
 
@@ -496,8 +496,8 @@ p.copyright {
 
 .darkmode .service-button-secondary:hover,
 .darkmode .service-button-secondary:focus {
-  background: #2eb8ac;
-  border-color: #2eb8ac;
+  background: #1a73e8;
+  border-color: #1a73e8;
   color: #fff !important;
 }
 
@@ -537,7 +537,7 @@ p.copyright {
 }
 
 .services-index a:hover {
-  color: #2eb8ac;
+  color: #1a73e8;
 }
 
 .services-index .service-name {
@@ -554,8 +554,8 @@ p.copyright {
 }
 
 .service-badge {
-  background: rgba(46, 184, 172, 0.15);
-  color: #1f8f86;
+  background: rgba(26, 115, 232, 0.15);
+  color: #1765cc;
   display: inline-block;
   font-family: "Raleway", Helvetica, sans-serif;
   font-size: 0.7em;
@@ -568,8 +568,8 @@ p.copyright {
 }
 
 .darkmode .service-badge {
-  background: rgba(46, 184, 172, 0.22);
-  color: #5ad4ca;
+  background: rgba(26, 115, 232, 0.22);
+  color: #8ab4f8;
 }
 
 .service-content h2,
