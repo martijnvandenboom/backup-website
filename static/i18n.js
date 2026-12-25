@@ -310,6 +310,9 @@ export function applyI18n() {
   document.documentElement.lang = language;
   for (const element of document.querySelectorAll("[data-i18n]")) {
     element.textContent = t(element.dataset.i18n);
+    if (element.dataset.i18n === "common.home" && element instanceof HTMLAnchorElement) {
+      element.href = homePath();
+    }
   }
   for (const element of document.querySelectorAll("[data-i18n-aria-label]")) {
     element.setAttribute("aria-label", t(element.dataset.i18nAriaLabel));
