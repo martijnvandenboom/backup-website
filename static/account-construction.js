@@ -42,7 +42,13 @@ const copy = {
   },
 };
 
-const language = document.documentElement.lang.toLowerCase().startsWith("nl") ? "nl" : "en";
+const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
+const documentLanguage = document.documentElement.lang.toLowerCase().startsWith("nl") ? "nl" : "en";
+const language = requestedLanguage === "nl" || requestedLanguage === "en" ? requestedLanguage : documentLanguage;
+const homeLink = document.querySelector("#conversation-home-link");
+homeLink.href = language === "en" ? "/en/" : "/";
+document.cookie = "vdb-language=" + language + "; Path=/; Max-Age=31536000; SameSite=Lax";
+try { localStorage.setItem("vdb-language", language); } catch {}
 const text = copy[language];
 document.title = language === "nl"
   ? "Een gesprek over wat je nodig hebt · vandenboom.icu"
