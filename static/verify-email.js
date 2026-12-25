@@ -6,7 +6,6 @@ if (!token) message.textContent = t("verify.missing");
 else {
   try {
     const response = await fetch(`/api/auth/verify-email?token=${encodeURIComponent(token)}`);
-    const result = await response.json();
-    message.textContent = (result.verified ? t("verify.complete") : t("verify.failed"));
+    message.textContent = response.ok ? t("verify.complete") : t("verify.failed");
   } catch { message.textContent = t("verify.offline"); }
 }
