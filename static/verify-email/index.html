@@ -1,19 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="nl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Cache-Control" content="no-store">
-  <title>Verify email · vandenboom.icu</title>
+  <title data-i18n="verify.title">E-mailadres verifiëren · vandenboom.icu</title>
   <link rel="stylesheet" href="/auth.css">
 </head>
 <body>
   <main class="auth">
-    <a href="/">← vandenboom.icu</a>
-    <h1>Verify your email</h1>
-    <p>Open the verification link in the email from Firebase, then sign in.</p>
-    <p><a href="/login/">Continue to sign in</a></p>
+    <a href="/" data-i18n="common.home">← vandenboom.icu</a>
+    <h1 data-i18n="verify.heading">Verifieer je e-mailadres</h1>
+    <p data-i18n="verify.info">Open de verificatielink in de e-mail van Firebase en log daarna in.</p>
+    <p><a href="/login/" data-i18n="verify.continue">Doorgaan naar inloggen</a></p>
+    <p id="message" role="status" aria-live="polite"></p>
   </main>
+  <script type="module" src="/verify-email.js"></script>
 </body>
 </html>
