@@ -2,7 +2,7 @@
 title: "A conversation about what you need"
 layout: "construction"
 translationKey: "account-construction"
-_build:
+build:
   list: never
   render: always
 ---
