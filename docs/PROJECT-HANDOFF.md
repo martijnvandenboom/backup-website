@@ -1,77 +1,72 @@
-# vandenboom.icu account system — project handoff
+# vandenboom.icu — project handoff
 
 **Last updated:** 2026-12-25  
 **Repository:** martijnvandenboom/backup-website  
 **Working branch:** feature/user-accounts-auth  
 **Production branch:** main  
-**Status:** Preview-only development; Production must remain untouched until explicit approval.
+**Status:** Firebase migration selected; implementation not started. Preview-only.  
+**Architecture source of truth:** [FIREBASE-MIGRATION-ARCHITECTURE.md](FIREBASE-MIGRATION-ARCHITECTURE.md)
 
 ## Objective
 
-Implement secure user registration, login, email verification, and account profile functionality for vandenboom.icu. The public website is built with Hugo and hosted on Cloudflare Pages. Authentication-related API endpoints use Cloudflare Pages Functions and Cloudflare D1.
+Build secure user registration, login, email verification, password reset, and account/profile functionality for vandenboom.icu. The site uses Hugo on Cloudflare Pages, Pages Functions for backend APIs, and Cloudflare D1 for application data.
 
-The immediate work is to get Preview registration working safely. Do not treat the feature as production-ready.
+The user explicitly selected **Firebase Authentication** as the identity/password provider. Firebase becomes the sole authority for registration, login, passwords, email verification, password reset, and email changes. Cloudflare D1 remains the application profile/roles/status store. Do not continue the earlier Brevo-first or custom PBKDF2 implementation plan.
 
 ## Environment
 
-- Cloudflare Pages project: backup-website
-- Project ID: b37e60f7-3838-4c71-8c01-4f66b8b96e35
-- Cloudflare account ID: d85f8728d48d2b58d1e4df83d905577d
+- Website: https://vandenboom.icu
 - GitHub repository: martijnvandenboom/backup-website
-- Production branch: main
-- Preview branch: feature/user-accounts-auth
-- Canonical site: https://vandenboom.icu
+- Cloudflare Pages project: backup-website
+- Cloudflare Pages project ID: b37e60f7-3838-4c71-8c01-4f66b8b96e35
+- Cloudflare account ID: d85f8728d48d2b58d1e4df83d905577d
 - Pages project hostname: backup-website.pages.dev
-- Hugo build command: hugo --gc --minify --enableGitInfo -b $CF_PAGES_URL
-- Build output directory: public
+- Production branch: main
+- Working branch: feature/user-accounts-auth
+- Hugo build command: `hugo --gc --minify --enableGitInfo -b $CF_PAGES_URL`
+- Build output: `public`
 - Hugo version: 0.164.0
 - Compatibility date: 2026-07-20
+- Preview D1: `vandenboom-icu-preview`, UUID `a5b44d6f-b585-45d1-8ae3-04b9e7f8a543`
+- Production D1: `vandenboom-icu`, UUID `1bbd85a3-e994-4e9f-bfec-05d34a9743ce`
 
-### Preview deployment at last verification
+The last known Preview deployment was `https://1ac540d7.backup-website.pages.dev`; this is historical. Check latest branch head and deployment before testing. The last known Production state had no auth migrations applied; verify before relying on this.
 
-- Deployment ID: 1ac540d7-ed66-4759-9557-f14f7a890b17
-- Preview URL: https://1ac540d7.backup-website.pages.dev
-- Registration page: https://1ac540d7.backup-website.pages.dev/register/
-- Branch: feature/user-accounts-auth
-- Commit: 7d1ed281076f3edab45a7f0fa346e388a1542b58
-- Deployment stages completed successfully.
-- User tested registration; request failed with HTTP 500 at diagnostic stage password-hash-pbkdf2-derive.
+## Current repository state
 
-Deployment details can change after this handoff. Check the latest branch commit and latest Preview deployment before testing.
+The branch contains a custom auth implementation (PBKDF2, D1 sessions/cookies, custom email tokens, SimpleWebAuthn endpoints) and related Hugo pages. A prior Preview registration test failed at `password-hash-pbkdf2-derive`. That defect belongs to the old custom password flow and is no longer the target architecture. Do not spend time trying to fix the PBKDF2 path unless needed for a safe transition/rollback.
 
-## Current architecture and data
+Existing PBKDF2 hashes use PBKDF2-SHA-256, 600,000 rounds, 16-byte salt, and 256-bit output. Firebase's documented PBKDF2_SHA256 import configuration supports at most 120,000 rounds, so the existing hashes cannot be imported directly with matching parameters. Verify whether any real accounts exist before migration. Never export plaintext passwords or weaken the hash. For real accounts, plan a controlled reset/re-enrollment or another validated migration strategy.
 
-- Hugo provides the website pages.
-- Cloudflare Pages Functions provide authentication endpoints.
-- Cloudflare D1 stores account, session, verification-token, and rate-limit records.
-- Preview D1 database: vandenboom-icu-preview
-- Preview D1 UUID: a5b44d6f-b585-45d1-8ae3-04b9e7f8a543
-- Production D1 database: vandenboom-icu
-- Production D1 UUID: 1bbd85a3-e994-4e9f-bfec-05d34a9743ce
-- Production D1 has had no migrations applied according to the last known state.
+Existing custom passkey endpoints are coupled to the old D1 session model. Keep passkeys dormant during the initial Firebase migration and design their integration separately.
 
-Cloudflare Email Sending was initially configured, but the decision is now to try Brevo for transactional email first. Supabase Auth was discussed as a possible alternative for managed password authentication, but no migration decision has been made.
+## Target architecture summary
+
+- Browser: Firebase Web SDK for registration/login/logout/email actions; ID token sent as Bearer token.
+- Pages Functions: verify Firebase ID token signature/claims (e.g. maintained `jose` library); derive UID/email from verified claims; enforce verified email and D1 status/role.
+- D1: add unique `firebase_uid`; retain internal profile ID, profile fields, application status, role, audit data.
+- Firebase: password, identity, email verification/reset, refresh tokens.
+- Start with Firebase Spark; no Brevo required for initial built-in emails.
+- No service-account private key should be committed or stored in Pages for ordinary public-key ID-token verification.
+
+Read the architecture document for exact claims, flows, schema approach, security requirements, phases, and acceptance criteria.
 
 ## Non-negotiable working rules
 
-1. Make changes only on feature/user-accounts-auth.
-2. Do not merge, deploy, or change main or Production without the user's explicit approval.
-3. Test on Preview before considering any production release.
-4. Never request API keys, passwords, tokens, or other secrets in chat.
-5. Never put passwords, verification tokens, session tokens, or API keys in URLs.
-6. Do not log credentials, email addresses, tokens, authorization headers, or request bodies.
-7. Do not tell the user that registration is production-ready until the security gaps and end-to-end tests are complete.
-8. The user is working from an iPad in this workflow; prefer connected GitHub/Cloudflare integrations and dashboard instructions over terminal commands.
-9. Before editing a file, fetch its latest contents and SHA from the working branch. Preserve any concurrent changes.
+1. Make changes only on `feature/user-accounts-auth`.
+2. Do not merge, deploy, or change `main` or Production without explicit user approval.
+3. Test on Preview first.
+4. Keep initial spend at zero; use free tiers unless the user approves otherwise.
+5. Never request API keys, passwords, tokens, service-account JSON, or private keys in chat.
+6. Never log passwords, tokens, authorization headers, cookies, action codes, or sensitive request bodies.
+7. Before editing a file, fetch its latest contents and SHA from the working branch. Preserve concurrent changes.
+8. User is often working from an iPad; prefer connected GitHub/Cloudflare integrations and dashboard steps over terminal commands.
+9. Do not claim production readiness until security and end-to-end acceptance checks pass.
 
-## Immediate next actions
+## Next action
 
-See NEXT-SESSION-CHECKLIST.md for the ordered plan.
+Create Firebase project `vandenboom-icu-auth` on Spark, register a Web app, enable Email/Password, configure email templates, and add `vandenboom.icu` plus a stable Preview hostname as authorized domains. Do not add a changing hashed Pages deployment URL as the only Preview domain. After setup, confirm the non-secret Firebase project ID and public Web app configuration, then start implementation from the architecture plan.
 
-## Important current facts
+## Session start checklist
 
-- The registration form now explicitly uses POST and the JavaScript sends JSON.
-- The previous password-in-URL incident was caused by frontend JavaScript failing before form handlers were installed, allowing the browser's default GET submission. The form hardening was committed, but credentials previously exposed in a URL should be considered compromised and changed anywhere reused.
-- The current observed registration failure is during Web Crypto PBKDF2 derivation, after key import. This is separate from email delivery.
-- Brevo has been accepted as the next email provider to try, but the user has not yet confirmed account creation or domain authentication.
-- Email verification currently places the token in a query parameter and consumes it through GET. This is a known security issue that remains to be fixed.
+See [NEXT-SESSION-CHECKLIST.md](NEXT-SESSION-CHECKLIST.md).
