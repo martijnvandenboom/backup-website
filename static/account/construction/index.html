@@ -7,9 +7,25 @@
   <meta http-equiv="Cache-Control" content="no-store">
   <title>Een gesprek over wat je nodig hebt · vandenboom.icu</title>
   <link rel="stylesheet" href="/auth.css">
+  <link rel="stylesheet" href="/css/account-nav.css">
   <link rel="stylesheet" href="/css/conversation-landing.css">
 </head>
 <body>
+  <div id="account-bar" aria-label="Accountstatus" aria-live="polite">
+    <span id="account-signed-out"><a href="/login/">Inloggen</a><span aria-hidden="true"> / </span><a href="/register/">Registreren</a></span>
+    <a id="account-email" href="/account/" hidden></a>
+    <div id="account-menu-wrap" hidden>
+      <a href="#account-menu" class="account-menu-toggle" role="button" aria-label="Accountmenu openen" aria-haspopup="true" aria-expanded="false" aria-controls="account-menu" title="Accountmenu">
+        <i class="fas fa-ellipsis-h" aria-hidden="true"></i>
+      </a>
+      <nav id="account-menu" class="menu" aria-label="Accountmenu">
+        <a href="/account/">Account</a>
+        <a href="/account/settings/">Profiel</a>
+        <a href="/account/construction/">Constructie</a>
+        <button id="account-menu-logout" type="button">Uitloggen</button>
+      </nav>
+    </div>
+  </div>
   <p id="conversation-access-status" class="conversation-access-status" role="status" aria-live="polite">Je account wordt gecontroleerd…</p>
   <main id="service-conversation" class="auth conversation-landing" hidden>
     <nav class="conversation-language" aria-label="Taal">
@@ -36,5 +52,6 @@
     <a id="conversation-account-link" class="conversation-account-link" href="/account/">Terug naar je account</a>
   </main>
   <script type="module" src="/account-construction.js"></script>
+  <script type="module" src="/site-account.js"></script>
 </body>
 </html>
