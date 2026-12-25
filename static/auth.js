@@ -9,7 +9,11 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 const message = document.querySelector("#message");
-const show = (text) => { if (message) message.textContent = text; };
+const show = (text, isError = false) => {
+  if (!message) return;
+  message.textContent = text;
+  message.classList.toggle("auth-error-message", isError);
+};
 
 function authError(error) {
   switch (error?.code) {
@@ -57,13 +61,13 @@ async function finishSignIn(user) {
     await signOut(auth);
     show(verificationSent
       ? "We sent a verification email. Open it, confirm your address, then sign in again."
-      : "Your email is not verified yet, and we couldn’t send a verification email. Try signing in again shortly to request another.");
+      : "Your email is not verified yet, and we couldn’t send a verification email. Try signing in again shortly to request another.", true);
     return;
   }
   const profile = await syncProfile(user);
   if (profile.status !== "active") {
     await signOut(auth);
-    show("Your application profile is not active.");
+    show("Your application profile is not active.", true);
     return;
   }
   location.assign("/");
@@ -150,7 +154,7 @@ document.querySelector("#login-form")?.addEventListener("submit", async (event) 
     );
     await finishSignIn(credential.user);
   } catch (error) {
-    show(error instanceof Error && error.message.startsWith("Verify") ? error.message : authError(error));
+    show(error instanceof Error && error.message.startsWith("Verify") ? error.message : authError(error), true);
   } finally {
     if (submit) submit.disabled = false;
   }
@@ -164,7 +168,7 @@ document.querySelector("#google-signin-button")?.addEventListener("click", async
     const credential = await signInWithPopup(auth, new GoogleAuthProvider());
     await finishSignIn(credential.user);
   } catch (error) {
-    show(error instanceof Error && !error.message.includes("Firebase") ? error.message : authError(error));
+    show(error instanceof Error && !error.message.includes("Firebase") ? error.message : authError(error), true);
   } finally {
     button.disabled = false;
   }
