@@ -48,6 +48,17 @@ export const onRequestGet: PagesFunction<AuthEnv> = async ({ request, env }) => 
     await saveChallenge(env,options.challenge,user.id,"registration");
     return json(options);
   }
+  return json({error:"Unknown passkey action"},404);
+};
+
+export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) => {
+  if (request.headers.get("Origin") !== (env.AUTH_ORIGIN ?? new URL(request.url).origin)) return json({error:"Invalid request origin"},403);
+  const url = new URL(request.url);
+  const action = url.searchParams.get("action");
+  const config = rp(request,env);
+  let body: any;
+  try { body = await request.json(); } catch { return json({error:"Invalid request"},400); }
+
   if (action === "authentication-options") {
     let body: {email?:unknown};
     try { body = await request.json(); } catch { return json({error:"Invalid request"},400); }
@@ -63,21 +74,9 @@ export const onRequestGet: PagesFunction<AuthEnv> = async ({ request, env }) => 
     await saveChallenge(env,options.challenge,user.id,"authentication");
     return json(options);
   }
-  return json({error:"Unknown passkey action"},404);
-};
-
-export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) => {
-  if (request.headers.get("Origin") !== (env.AUTH_ORIGIN ?? new URL(request.url).origin)) return json({error:"Invalid request origin"},403);
-  const url = new URL(request.url);
-  const action = url.searchParams.get("action");
-  const config = rp(request,env);
-  let body: any;
-  try { body = await request.json(); } catch { return json({error:"Invalid request"},400); }
-
   if (action === "registration-verify") {
     const user = await getSessionUser(request,env);
     if (!user) return json({error:"Authentication required"},401);
-    const challenge = body?.response?.response?.clientDataJSON ? undefined : undefined;
     const clientData = body?.response?.response?.clientDataJSON;
     if (typeof clientData !== "string") return json({error:"Invalid passkey response"},400);
     const decoded = Uint8Array.from(atob(clientData.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
