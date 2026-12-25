@@ -16,7 +16,27 @@ const code = params.get("oobCode");
 // Remove the one-time action code from the visible address bar immediately.
 history.replaceState(null, "", location.pathname);
 
-const showSignIn = () => { link.hidden = false; };
+const showSignIn = () => {
+  link.hidden = false;
+  if (mode !== "verifyEmail") return;
+
+  let secondsRemaining = 5;
+  const updateCountdown = () => {
+    status.textContent = `Your email address is confirmed. Redirecting to sign in in ${secondsRemaining} seconds.`;
+  };
+  updateCountdown();
+
+  const countdown = window.setInterval(() => {
+    secondsRemaining -= 1;
+    if (secondsRemaining <= 0) {
+      window.clearInterval(countdown);
+      return;
+    }
+    updateCountdown();
+  }, 1000);
+
+  window.setTimeout(() => window.location.assign(link.href), 5000);
+};
 const fail = (text) => {
   heading.textContent = "This link can’t be used";
   status.textContent = text;
