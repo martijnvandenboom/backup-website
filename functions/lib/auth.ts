@@ -34,9 +34,11 @@ export async function sha256(value: string): Promise<string> {
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-export async function hashPassword(password: string): Promise<string> {
+export async function hashPassword(password: string, onStage?: (stage: string) => void): Promise<string> {
   const salt = crypto.getRandomValues(new Uint8Array(16));
+  onStage?.("password-hash-import-key");
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+  onStage?.("password-hash-pbkdf2-derive");
   const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: 600_000 }, key, 256);
   const hex = (v: Uint8Array) => Array.from(v, (b) => b.toString(16).padStart(2, "0")).join("");
   return `pbkdf2-sha256$600000$${hex(salt)}$${hex(new Uint8Array(bits))}`;
