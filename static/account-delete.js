@@ -1,4 +1,5 @@
 import { auth } from "/firebase-auth.js";
+import { homePath, t } from "/i18n.js";
 import {
   deleteUser,
   EmailAuthProvider,
@@ -28,15 +29,15 @@ function friendlyError(error) {
   switch (error?.code) {
     case "auth/wrong-password":
     case "auth/invalid-credential":
-      return "The password could not be confirmed. Check it and try again.";
+      return t("delete.wrongPassword");
     case "auth/popup-blocked":
-      return "Your browser blocked the Google sign-in window. Allow popups and try again.";
+      return t("delete.popupBlocked");
     case "auth/popup-closed-by-user":
-      return "Google confirmation was cancelled.";
+      return t("delete.popupCancelled");
     case "auth/requires-recent-login":
-      return "Please sign in again, then return to this page and retry.";
+      return t("delete.recentLogin");
     default:
-      return "We couldn’t delete your account. Please try again.";
+      return t("delete.genericError");
   }
 }
 
@@ -47,7 +48,7 @@ async function deleteAccount(provider) {
     return;
   }
   if (String(confirmationInput?.value || "").trim() !== "DELETE") {
-    showStatus("Type DELETE exactly to confirm account removal.");
+    showStatus(t("delete.typeConfirm"));
     confirmationInput?.focus();
     return;
   }
@@ -61,7 +62,7 @@ async function deleteAccount(provider) {
     if (provider === "password") {
       const password = String(passwordInput?.value || "");
       if (!user.email || !password) {
-        showStatus("Enter your current password to continue.");
+        showStatus(t("delete.enterPassword"));
         passwordInput?.focus();
         return;
       }
@@ -90,7 +91,7 @@ async function deleteAccount(provider) {
       try { result = await response?.json(); } catch {}
       showStatus(typeof result.error === "string"
         ? result.error
-        : "We couldn’t remove your account data. Your Firebase sign-in is still intact; please try again.");
+        : t("delete.dataFailed"));
       return;
     }
 
@@ -99,10 +100,10 @@ async function deleteAccount(provider) {
     await deleteUser(user);
 
     showStatus("Your account has been deleted. Returning to vandenboom.icu…");
-    window.setTimeout(() => window.location.assign("/"), 900);
+    window.setTimeout(() => window.location.assign(homePath()), 900);
   } catch (error) {
     showStatus(profileRemoved
-      ? "Your vandenboom.icu profile data was removed, but Firebase could not finish deleting the sign-in. Sign in again and retry account deletion; the cleanup can be safely repeated."
+      ? t("delete.cleanupFailed")
       : friendlyError(error));
   } finally {
     if (deleteButton) deleteButton.disabled = false;
@@ -123,7 +124,7 @@ onAuthStateChanged(auth, async (user) => {
   if (deleteButton) deleteButton.hidden = !hasPassword;
   if (googleButton) googleButton.hidden = !hasGoogle;
   if (!hasPassword && !hasGoogle) {
-    showStatus("This sign-in method cannot be confirmed here. Sign out and sign in again before retrying.");
+    showStatus(t("delete.unsupported"));
   } else {
     showStatus("");
   }
