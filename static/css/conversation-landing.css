@@ -1,7 +1,8 @@
 body.conversation-landing-body {
-  display: block;
+  display: grid;
   min-height: 100vh;
-  margin: 5.85em 0 0;
+  margin: 0;
+  align-items: center;
   padding: 0;
   background: Canvas;
   color: CanvasText;
