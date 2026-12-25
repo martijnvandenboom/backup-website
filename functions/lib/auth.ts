@@ -1,10 +1,20 @@
 export interface AuthEnv {
   DB: D1Database;
-  EMAIL?: { send(message: { from: string; to: string; subject: string; text: string; html: string }): Promise<{ messageId?: string }> };
+  EMAIL_API_TOKEN?: string;
   AUTH_FROM?: string;
   AUTH_ORIGIN?: string;
   AUTH_RP_ID?: string;
   AUTH_RP_NAME?: string;
+}
+
+export async function sendTransactionalEmail(env: AuthEnv, to: string, subject: string, textBody: string, htmlBody: string): Promise<void> {
+  if (!env.EMAIL_API_TOKEN || !env.AUTH_FROM) throw new Error("Email delivery is not configured");
+  const response = await fetch("https://api.cloudflare.com/client/v4/accounts/d85f8728d48d2b58d1e4df83d905577d/email/sending/send", {
+    method: "POST",
+    headers: { "Authorization": `Bearer ${env.EMAIL_API_TOKEN}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: env.AUTH_FROM, to, subject, text: textBody, html: htmlBody }),
+  });
+  if (!response.ok) throw new Error("Email delivery failed");
 }
 
 export const SESSION_COOKIE = "__Host-vdb_session";
