@@ -1,55 +1,87 @@
+import { auth } from "/firebase-auth.js";
+import {
+  createUserWithEmailAndPassword,
+  GoogleAuthProvider,
+  sendEmailVerification,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  signOut,
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
 const message = document.querySelector("#message");
 const show = (text) => { if (message) message.textContent = text; };
 
-async function postJson(url, payload) {
-  let response;
-  try {
-    response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(payload),
-      credentials: "same-origin",
-      cache: "no-store",
-    });
-  } catch {
-    throw new Error("Network request failed. Check your connection, then try again.");
+function authError(error) {
+  switch (error?.code) {
+    case "auth/email-already-in-use":
+      return "An account already exists for that email. Sign in or reset its password.";
+    case "auth/invalid-email":
+      return "Enter a valid email address.";
+    case "auth/invalid-credential":
+    case "auth/user-not-found":
+    case "auth/wrong-password":
+      return "Email or password is incorrect.";
+    case "auth/weak-password":
+      return "Choose a stronger password.";
+    case "auth/too-many-requests":
+      return "Too many attempts. Wait a little and try again.";
+    case "auth/popup-blocked":
+      return "Your browser blocked the Google sign-in window. Allow popups and try again.";
+    default:
+      return "Unable to complete sign-in right now. Please try again.";
   }
+}
 
-  const contentType = response.headers.get("content-type") || "";
-  if (!contentType.toLowerCase().includes("application/json")) {
-    throw new Error(`Server returned HTTP ${response.status} with an unexpected response type.`);
-  }
-
-  let result;
-  try {
-    result = await response.json();
-  } catch {
-    throw new Error(`Server returned HTTP ${response.status}, but its response was not valid JSON.`);
-  }
-
-  if (!response.ok) {
-    const detail = typeof result.error === "string" ? result.error : "The request was rejected.";
-    const diagnostic = typeof result.diagnostic === "string" ? ` | Stage: ${result.diagnostic}` : "";
-    const requestId = typeof result.requestId === "string" ? ` | ID: ${result.requestId}` : "";
-    throw new Error(`HTTP ${response.status}: ${detail}${diagnostic}${requestId}`);
-  }
+async function syncProfile(user) {
+  const token = await user.getIdToken();
+  const response = await fetch("/api/auth/profile", {
+    method: "POST",
+    headers: { "Authorization": `Bearer ${token}`, "Accept": "application/json" },
+    credentials: "same-origin",
+    cache: "no-store",
+  });
+  let result = {};
+  try { result = await response.json(); } catch {}
+  if (!response.ok) throw new Error(typeof result.error === "string" ? result.error : "Unable to load your application profile.");
   return result;
+}
+
+async function finishSignIn(user) {
+  if (!user.emailVerified) {
+    try { await sendEmailVerification(user); } catch {}
+    try { await syncProfile(user); } catch {}
+    await signOut(auth);
+    show("Verify your email using the Firebase link we sent, then sign in again.");
+    return;
+  }
+  const profile = await syncProfile(user);
+  if (profile.status !== "active") {
+    await signOut(auth);
+    show("Your application profile is not active.");
+    return;
+  }
+  location.assign("/account/");
 }
 
 document.querySelector("#register-form")?.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const form = new FormData(event.currentTarget);
-  const submit = event.currentTarget.querySelector('button[type="submit"]');
+  const form = event.currentTarget;
+  const values = new FormData(form);
+  const submit = form.querySelector('button[type="submit"]');
   if (submit) submit.disabled = true;
-  show("Step 1/2: Sending registration request securely…");
+  show("Creating account…");
   try {
-    const result = await postJson("/api/auth/register", {
-      email: form.get("email"),
-      password: form.get("password"),
-    });
-    show(result.message ?? "Registration could not be completed.");
+    const credential = await createUserWithEmailAndPassword(
+      auth,
+      String(values.get("email") ?? "").trim(),
+      String(values.get("password") ?? "")
+    );
+    await sendEmailVerification(credential.user);
+    await syncProfile(credential.user);
+    await signOut(auth);
+    show("Account created. Open the Firebase verification email, then sign in.");
   } catch (error) {
-    show(error.message ?? "Registration failed.");
+    show(authError(error));
   } finally {
     if (submit) submit.disabled = false;
   }
@@ -57,37 +89,35 @@ document.querySelector("#register-form")?.addEventListener("submit", async (even
 
 document.querySelector("#login-form")?.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const form = new FormData(event.currentTarget);
-  const submit = event.currentTarget.querySelector('button[type="submit"]');
+  const form = event.currentTarget;
+  const values = new FormData(form);
+  const submit = form.querySelector('button[type="submit"]');
   if (submit) submit.disabled = true;
   show("Signing in…");
   try {
-    await postJson("/api/auth/login", {
-      email: form.get("email"),
-      password: form.get("password"),
-    });
-    location.assign("/account/");
+    const credential = await signInWithEmailAndPassword(
+      auth,
+      String(values.get("email") ?? "").trim(),
+      String(values.get("password") ?? "")
+    );
+    await finishSignIn(credential.user);
   } catch (error) {
-    show(error.message ?? "Sign-in failed.");
+    show(error instanceof Error && error.message.startsWith("Verify") ? error.message : authError(error));
   } finally {
     if (submit) submit.disabled = false;
   }
 });
 
-document.querySelector("#passkey-button")?.addEventListener("click", async () => {
-  const emailInput = document.querySelector('#login-form input[name="email"]');
-  const email = emailInput?.value.trim() ?? "";
-  if (!email) { show("Enter your email address first."); return; }
-  show("Waiting for your passkey…");
+document.querySelector("#google-signin-button")?.addEventListener("click", async (event) => {
+  const button = event.currentTarget;
+  button.disabled = true;
+  show("Opening Google sign-in…");
   try {
-    // Load the passkey library only when the user explicitly chooses passkey sign-in.
-    // A CDN failure must never prevent password-form handlers from being installed.
-    const { startAuthentication } = await import("https://esm.sh/@simplewebauthn/browser@14.2.1");
-    const options = await postJson("/api/auth/passkeys?action=authentication-options", { email });
-    const credential = await startAuthentication({ optionsJSON: options });
-    await postJson("/api/auth/passkeys?action=authentication-verify", { response: credential });
-    location.assign("/account/");
+    const credential = await signInWithPopup(auth, new GoogleAuthProvider());
+    await finishSignIn(credential.user);
   } catch (error) {
-    show(error.message ?? "Passkey sign-in failed.");
+    show(error instanceof Error && !error.message.includes("Firebase") ? error.message : authError(error));
+  } finally {
+    button.disabled = false;
   }
 });
