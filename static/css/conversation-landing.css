@@ -70,3 +70,19 @@
     margin-top: 1.5rem !important;
   }
 }
+
+.conversation-access-status {
+  width: min(100%, 640px);
+  padding: 24px;
+  text-align: center;
+}
+
+.conversation-greeting {
+  margin: 1.8rem 0 0.4rem !important;
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+
+.conversation-kicker {
+  margin-top: 0.35rem !important;
+}
