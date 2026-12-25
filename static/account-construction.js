@@ -93,6 +93,7 @@ function setLanguage(nextLanguage, updateUrl = true) {
     else button.removeAttribute("aria-current");
   }
   renderGreeting();
+  document.dispatchEvent(new CustomEvent("site-language-change", { detail: { language } }));
   if (updateUrl) {
     const url = new URL(window.location.href);
     url.searchParams.set("lang", language);
