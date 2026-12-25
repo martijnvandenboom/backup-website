@@ -11,6 +11,21 @@ const menuToggle = document.querySelector(".account-menu-toggle");
 const menu = document.querySelector("#account-menu");
 const logoutButton = document.querySelector("#account-menu-logout");
 
+function rememberCurrentLanguage() {
+  const language = document.documentElement.lang.toLowerCase().startsWith("nl") ? "nl" : "en";
+  document.cookie = `vdb-language=${language}; Path=/; Max-Age=31536000; SameSite=Lax`;
+  try { localStorage.setItem("vdb-language", language); } catch {}
+}
+
+rememberCurrentLanguage();
+document.querySelectorAll("#lang-menu a[lang]").forEach((link) => {
+  link.addEventListener("click", () => {
+    const language = link.lang.toLowerCase().startsWith("nl") ? "nl" : "en";
+    document.cookie = `vdb-language=${language}; Path=/; Max-Age=31536000; SameSite=Lax`;
+    try { localStorage.setItem("vdb-language", language); } catch {}
+  });
+});
+
 const accountCopy = {
   nl: {
     status: "Accountstatus",
