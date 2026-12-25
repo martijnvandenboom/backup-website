@@ -11,6 +11,57 @@ const menuToggle = document.querySelector(".account-menu-toggle");
 const menu = document.querySelector("#account-menu");
 const logoutButton = document.querySelector("#account-menu-logout");
 
+const accountCopy = {
+  nl: {
+    status: "Accountstatus",
+    login: "Inloggen",
+    register: "Registreren",
+    openMenu: "Accountmenu openen",
+    menu: "Accountmenu",
+    items: ["Account", "Profiel", "Constructie"],
+    logout: "Uitloggen",
+    logoutError: "Uitloggen mislukt. Probeer het opnieuw",
+  },
+  en: {
+    status: "Account status",
+    login: "Login",
+    register: "Register",
+    openMenu: "Open account menu",
+    menu: "Account menu",
+    items: ["Account", "Profile", "Construction"],
+    logout: "Log out",
+    logoutError: "Could not log out. Try again",
+  },
+};
+
+function applyAccountLanguage() {
+  const language = document.documentElement.lang.toLowerCase().startsWith("nl") ? "nl" : "en";
+  const text = accountCopy[language];
+  const bar = document.querySelector("#account-bar");
+  if (bar) bar.setAttribute("aria-label", text.status);
+  if (signedOut) {
+    const links = signedOut.querySelectorAll("a");
+    if (links[0]) links[0].textContent = text.login;
+    if (links[1]) links[1].textContent = text.register;
+  }
+  if (menuToggle) {
+    menuToggle.setAttribute("aria-label", text.openMenu);
+    menuToggle.title = text.menu;
+  }
+  if (menu) {
+    menu.setAttribute("aria-label", text.menu);
+    const links = menu.querySelectorAll("a");
+    text.items.forEach((label, index) => {
+      if (links[index]) links[index].textContent = label;
+    });
+  }
+  if (logoutButton) logoutButton.textContent = text.logout;
+  if (logoutButton && !logoutButton.disabled) logoutButton.dataset.logoutError = text.logoutError;
+}
+
+applyAccountLanguage();
+document.addEventListener("site-language-change", applyAccountLanguage);
+
 function resetAccountMenu() {
   menu?.classList.remove("active");
   menuToggle?.setAttribute("aria-expanded", "false");
@@ -51,7 +102,7 @@ logoutButton?.addEventListener("click", async () => {
     window.location.assign("/");
   } catch {
     logoutButton.disabled = false;
-    logoutButton.textContent = "Could not log out. Try again";
+    logoutButton.textContent = logoutButton.dataset.logoutError || "Could not log out. Try again";
   }
 });
 
