@@ -11,6 +11,7 @@
 - Web app ID: `1:354105323540:web:c8c50c1fa9d29b1ca23701`.
 - Email/Password and Google sign-in providers are enabled.
 - Authorized domains include `vandenboom.icu` and the stable Preview alias `feature-user-accounts-auth.backup-website.pages.dev`, along with Firebase defaults.
+- Cloudflare Pages Preview and Production both have `FIREBASE_PROJECT_ID=vandenboom-icu`.
 - Public Web SDK configuration is in `static/firebase-config.js`; Analytics is not linked.
 
 ## Current decision
@@ -79,6 +80,7 @@ The current SimpleWebAuthn implementation is coupled to custom D1 sessions. Leav
 - [x] Firebase project configured: `vandenboom-icu` on Spark.
 - [x] Firebase Web app registered and public client configuration recorded in `static/firebase-config.js`.
 - [x] Email/Password and Google providers enabled; production and stable Preview domains authorized.
+- [x] `FIREBASE_PROJECT_ID=vandenboom-icu` added to Cloudflare Pages Preview and Production.
 - [ ] Firebase ID-token verifier implemented in Pages Functions.
 - [ ] D1 `firebase_uid` migration applied to Preview only.
 - [ ] Profile provisioning and status/role enforcement implemented.
