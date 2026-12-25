@@ -99,8 +99,8 @@ function showRegistrationComplete(email, verificationSent) {
   const statusTarget = document.querySelector("#registration-status");
   if (statusTarget) {
     statusTarget.textContent = verificationSent
-      ? "You’ll receive a verification email from Firebase at this address. Open it and follow the verification link to confirm your email, then return to vandenboom.icu and sign in. If it doesn’t arrive, check your spam or junk folder."
-      : "Your account was created, but Firebase couldn’t send the verification email just now. Sign in to vandenboom.icu and try requesting verification again.";
+      ? "Firebase accepted a request to send a verification email to this address. This confirms the request, not delivery. Look for a message from noreply@vandenboom-icu.firebaseapp.com in your inbox or junk folder. If it does not arrive, continue to sign in with this email and password; Firebase will try to send another verification email."
+      : "Your Firebase account was created, but Firebase could not confirm the verification email request. Continue to sign in with this email and password to try requesting verification again.";
   }
   document.querySelector("#registration-success").hidden = false;
 }
