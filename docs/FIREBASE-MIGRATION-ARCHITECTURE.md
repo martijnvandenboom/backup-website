@@ -156,7 +156,7 @@ The existing Firebase project is configured for this website:
 - Authorized domains include `vandenboom.icu` and `feature-user-accounts-auth.backup-website.pages.dev`, plus Firebase defaults.
 - Analytics is not linked.
 - Public Web SDK configuration is recorded in `static/firebase-config.js`.
-- Cloudflare Pages Preview does not yet have a `FIREBASE_PROJECT_ID` environment variable.
+- Cloudflare Pages Preview and Production have `FIREBASE_PROJECT_ID=vandenboom-icu`.
 
 Email template settings have not been reviewed. Do not commit service-account credentials or private keys.
 
@@ -188,8 +188,8 @@ Firebase built-in emails avoid needing Brevo for the initial release. If custom 
 - Password reset works end-to-end.
 - Logout clears Firebase client state and protected calls fail after token expiry/sign-out.
 - No passwords, ID tokens, refresh tokens, action codes, or API secrets are logged.
-- Production D1, secrets, Pages configuration, and `main` remain untouched.
+- Production D1 and authentication flows remain untouched; only the Firebase project ID environment variable has been added in Production. `main` remains untouched.
 
 ## Next action
 
-Set `FIREBASE_PROJECT_ID=vandenboom-icu` in the Cloudflare Pages Preview environment, then implement ID-token verification and D1 profile mapping on Preview. Do not change Production or `main`.
+Implement ID-token verification and D1 profile mapping on Preview. The Firebase project ID is configured in both Cloudflare Pages environments; avoid other Production changes until Preview is validated.
