@@ -1,51 +1,26 @@
-body.account-construction-page {
-  margin-top: 5.85em;
+body.conversation-landing-body {
+  display: block;
+  min-height: 100vh;
+  margin: 5.85em 0 0;
+  padding: 0;
+  background: Canvas;
+  color: CanvasText;
 }
 
-body.account-construction-page #account-bar {
-  top: 3.5rem;
+body.conversation-landing-body #site-main {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(24px, 5vw, 48px) 20px;
 }
 
 .auth.conversation-landing {
-  position: relative;
-  width: min(100%, 640px);
+  align-self: flex-start;
+  width: min(100%, 720px);
+  margin: 0 auto;
   padding: clamp(24px, 5vw, 48px);
-}
-
-.conversation-language {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.3rem;
-  margin: -0.5rem 0 0.75rem;
-}
-
-.conversation-language button {
-  min-width: 2.75rem;
-  padding: 0.35rem 0.5rem;
-  border: 0;
-  border-radius: 0.4rem;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  cursor: pointer;
-}
-
-.conversation-language button:hover,
-.conversation-language button:focus-visible {
-  color: hsl(214, 82%, 51%);
-}
-
-.conversation-language button[aria-pressed="true"] {
-  color: hsl(214, 82%, 51%);
-  background: color-mix(in srgb, hsl(214, 82%, 51%) 10%, transparent);
-}
-
-.conversation-language button:focus-visible {
-  outline: 2px solid hsl(214, 82%, 51%);
-  outline-offset: 2px;
 }
 
 .conversation-home-link,
@@ -100,18 +75,9 @@ body.account-construction-page #account-bar {
   text-align: center;
 }
 
-@media (max-width: 480px) {
-  .auth.conversation-landing {
-    padding: 24px;
-  }
-
-  .conversation-kicker {
-    margin-top: 1.5rem !important;
-  }
-}
-
 .conversation-access-status {
   width: min(100%, 640px);
+  margin: 0 auto;
   padding: 24px;
   text-align: center;
 }
@@ -122,6 +88,16 @@ body.account-construction-page #account-bar {
   font-weight: 650;
 }
 
-.conversation-kicker {
-  margin-top: 0.35rem !important;
+@media (max-width: 480px) {
+  body.conversation-landing-body #site-main {
+    padding: 20px 12px;
+  }
+
+  .auth.conversation-landing {
+    padding: 24px;
+  }
+
+  .conversation-kicker {
+    margin-top: 1.5rem !important;
+  }
 }
