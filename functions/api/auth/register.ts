@@ -59,7 +59,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
     if (existing) return json({ ok: true, message: "If this address can be registered, a verification email will be sent.", requestId }, 202);
 
     mark("password-hash");
-    const passwordHash = await hashPassword(password);
+    const passwordHash = await hashPassword(password, (substage) => mark(substage));
     complete();
 
     mark("verification-token-generation");
