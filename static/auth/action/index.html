@@ -1,24 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="nl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Cache-Control" content="no-store">
-  <title>Account verification · vandenboom.icu</title>
+  <title data-i18n="action.title">Accountverificatie · vandenboom.icu</title>
   <link rel="stylesheet" href="/auth.css">
 </head>
 <body>
   <main class="auth">
-    <a href="/">← vandenboom.icu</a>
-    <h1 id="action-heading">Confirming your email</h1>
-    <p id="action-status" role="status" aria-live="polite">Please wait while we confirm your email address.</p>
+    <a href="/" data-i18n="common.home">← vandenboom.icu</a>
+    <h1 id="action-heading" data-i18n="action.heading">Je e-mailadres bevestigen</h1>
+    <p id="action-status" role="status" aria-live="polite" data-i18n="action.wait">Even geduld terwijl we je e-mailadres bevestigen.</p>
     <form id="reset-form" hidden>
-      <label>New password<input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
-      <p class="hint">Use at least 12 characters.</p>
-      <button type="submit">Update password</button>
+      <label><span data-i18n="action.password">Nieuw wachtwoord</span><input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+      <p class="hint" data-i18n="action.hint">Gebruik minimaal 12 tekens.</p>
+      <button type="submit" data-i18n="action.update">Wachtwoord bijwerken</button>
     </form>
-    <a id="action-link" class="button-link" href="/login/" hidden>Continue to sign in</a>
+    <a id="action-link" class="button-link" href="/login/" hidden data-i18n="action.continue">Doorgaan naar inloggen</a>
   </main>
   <script type="module" src="/auth-action.js"></script>
 </body>
