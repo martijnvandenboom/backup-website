@@ -78,3 +78,72 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
     return json({ error: "Unable to synchronize the application profile" }, 409);
   }
 };
+
+
+const EDITABLE_PROFILE_FIELDS: Record<string, { column: string; maxLength: number }> = {
+  displayName: { column: "display_name", maxLength: 100 },
+  firstName: { column: "first_name", maxLength: 100 },
+  lastName: { column: "last_name", maxLength: 100 },
+  phone: { column: "phone", maxLength: 40 },
+  country: { column: "country", maxLength: 100 },
+};
+
+export const onRequestPatch: PagesFunction<AuthEnv> = async ({ request, env }) => {
+  if (!sameOrigin(request)) return json({ error: "Invalid request origin" }, 403);
+
+  let identity;
+  try {
+    identity = await verifiedFirebaseIdentity(request, env);
+  } catch {
+    return json({ error: "Authentication service is not configured" }, 503);
+  }
+  if (!identity) return json({ error: "Authentication required" }, 401);
+  if (!identity.emailVerified) return json({ error: "A verified email address is required" }, 403);
+
+  let payload: unknown;
+  try {
+    payload = await request.json();
+  } catch {
+    return json({ error: "Invalid profile settings" }, 400);
+  }
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+    return json({ error: "Invalid profile settings" }, 400);
+  }
+
+  const entries = Object.entries(payload as Record<string, unknown>);
+  if (entries.length === 0) return json({ error: "No profile settings were provided" }, 400);
+
+  const updates: string[] = [];
+  const values: Array<string | null> = [];
+  for (const [key, rawValue] of entries) {
+    if (!Object.prototype.hasOwnProperty.call(EDITABLE_PROFILE_FIELDS, key)) {
+      return json({ error: "Unsupported profile setting" }, 400);
+    }
+    const field = EDITABLE_PROFILE_FIELDS[key];
+    if (rawValue !== null && typeof rawValue !== "string") {
+      return json({ error: "Profile settings must be text" }, 400);
+    }
+    const value = typeof rawValue === "string" ? rawValue.trim() : null;
+    if (value !== null && value.length > field.maxLength) {
+      return json({ error: "A profile setting is too long" }, 400);
+    }
+    updates.push(field.column + "=?");
+    values.push(value || null);
+  }
+
+  try {
+    const profile = await env.DB.prepare(
+      "SELECT status FROM users WHERE firebase_uid=? LIMIT 1"
+    ).bind(identity.uid).first<{ status: string }>();
+    if (!profile) return json({ error: "Account profile not found" }, 404);
+    if (profile.status !== "active") return json({ error: "This account is not active" }, 403);
+
+    const now = Math.floor(Date.now() / 1000);
+    await env.DB.prepare(
+      "UPDATE users SET " + updates.join(",") + ",updated_at=? WHERE firebase_uid=?"
+    ).bind(...values, now, identity.uid).run();
+    return json({ ok: true });
+  } catch {
+    return json({ error: "Unable to update profile settings" }, 503);
+  }
+};
