@@ -283,6 +283,8 @@ export function rememberLanguage(language) {
 }
 
 function getLanguage() {
+  const urlLanguage = new URLSearchParams(location.search).get("lang");
+  if (urlLanguage === "nl" || urlLanguage === "en") return urlLanguage;
   const cookieLanguage = readCookie("vdb-language");
   if (cookieLanguage === "nl" || cookieLanguage === "en") return cookieLanguage;
   try {
@@ -306,12 +308,17 @@ export function homePath() {
   return language === "en" ? "/en/" : "/";
 }
 
+export function loginPath() {
+  return `/login/?lang=${language}`;
+}
+
 export function applyI18n() {
   document.documentElement.lang = language;
   for (const element of document.querySelectorAll("[data-i18n]")) {
     element.textContent = t(element.dataset.i18n);
-    if (element.dataset.i18n === "common.home" && element instanceof HTMLAnchorElement) {
-      element.href = homePath();
+    if (element instanceof HTMLAnchorElement) {
+      if (element.dataset.i18n === "common.home") element.href = homePath();
+      if (element.getAttribute("href") === "/login/") element.href = loginPath();
     }
   }
   for (const element of document.querySelectorAll("[data-i18n-aria-label]")) {
