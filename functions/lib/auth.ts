@@ -1,5 +1,6 @@
 export interface AuthEnv {
   DB: D1Database;
+  FIREBASE_PROJECT_ID?: string;
   EMAIL_API_TOKEN?: string;
   AUTH_FROM?: string;
   AUTH_ORIGIN?: string;
