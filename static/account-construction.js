@@ -14,6 +14,7 @@ let activeUser = null;
 const copy = {
   nl: {
     title: "Een gesprek over wat je nodig hebt · vandenboom.icu",
+    languageLabel: "Taal kiezen",
     status: "Je account wordt gecontroleerd…",
     home: "← vandenboom.icu",
     kicker: "Een eerste gesprek",
@@ -31,6 +32,7 @@ const copy = {
   },
   en: {
     title: "A conversation about what you need · vandenboom.icu",
+    languageLabel: "Choose language",
     status: "Checking your account…",
     home: "← vandenboom.icu",
     kicker: "A first conversation",
@@ -71,6 +73,7 @@ function setLanguage(nextLanguage, updateUrl = true) {
   const text = copy[language];
   document.documentElement.lang = language;
   document.title = text.title;
+  document.querySelector(".conversation-language").setAttribute("aria-label", text.languageLabel);
   status.textContent = text.status;
   document.querySelector("#conversation-home-link").textContent = text.home;
   document.querySelector("#conversation-kicker").textContent = text.kicker;
