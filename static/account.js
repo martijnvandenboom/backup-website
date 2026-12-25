@@ -34,5 +34,5 @@ onAuthStateChanged(auth, async (user) => {
 logout?.addEventListener("click", async () => {
   logout.disabled = true;
   await signOut(auth);
-  location.assign("/login/");
+  location.assign("/");
 });
