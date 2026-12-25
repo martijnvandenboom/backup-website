@@ -1,8 +1,8 @@
-import { hashPassword, json, randomToken, sha256, validEmail, type AuthEnv } from "../../lib/auth";
+import { hashPassword, json, randomToken, sha256, validEmail, sendTransactionalEmail, type AuthEnv } from "../../lib/auth";
 
 export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) => {
   if (request.headers.get("Origin") !== (env.AUTH_ORIGIN ?? new URL(request.url).origin)) return json({ error: "Invalid request origin" }, 403);
-  if (!env.EMAIL || !env.AUTH_FROM) return json({ error: "Registration email delivery is not configured yet" }, 503);
+  if (!env.EMAIL_API_TOKEN || !env.AUTH_FROM) return json({ error: "Registration email delivery is not configured yet" }, 503);
   let body: Record<string, unknown>;
   try { body = await request.json(); } catch { return json({ error: "Invalid request" }, 400); }
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
@@ -22,13 +22,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
     await env.DB.prepare("INSERT INTO email_verification_tokens (id,user_id,token_hash,expires_at) VALUES (?,?,?,?)")
       .bind(crypto.randomUUID(),userId,tokenHash,expires).run();
     const link = `${env.AUTH_ORIGIN ?? new URL(request.url).origin}/verify-email?token=${encodeURIComponent(token)}`;
-    await env.EMAIL.send({
-      from: env.AUTH_FROM,
-      to: email,
-      subject: "Verify your vandenboom.icu account",
-      text: `Verify your email address within 60 minutes: ${link}`,
-      html: `<p>Thanks for creating an account.</p><p><a href="${link}">Verify your email address</a></p><p>This link expires in 60 minutes. If you did not request this, ignore this email.</p>`,
-    });
+    await sendTransactionalEmail(env,email,"Verify your vandenboom.icu account",`Verify your email address within 60 minutes: ${link}`,`<p>Thanks for creating an account.</p><p><a href="${link}">Verify your email address</a></p><p>This link expires in 60 minutes. If you did not request this, ignore this email.</p>`);
   } catch {
     await env.DB.prepare("DELETE FROM users WHERE id=?").bind(userId).run();
     return json({ error: "Registration could not be completed. Please try again later." }, 503);
