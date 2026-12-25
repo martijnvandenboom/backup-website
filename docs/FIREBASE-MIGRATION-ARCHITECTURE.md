@@ -4,7 +4,7 @@
 **Website:** https://vandenboom.icu  
 **Repository:** martijnvandenboom/backup-website  
 **Working branch:** feature/user-accounts-auth  
-**Status:** Architecture selected; implementation not started. Preview only.
+**Status:** Firebase Auth integration is implemented on this branch and the latest Cloudflare Preview build succeeded. End-to-end authentication and security checks remain. Preview only.
 
 ## Decision
 
@@ -158,7 +158,7 @@ The existing Firebase project is configured for this website:
 - Public Web SDK configuration is recorded in `static/firebase-config.js`.
 - Cloudflare Pages Preview and Production have `FIREBASE_PROJECT_ID=vandenboom-icu`.
 
-Email template settings have not been reviewed. Do not commit service-account credentials or private keys.
+Firebase verification and password-reset templates were reviewed; both currently use Firebase's default action links. The site sends these emails with the Firebase SDK and does not implement custom action-code handlers yet. Do not commit service-account credentials or private keys.
 
 ## Cost and quota notes
 
@@ -168,12 +168,12 @@ Firebase built-in emails avoid needing Brevo for the initial release. If custom 
 
 ## Implementation phases
 
-1. **Firebase project/configuration:** existing project, Web app, Email/Password provider, and stable authorized domains are configured; review email templates.
-2. **Backend token verification:** add a shared verifier using `jose`; validate signature and all required claims.
-3. **D1 mapping:** the unique `firebase_uid` column and index are applied on Preview only; implement safe profile provisioning and status/role checks.
-4. **Frontend migration:** Firebase SDK initialization, register, login, account page, logout, reset flow.
-5. **Email actions:** custom verification/reset handlers and end-to-end action-code handling.
-6. **Security/testing:** verified-email enforcement, suspended users, role authorization, token expiry, logout, rate limiting, CSP/referrer/no-store, no sensitive logs.
+1. **Firebase project/configuration:** existing project, Web app, Email/Password and Google providers, and stable authorized domains are configured; templates reviewed and default action links retained.
+2. **Backend token verification:** shared `jose` verifier validates Firebase tokens against Google's Secure Token keys and project claims.
+3. **D1 mapping:** unique `firebase_uid` column and index are applied on Preview only; `/api/auth/profile` provisions/links profiles and `/api/auth/me` enforces verified email and active status.
+4. **Frontend migration:** Firebase SDK initialization, register, login, Google sign-in, account page, logout, and password-reset email request are implemented.
+5. **Email actions:** Firebase default verification and reset links are used. Custom action-code handlers are not implemented.
+6. **Security/testing:** Preview end-to-end and security checks remain. Production D1 and authentication flows remain untouched.
 7. **Retirement:** remove old password/session/token flows only after successful Preview validation and rollback review; handle passkeys separately.
 
 ## Preview acceptance criteria
@@ -192,4 +192,4 @@ Firebase built-in emails avoid needing Brevo for the initial release. If custom 
 
 ## Next action
 
-Implement ID-token verification and safe profile provisioning on Preview. The Firebase project ID is configured in both Cloudflare Pages environments; the Preview D1 mapping column is applied. Keep Production authentication flows and D1 untouched until Preview is validated.
+Run the Preview registration, email verification, login, account, and password-reset flows, then review the corresponding security checks. The latest Pages build for `feature/user-accounts-auth` succeeded. The Firebase project ID is configured in both Cloudflare Pages environments; the Preview D1 mapping column is applied. Keep Production authentication flows and D1 untouched until Preview is validated.
