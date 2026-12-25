@@ -1,3 +1,11 @@
+body.account-construction-page {
+  margin-top: 5.85em;
+}
+
+body.account-construction-page #account-bar {
+  top: 3.5rem;
+}
+
 .auth.conversation-landing {
   position: relative;
   width: min(100%, 640px);
