@@ -7,35 +7,14 @@ import {
 const signedOut = document.querySelector("#account-signed-out");
 const emailLink = document.querySelector("#account-email");
 const menuWrap = document.querySelector("#account-menu-wrap");
-const menuToggle = document.querySelector("#account-menu-toggle");
+const menuToggle = document.querySelector(".account-menu-toggle");
 const menu = document.querySelector("#account-menu");
 const logoutButton = document.querySelector("#account-menu-logout");
 
-function setMenuOpen(open) {
-  if (!menu || !menuToggle) return;
-  menu.hidden = !open;
-  menuToggle.setAttribute("aria-expanded", String(open));
-  menuToggle.setAttribute("aria-label", open ? "Close account menu" : "Open account menu");
+function resetAccountMenu() {
+  menu?.classList.remove("active");
+  menuToggle?.setAttribute("aria-expanded", "false");
 }
-
-menuToggle?.addEventListener("click", () => {
-  setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
-});
-
-document.addEventListener("click", (event) => {
-  if (menuWrap && !menuWrap.contains(event.target)) setMenuOpen(false);
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && menuToggle?.getAttribute("aria-expanded") === "true") {
-    setMenuOpen(false);
-    menuToggle.focus();
-  }
-});
-
-menu?.querySelectorAll("a").forEach((item) => {
-  item.addEventListener("click", () => setMenuOpen(false));
-});
 
 logoutButton?.addEventListener("click", async () => {
   logoutButton.disabled = true;
@@ -44,7 +23,7 @@ logoutButton?.addEventListener("click", async () => {
     window.location.assign("/login/");
   } catch {
     logoutButton.disabled = false;
-    logoutButton.textContent = "Could not sign out. Try again";
+    logoutButton.textContent = "Could not log out. Try again";
   }
 });
 
@@ -58,7 +37,7 @@ onAuthStateChanged(auth, (user) => {
     return;
   }
 
-  setMenuOpen(false);
+  resetAccountMenu();
   menuWrap.hidden = true;
   emailLink.hidden = true;
   signedOut.hidden = false;
