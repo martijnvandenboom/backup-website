@@ -58,3 +58,14 @@
 .auth-status {
   min-height: 1.5em;
 }
+
+
+#message.auth-error-message {
+  color: #b3261e;
+}
+
+@media (prefers-color-scheme: dark) {
+  #message.auth-error-message {
+    color: #f28b82;
+  }
+}
