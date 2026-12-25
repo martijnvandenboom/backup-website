@@ -6,7 +6,6 @@ import {
   onAuthStateChanged,
   reauthenticateWithCredential,
   reauthenticateWithPopup,
-  signOut,
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 const form = document.querySelector("#delete-account-form");
@@ -112,8 +111,7 @@ async function deleteAccount(provider) {
 }
 
 onAuthStateChanged(auth, async (user) => {
-  if (!user || !user.emailVerified) {
-    if (user) await signOut(auth);
+  if (!user) {
     window.location.replace("/login/");
     return;
   }
