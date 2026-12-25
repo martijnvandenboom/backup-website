@@ -22,7 +22,9 @@
       <button id="save-profile" type="submit">Save settings</button>
     </form>
     <p id="profile-settings-status" class="auth-status" role="status" aria-live="polite"></p>
-    <p><a href="/account/delete/">Delete account</a></p>
+    <nav class="account-page-links" aria-label="Account options">
+      <a class="button-link account-danger-link" href="/account/delete/">Delete account</a>
+    </nav>
   </main>
   <script type="module" src="/account-settings.js"></script>
 </body>
