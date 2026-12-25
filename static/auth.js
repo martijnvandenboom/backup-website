@@ -66,7 +66,7 @@ async function finishSignIn(user) {
     show("Your application profile is not active.");
     return;
   }
-  location.assign("/account/");
+  location.assign("/");
 }
 
 function showRegistrationComplete(email, verificationSent) {
