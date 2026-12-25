@@ -27,7 +27,7 @@ $.each(toggles, function(toggle, menu) {
 
 // Click anywhere outside a flyout to close
 $(document).on("click", function(e) {
-  if ($(e.target).closest(".lang-toggle, #lang-menu, .share-toggle, #share-menu, .search-toggle, #search-input, #search-results .mini-post,  .theme-toggle, #theme-menu, .nav-toggle, #site-nav").length === 0) {
+  if ($(e.target).closest(".lang-toggle, #lang-menu, .share-toggle, #share-menu, .search-toggle, #search-input, #search-results .mini-post,  .theme-toggle, #theme-menu, .nav-toggle, #site-nav, .account-menu-toggle, #account-menu").length === 0) {
     $(".menu").removeClass("active");
     $("#wrapper").removeClass('overlay');
   }
