@@ -114,7 +114,7 @@ logoutButton?.addEventListener("click", async () => {
   logoutButton.disabled = true;
   try {
     await signOut(auth);
-    window.location.assign("/");
+    window.location.assign(document.documentElement.lang.toLowerCase().startsWith("en") ? "/en/" : "/");
   } catch {
     logoutButton.disabled = false;
     logoutButton.textContent = logoutButton.dataset.logoutError || "Could not log out. Try again";
