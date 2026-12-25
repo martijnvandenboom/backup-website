@@ -1,7 +1,8 @@
-import { hashPassword, json, randomToken, sha256, validEmail, sendTransactionalEmail, type AuthEnv } from "../../lib/auth";
+import { hashPassword, json, randomToken, sha256, validEmail, sendTransactionalEmail, checkRateLimit, type AuthEnv } from "../../lib/auth";
 
 export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) => {
   if (request.headers.get("Origin") !== (env.AUTH_ORIGIN ?? new URL(request.url).origin)) return json({ error: "Invalid request origin" }, 403);
+  if (!(await checkRateLimit(request,env,"register",10,900))) return json({ error: "Too many attempts. Please wait and try again." },429,{"Retry-After":"900"});
   if (!env.EMAIL_API_TOKEN || !env.AUTH_FROM) return json({ error: "Registration email delivery is not configured yet" }, 503);
   let body: Record<string, unknown>;
   try { body = await request.json(); } catch { return json({ error: "Invalid request" }, 400); }
