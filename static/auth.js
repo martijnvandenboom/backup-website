@@ -9,6 +9,10 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 const message = document.querySelector("#message");
+const resendLink = document.querySelector("#show-resend-verification");
+const resendForm = document.querySelector("#resend-verification-form");
+const resendStatus = document.querySelector("#resend-verification-status");
+const resendButton = document.querySelector("#resend-verification-button");
 const show = (text, isError = false) => {
   if (!message) return;
   message.textContent = text;
@@ -103,7 +107,57 @@ function showRegistrationComplete(email, verificationSent) {
       : "Your Firebase account was created, but Firebase could not confirm the verification email request. Continue to sign in with this email and password to try requesting verification again.";
   }
   document.querySelector("#registration-success").hidden = false;
+  if (resendForm) resendForm.hidden = true;
+  if (resendStatus) {
+    resendStatus.textContent = "";
+    resendStatus.classList.remove("auth-error-message");
+  }
 }
+
+resendLink?.addEventListener("click", (event) => {
+  event.preventDefault();
+  if (resendForm) resendForm.hidden = false;
+  if (resendStatus) resendStatus.textContent = "";
+  resendForm?.elements.namedItem("password")?.focus();
+});
+
+resendForm?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const values = new FormData(resendForm);
+  const password = String(values.get("password") || "");
+  const email = document.querySelector("#registration-email")?.textContent?.trim() || "";
+  if (!email || !password) return;
+
+  if (resendButton) resendButton.disabled = true;
+  if (resendStatus) {
+    resendStatus.textContent = "Requesting a fresh verification email…";
+    resendStatus.classList.remove("auth-error-message");
+  }
+
+  let resendUser = null;
+  try {
+    const credential = await signInWithEmailAndPassword(auth, email, password);
+    resendUser = credential.user;
+    if (resendUser.emailVerified) {
+      resendStatus.textContent = "This email address is already verified. Continue to sign in.";
+      return;
+    }
+
+    await sendEmailVerification(resendUser, { url: "https://vandenboom.icu/login/" });
+    resendStatus.textContent = "Firebase accepted a new verification email request. This confirms the request, not delivery. Look for noreply@vandenboom-icu.firebaseapp.com in your inbox or junk folder.";
+  } catch (error) {
+    if (resendStatus) {
+      resendStatus.textContent = authError(error);
+      resendStatus.classList.add("auth-error-message");
+    }
+  } finally {
+    if (resendUser && auth.currentUser?.uid === resendUser.uid) {
+      try { await signOut(auth); } catch {}
+    }
+    resendForm.reset();
+    if (resendButton) resendButton.disabled = false;
+  }
+});
 
 document.querySelector("#register-form")?.addEventListener("submit", async (event) => {
   event.preventDefault();
