@@ -21,10 +21,12 @@ function authError(error) {
       return "An account already exists for that email. Sign in or reset its password.";
     case "auth/invalid-email":
       return "Enter a valid email address.";
-    case "auth/invalid-credential":
     case "auth/user-not-found":
+      return "You’re not registered yet. Create an account to get started.";
     case "auth/wrong-password":
-      return "Email or password is incorrect.";
+      return "That password doesn’t match this account. Check it and try again.";
+    case "auth/invalid-credential":
+      return "We couldn’t sign you in with these details. If you haven’t registered yet, create an account; otherwise try again with your account details.";
     case "auth/weak-password":
       return "Choose a stronger password.";
     case "auth/too-many-requests":
