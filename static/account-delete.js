@@ -71,8 +71,6 @@ async function deleteAccount(provider) {
     }
 
     const token = await user.getIdToken(true);
-    await deleteUser(user);
-
     let response;
     for (let attempt = 0; attempt < 3; attempt += 1) {
       try {
@@ -88,9 +86,16 @@ async function deleteAccount(provider) {
     }
 
     if (!response?.ok) {
-      showStatus("Your Firebase sign-in was removed, but we couldn’t confirm profile cleanup. Please contact the site owner.");
+      let result = {};
+      try { result = await response?.json(); } catch {}
+      showStatus(typeof result.error === "string"
+        ? result.error
+        : "We couldn’t remove your account data. Your Firebase sign-in is still intact; please try again.");
       return;
     }
+
+    // Remove the Firebase identity only after the site's account data is gone.
+    await deleteUser(user);
 
     showStatus("Your account has been deleted. Returning to vandenboom.icu…");
     window.setTimeout(() => window.location.assign("/"), 900);
