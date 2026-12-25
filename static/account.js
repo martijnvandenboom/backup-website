@@ -1,27 +1,38 @@
-import { startRegistration } from "https://esm.sh/@simplewebauthn/browser@14.2.1";
+import { auth } from "/firebase-auth.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
 const status = document.querySelector("#account-status");
-const message = document.querySelector("#message");
-const response = await fetch("/api/auth/me",{cache:"no-store"});
-if (!response.ok) location.replace("/login/");
-else {
-  const data = await response.json();
-  status.textContent = `Signed in as ${data.user.email}`;
-  document.querySelector("#passkey-section").hidden = false;
-}
-document.querySelector("#logout").addEventListener("click",async()=>{
-  await fetch("/api/auth/logout",{method:"POST"});
-  location.assign("/login/");
-});
-document.querySelector("#add-passkey").addEventListener("click",async()=>{
-  message.textContent="Waiting for your device…";
+const logout = document.querySelector("#logout");
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    location.replace("/login/");
+    return;
+  }
+  if (!user.emailVerified) {
+    await signOut(auth);
+    location.replace("/login/");
+    return;
+  }
+
   try {
-    const optionsResponse=await fetch("/api/auth/passkeys?action=registration-options");
-    const options=await optionsResponse.json();
-    if(!optionsResponse.ok) throw new Error(options.error??"Unable to start passkey registration.");
-    const credential=await startRegistration({optionsJSON:options});
-    const verify=await fetch("/api/auth/passkeys?action=registration-verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({response:credential,name:"My passkey"})});
-    const result=await verify.json();
-    if(!verify.ok) throw new Error(result.error??"Passkey registration failed.");
-    message.textContent="Passkey registered successfully.";
-  } catch(error) { message.textContent=error.message??"Passkey registration failed."; }
+    const token = await user.getIdToken();
+    const response = await fetch("/api/auth/me", {
+      headers: { "Authorization": `Bearer ${token}`, "Accept": "application/json" },
+      credentials: "same-origin",
+      cache: "no-store",
+    });
+    if (!response.ok) throw new Error("Profile unavailable");
+    const data = await response.json();
+    status.textContent = `Signed in as ${data.user.email}`;
+  } catch {
+    await signOut(auth);
+    location.replace("/login/");
+  }
+});
+
+logout?.addEventListener("click", async () => {
+  logout.disabled = true;
+  await signOut(auth);
+  location.assign("/login/");
 });
