@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <title>Reset password · vandenboom.icu</title>
+  <link rel="stylesheet" href="/auth.css">
+</head>
+<body>
+  <main class="auth">
+    <a href="/">← vandenboom.icu</a>
+    <h1>Reset your password</h1>
+    <p>Enter your email address and Firebase will send a password reset link if an account exists.</p>
+    <form id="reset-form">
+      <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+      <button type="submit">Send reset link</button>
+    </form>
+    <p id="message" role="status" aria-live="polite"></p>
+    <p><a href="/login/">Back to sign in</a></p>
+  </main>
+  <script type="module" src="/forgot-password.js"></script>
+</body>
+</html>
