@@ -1,4 +1,5 @@
 import { auth } from "/firebase-auth.js";
+import { homePath, t } from "/i18n.js";
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 const status = document.querySelector("#account-status");
@@ -24,7 +25,7 @@ onAuthStateChanged(auth, async (user) => {
     });
     if (!response.ok) throw new Error("Profile unavailable");
     const data = await response.json();
-    status.textContent = `Signed in as ${data.user.email}`;
+    status.textContent = t("account.signedIn", { email: data.user.email });
   } catch {
     await signOut(auth);
     location.replace("/login/");
@@ -34,5 +35,5 @@ onAuthStateChanged(auth, async (user) => {
 logout?.addEventListener("click", async () => {
   logout.disabled = true;
   await signOut(auth);
-  location.assign("/");
+  location.assign(homePath());
 });
