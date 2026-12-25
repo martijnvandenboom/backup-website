@@ -1,4 +1,5 @@
 import { auth } from "/firebase-auth.js";
+import { t } from "/i18n.js";
 import { sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 const form = document.querySelector("#reset-form");
@@ -9,12 +10,12 @@ form?.addEventListener("submit", async (event) => {
   const submit = form.querySelector('button[type="submit"]');
   const email = new FormData(form).get("email");
   if (submit) submit.disabled = true;
-  message.textContent = "Sending reset link…";
+  message.textContent = t("reset.sending");
   try {
     await sendPasswordResetEmail(auth, String(email).trim(), { url: new URL("/login/", window.location.origin).href });
-    message.textContent = "If an account exists for that address, Firebase has sent a password reset link.";
+    message.textContent = t("reset.sent");
   } catch {
-    message.textContent = "Unable to send the reset link right now. Check the address and try again.";
+    message.textContent = t("reset.failed");
   } finally {
     if (submit) submit.disabled = false;
   }
