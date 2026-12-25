@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <title>Profile settings · vandenboom.icu</title>
+  <link rel="stylesheet" href="/auth.css">
+</head>
+<body>
+  <main class="auth">
+    <a href="/account/">← Your account</a>
+    <h1>Profile settings</h1>
+    <p>Update the profile details saved with your vandenboom.icu account.</p>
+    <form id="profile-settings-form">
+      <label>Display name<input name="displayName" autocomplete="nickname" maxlength="100"></label>
+      <label>First name<input name="firstName" autocomplete="given-name" maxlength="100"></label>
+      <label>Last name<input name="lastName" autocomplete="family-name" maxlength="100"></label>
+      <label>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+      <label>Country or region<input name="country" autocomplete="country-name" maxlength="100"></label>
+      <button id="save-profile" type="submit">Save settings</button>
+    </form>
+    <p id="profile-settings-status" class="auth-status" role="status" aria-live="polite"></p>
+    <p><a href="/account/delete/">Delete account</a></p>
+  </main>
+  <script type="module" src="/account-settings.js"></script>
+</body>
+</html>
