@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-25  
 **Branch:** feature/user-accounts-auth  
-**Status:** Existing custom authentication is present but incomplete. Firebase project and Web app are configured, and the Preview D1 identity column is applied. Firebase login/backend migration is still pending. Preview only.
+**Status:** Firebase login and backend profile integration are implemented on this branch. The latest Cloudflare Preview build succeeded. End-to-end authentication and security checks have not yet been run. Preview only.
 
 ## Firebase project setup
 
@@ -82,11 +82,11 @@ The current SimpleWebAuthn implementation is coupled to custom D1 sessions. Leav
 - [x] Email/Password and Google providers enabled; production and stable Preview domains authorized.
 - [x] `FIREBASE_PROJECT_ID=vandenboom-icu` added to Cloudflare Pages Preview and Production.
 - [x] Firebase verification and password-reset templates reviewed; both use default Firebase action links.
-- [ ] Firebase ID-token verifier implemented in Pages Functions.
+- [x] Firebase ID-token verifier implemented in Pages Functions (`jose`, Secure Token JWKs, project audience/issuer and time claims).
 - [x] D1 `firebase_uid` migration applied to Preview only.
-- [ ] Profile provisioning and status/role enforcement implemented.
-- [ ] Frontend registration/login/logout migrated to Firebase SDK.
-- [ ] Email verification and password-reset handlers implemented.
-- [ ] Preview security and end-to-end acceptance tests passed.
+- [x] Profile provisioning and status/role enforcement implemented in `/api/auth/profile` and `/api/auth/me`.
+- [x] Frontend registration/login/logout migrated to Firebase SDK; Google sign-in is wired.
+- [x] Firebase verification email sending and password-reset email request are wired. Firebase default action links are used; custom action-code pages are not implemented.
+- [ ] Preview security and end-to-end acceptance tests passed (not run).
 - [ ] Legacy custom auth retired after rollback review.
 - [ ] Production release approved explicitly by user.
