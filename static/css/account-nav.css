@@ -1,3 +1,7 @@
+body {
+  margin-top: 5.85em;
+}
+
 #account-bar {
   position: fixed;
   top: 3.5rem;
@@ -6,6 +10,7 @@
   display: flex;
   justify-content: flex-end;
   align-items: center;
+  gap: 0.65em;
   width: 100%;
   min-height: 2.25em;
   padding: 0.25em 1.5em;
@@ -50,57 +55,43 @@
 }
 
 #account-email[hidden],
-#account-signed-out[hidden] {
+#account-signed-out[hidden],
+#account-menu-wrap[hidden] {
   display: none;
-}
-
-body {
-  margin-top: 5.85em;
-}
-
-@media (max-width: 600px) {
-  #account-bar {
-    padding-right: 0.9em;
-    padding-left: 0.9em;
-  }
-
-  #account-email {
-    max-width: 78vw;
-  }
-}
-
-#account-bar {
-  gap: 0.65em;
 }
 
 #account-menu-wrap {
   position: relative;
+  display: flex;
   flex: 0 0 auto;
+  align-items: center;
   transform: translateY(4px);
 }
 
-#account-menu-toggle {
+.account-menu-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.45rem;
-  height: 2.45rem;
+  width: 1.9em;
+  height: 1.55em;
   padding: 0;
   border: 0;
-  border-radius: 0.35rem;
+  border-radius: 0.2em;
   background: transparent;
   color: inherit;
-  font: inherit;
+  font-size: 1.4em;
+  line-height: 1;
+  text-decoration: none;
   cursor: pointer;
-  transition: color 0.15s ease, background-color 0.15s ease;
+  transition: color 0.15s ease;
 }
 
-#account-menu-toggle:hover,
-#account-menu-toggle:focus-visible {
+.account-menu-toggle:hover,
+.account-menu-toggle:focus-visible {
   color: #1a73e8;
 }
 
-#account-menu-toggle:focus-visible,
+.account-menu-toggle:focus-visible,
 #account-menu a:focus-visible,
 #account-menu button:focus-visible {
   outline: 2px solid #1a73e8;
@@ -108,11 +99,13 @@ body {
 }
 
 #account-menu {
+  display: none;
   position: absolute;
   top: calc(100% + 0.45rem);
   right: 0;
   z-index: 10001;
   width: min(14rem, calc(100vw - 1.8rem));
+  margin: 0;
   padding: 0.4rem;
   border: 1px solid rgba(0, 0, 0, 0.14);
   border-radius: 0.55rem;
@@ -127,8 +120,8 @@ body {
   text-transform: none;
 }
 
-#account-menu[hidden] {
-  display: none;
+#account-menu.active {
+  display: block;
 }
 
 #account-menu a,
@@ -152,16 +145,6 @@ body {
 #account-menu a:focus-visible,
 #account-menu button:hover,
 #account-menu button:focus-visible {
-  background: rgba(26, 115, 232, 0.1);
-  color: #1a73e8;
-}
-
-#account-menu .account-menu-danger {
-  color: #b3261e;
-}
-
-#account-menu .account-menu-danger:hover,
-#account-menu .account-menu-danger:focus-visible {
   background: rgba(26, 115, 232, 0.1);
   color: #1a73e8;
 }
@@ -192,14 +175,11 @@ body {
 @media (max-width: 600px) {
   #account-bar {
     gap: 0.35em;
+    padding-right: 0.9em;
+    padding-left: 0.9em;
   }
 
   #account-email {
-    max-width: min(64vw, calc(100vw - 6.5rem));
-  }
-
-  #account-menu-toggle {
-    width: 2.25rem;
-    height: 2.25rem;
+    max-width: min(64vw, calc(100vw - 5.5rem));
   }
 }
