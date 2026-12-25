@@ -29,7 +29,9 @@ async function postJson(url, payload) {
 
   if (!response.ok) {
     const detail = typeof result.error === "string" ? result.error : "The request was rejected.";
-    throw new Error(`HTTP ${response.status}: ${detail}`);
+    const diagnostic = typeof result.diagnostic === "string" ? ` | Stage: ${result.diagnostic}` : "";
+    const requestId = typeof result.requestId === "string" ? ` | ID: ${result.requestId}` : "";
+    throw new Error(`HTTP ${response.status}: ${detail}${diagnostic}${requestId}`);
   }
   return result;
 }
@@ -39,7 +41,7 @@ document.querySelector("#register-form")?.addEventListener("submit", async (even
   const form = new FormData(event.currentTarget);
   const submit = event.currentTarget.querySelector('button[type="submit"]');
   if (submit) submit.disabled = true;
-  show("Creating your account…");
+  show("Step 1/2: Sending registration request securely…");
   try {
     const result = await postJson("/api/auth/register", {
       email: form.get("email"),
