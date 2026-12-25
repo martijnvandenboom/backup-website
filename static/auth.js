@@ -63,25 +63,63 @@ async function finishSignIn(user) {
   location.assign("/account/");
 }
 
+function showRegistrationComplete(email, verificationSent) {
+  const form = document.querySelector("#register-form");
+  if (form) form.hidden = true;
+  document.querySelector("#register-intro").hidden = true;
+  document.querySelector("#register-separator").hidden = true;
+  document.querySelector("#google-signin-button").hidden = true;
+  document.querySelector("#register-footer").hidden = true;
+
+  const heading = document.querySelector("#register-heading");
+  if (heading) heading.textContent = "Check your inbox";
+  const emailTarget = document.querySelector("#registration-email");
+  if (emailTarget) emailTarget.textContent = email;
+  const statusTarget = document.querySelector("#registration-status");
+  if (statusTarget) {
+    statusTarget.textContent = verificationSent
+      ? "We sent a verification email to this address. Open it and select the verification link to confirm your email. Then return here to sign in. If you don’t see it, check your spam or junk folder."
+      : "Your account was created, but we couldn’t send the verification email. Continue to sign in and try verification again.";
+  }
+  document.querySelector("#registration-success").hidden = false;
+}
+
 document.querySelector("#register-form")?.addEventListener("submit", async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
   const values = new FormData(form);
+  const email = String(values.get("email") ?? "").trim();
   const submit = form.querySelector('button[type="submit"]');
   if (submit) submit.disabled = true;
-  show("Creating account…");
+  show("Creating your account…");
+
+  let createdUser = null;
+  let verificationSent = false;
   try {
     const credential = await createUserWithEmailAndPassword(
       auth,
-      String(values.get("email") ?? "").trim(),
+      email,
       String(values.get("password") ?? "")
     );
-    await sendEmailVerification(credential.user);
-    await syncProfile(credential.user);
+    createdUser = credential.user;
+    form.reset();
+
+    try {
+      await sendEmailVerification(createdUser);
+      verificationSent = true;
+    } catch {}
+    try {
+      await syncProfile(createdUser);
+    } catch {}
     await signOut(auth);
-    show("Account created. Open the Firebase verification email, then sign in.");
+    showRegistrationComplete(email, verificationSent);
   } catch (error) {
-    show(authError(error));
+    if (createdUser) {
+      try { await signOut(auth); } catch {}
+      showRegistrationComplete(email, verificationSent);
+    } else {
+      show(authError(error));
+    }
   } finally {
     if (submit) submit.disabled = false;
   }
