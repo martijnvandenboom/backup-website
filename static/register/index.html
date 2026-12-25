@@ -11,18 +11,24 @@
 <body>
   <main class="auth">
     <a href="/">← vandenboom.icu</a>
-    <h1>Create your account</h1>
-    <p>Register with your email address. Verify it before using your account.</p>
+    <h1 id="register-heading">Create your account</h1>
+    <p id="register-intro">Register with your email address. Verify it before using your account.</p>
     <form id="register-form">
       <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
       <label>Password<input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
       <p class="hint">Use at least 12 characters.</p>
       <button type="submit">Create account</button>
     </form>
-    <div class="separator">or</div>
+    <div id="register-separator" class="separator">or</div>
     <button id="google-signin-button" class="secondary" type="button">Continue with Google</button>
     <p id="message" role="status" aria-live="polite"></p>
-    <p>Already registered? <a href="/login/">Sign in</a></p>
+    <section id="registration-success" aria-labelledby="registration-success-heading" hidden>
+      <h2 id="registration-success-heading">Registration submitted</h2>
+      <p>Account email: <strong id="registration-email"></strong></p>
+      <p id="registration-status" role="status" aria-live="polite"></p>
+      <a class="button-link" href="/login/">Continue to sign in</a>
+    </section>
+    <p id="register-footer">Already registered? <a href="/login/">Sign in</a></p>
   </main>
   <script type="module" src="/auth.js"></script>
 </body>
