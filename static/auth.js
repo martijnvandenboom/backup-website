@@ -216,7 +216,7 @@ document.querySelector("#login-form")?.addEventListener("submit", async (event) 
     );
     await finishSignIn(credential.user);
   } catch (error) {
-    show(error instanceof Error && error.message.startsWith("Verify") ? error.message : authError(error), true);
+    show(authError(error), true);
   } finally {
     if (submit) submit.disabled = false;
   }
@@ -230,7 +230,7 @@ document.querySelector("#google-signin-button")?.addEventListener("click", async
     const credential = await signInWithPopup(auth, new GoogleAuthProvider());
     await finishSignIn(credential.user);
   } catch (error) {
-    show(error instanceof Error && !error.message.includes("Firebase") ? error.message : authError(error), true);
+    show(authError(error), true);
   } finally {
     button.disabled = false;
   }
