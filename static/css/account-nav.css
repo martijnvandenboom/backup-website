@@ -35,6 +35,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
+  transform: translateY(2px);
 }
 
 #account-email {
