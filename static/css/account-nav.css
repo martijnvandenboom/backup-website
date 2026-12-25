@@ -162,8 +162,8 @@ body {
 
 #account-menu .account-menu-danger:hover,
 #account-menu .account-menu-danger:focus-visible {
-  background: rgba(179, 38, 30, 0.08);
-  color: #b3261e;
+  background: rgba(26, 115, 232, 0.1);
+  color: #1a73e8;
 }
 
 #account-menu #account-menu-logout {
