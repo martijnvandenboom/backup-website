@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <title>Delete account · vandenboom.icu</title>
+  <link rel="stylesheet" href="/auth.css">
+</head>
+<body>
+  <main class="auth">
+    <a href="/account/">← Your account</a>
+    <h1>Delete account</h1>
+    <p>This permanently deletes your Firebase sign-in and the profile details stored for your vandenboom.icu account. This action cannot be undone.</p>
+    <form id="delete-account-form" class="danger-zone">
+      <div id="delete-password-field" hidden>
+        <label>Current password<input name="password" type="password" autocomplete="current-password" maxlength="128"></label>
+      </div>
+      <label>Type DELETE to confirm<input name="confirmation" autocomplete="off" required maxlength="6"></label>
+      <button id="delete-account-button" class="danger-button" type="submit" hidden>Delete my account</button>
+      <button id="delete-google-button" class="danger-button" type="button" hidden>Confirm with Google and delete</button>
+    </form>
+    <p id="delete-account-status" class="auth-status" role="status" aria-live="polite"></p>
+    <p><a href="/account/">Cancel and return to your account</a></p>
+  </main>
+  <script type="module" src="/account-delete.js"></script>
+</body>
+</html>
