@@ -1,4 +1,5 @@
 import { auth } from "/firebase-auth.js";
+import { homePath, t } from "/i18n.js";
 import {
   createUserWithEmailAndPassword,
   GoogleAuthProvider,
@@ -22,23 +23,23 @@ const show = (text, isError = false) => {
 function authError(error) {
   switch (error?.code) {
     case "auth/email-already-in-use":
-      return "An account already exists for that email. Sign in or reset its password.";
+      return t("login.emailTaken");
     case "auth/invalid-email":
-      return "Enter a valid email address.";
+      return t("login.invalidEmail");
     case "auth/user-not-found":
-      return "You’re not registered yet. Create an account to get started.";
+      return t("login.notRegistered");
     case "auth/wrong-password":
-      return "That password doesn’t match this account. Check it and try again.";
+      return t("login.wrongPassword");
     case "auth/invalid-credential":
-      return "We couldn’t sign you in with these details. If you haven’t registered yet, create an account; otherwise try again with your account details.";
+      return t("login.invalidCredential");
     case "auth/weak-password":
-      return "Choose a stronger password.";
+      return t("login.weakPassword");
     case "auth/too-many-requests":
-      return "Too many attempts. Wait a little and try again.";
+      return t("login.tooMany");
     case "auth/popup-blocked":
-      return "Your browser blocked the Google sign-in window. Allow popups and try again.";
+      return t("login.popupBlocked");
     default:
-      return "Unable to complete sign-in right now. Please try again.";
+      return t("login.genericError");
   }
 }
 
@@ -52,7 +53,7 @@ async function syncProfile(user) {
   });
   let result = {};
   try { result = await response.json(); } catch {}
-  if (!response.ok) throw new Error(typeof result.error === "string" ? result.error : "Unable to load your application profile.");
+  if (!response.ok) throw new Error("profile-unavailable");
   return result;
 }
 
@@ -65,12 +66,12 @@ async function finishSignIn(user) {
     } catch {}
     try { await syncProfile(user); } catch {}
     show(verificationSent
-      ? "Firebase accepted a verification email request. Check your inbox and spam folder. You can delete this pending account if you no longer want to use it."
-      : "Your email is not verified yet, and Firebase couldn’t send a verification email. You can retry later or delete this pending account.", true);
+      ? t("login.verificationSent")
+      : t("login.verificationFailed"), true);
     if (message) {
       const deleteLink = document.createElement("a");
       deleteLink.href = "/account/delete/";
-      deleteLink.textContent = "Delete account";
+      deleteLink.textContent = t("login.deleteAccount");
       message.append(" ", deleteLink);
     }
     return;
@@ -78,10 +79,10 @@ async function finishSignIn(user) {
   const profile = await syncProfile(user);
   if (profile.status !== "active") {
     await signOut(auth);
-    show("Your application profile is not active.", true);
+    show(t("login.inactive"), true);
     return;
   }
-  location.assign("/");
+  location.assign(homePath());
 }
 
 function showRegistrationComplete(email, verificationSent) {
@@ -97,14 +98,14 @@ function showRegistrationComplete(email, verificationSent) {
   document.querySelector("#register-footer").hidden = true;
 
   const heading = document.querySelector("#register-heading");
-  if (heading) heading.textContent = "Check your inbox";
+  if (heading) heading.textContent = t("register.checkInbox");
   const emailTarget = document.querySelector("#registration-email");
   if (emailTarget) emailTarget.textContent = email;
   const statusTarget = document.querySelector("#registration-status");
   if (statusTarget) {
     statusTarget.textContent = verificationSent
-      ? "Firebase accepted a request to send a verification email to this address. This confirms the request, not delivery. Look for a message from noreply@vandenboom-icu.firebaseapp.com in your inbox or junk folder. If it does not arrive, continue to sign in with this email and password; Firebase will try to send another verification email."
-      : "Your Firebase account was created, but Firebase could not confirm the verification email request. Continue to sign in with this email and password to try requesting verification again.";
+      ? t("register.emailRequestSent")
+      : t("register.emailRequestFailed");
   }
   document.querySelector("#registration-success").hidden = false;
   if (resendForm) resendForm.hidden = true;
@@ -130,7 +131,7 @@ resendForm?.addEventListener("submit", async (event) => {
 
   if (resendButton) resendButton.disabled = true;
   if (resendStatus) {
-    resendStatus.textContent = "Requesting a fresh verification email…";
+    resendStatus.textContent = t("register.resending");
     resendStatus.classList.remove("auth-error-message");
   }
 
@@ -139,12 +140,12 @@ resendForm?.addEventListener("submit", async (event) => {
     const credential = await signInWithEmailAndPassword(auth, email, password);
     resendUser = credential.user;
     if (resendUser.emailVerified) {
-      resendStatus.textContent = "This email address is already verified. Continue to sign in.";
+      resendStatus.textContent = t("register.alreadyVerified");
       return;
     }
 
     await sendEmailVerification(resendUser, { url: new URL("/login/", window.location.origin).href });
-    resendStatus.textContent = "Firebase accepted a new verification email request. This confirms the request, not delivery. Look for noreply@vandenboom-icu.firebaseapp.com in your inbox or junk folder.";
+    resendStatus.textContent = t("register.resent");
   } catch (error) {
     if (resendStatus) {
       resendStatus.textContent = authError(error);
@@ -166,7 +167,7 @@ document.querySelector("#register-form")?.addEventListener("submit", async (even
   const email = String(values.get("email") ?? "").trim();
   const submit = form.querySelector('button[type="submit"]');
   if (submit) submit.disabled = true;
-  show("Creating your account…");
+  show(t("register.creating"));
 
   let createdUser = null;
   let verificationSent = false;
@@ -206,7 +207,7 @@ document.querySelector("#login-form")?.addEventListener("submit", async (event) 
   const values = new FormData(form);
   const submit = form.querySelector('button[type="submit"]');
   if (submit) submit.disabled = true;
-  show("Signing in…");
+  show(t("login.signingIn"));
   try {
     const credential = await signInWithEmailAndPassword(
       auth,
@@ -224,7 +225,7 @@ document.querySelector("#login-form")?.addEventListener("submit", async (event) 
 document.querySelector("#google-signin-button")?.addEventListener("click", async (event) => {
   const button = event.currentTarget;
   button.disabled = true;
-  show("Opening Google sign-in…");
+  show(t("login.openingGoogle"));
   try {
     const credential = await signInWithPopup(auth, new GoogleAuthProvider());
     await finishSignIn(credential.user);
