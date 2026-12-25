@@ -1,7 +1,8 @@
-import { createSession, json, verifyPassword, validEmail, type AuthEnv } from "../../lib/auth";
+import { createSession, json, verifyPassword, validEmail, checkRateLimit, type AuthEnv } from "../../lib/auth";
 
 export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) => {
   if (request.headers.get("Origin") !== (env.AUTH_ORIGIN ?? new URL(request.url).origin)) return json({ error: "Invalid request origin" }, 403);
+  if (!(await checkRateLimit(request,env,"login",10,900))) return json({ error: "Too many attempts. Please wait and try again." },429,{"Retry-After":"900"});
   let body: Record<string, unknown>;
   try { body = await request.json(); } catch { return json({ error: "Invalid request" }, 400); }
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
