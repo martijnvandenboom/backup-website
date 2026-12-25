@@ -48,10 +48,16 @@ async function syncProfile(user) {
 
 async function finishSignIn(user) {
   if (!user.emailVerified) {
-    try { await sendEmailVerification(user); } catch {}
+    let verificationSent = false;
+    try {
+      await sendEmailVerification(user);
+      verificationSent = true;
+    } catch {}
     try { await syncProfile(user); } catch {}
     await signOut(auth);
-    show("Verify your email using the Firebase link we sent, then sign in again.");
+    show(verificationSent
+      ? "We sent a verification email. Open it, confirm your address, then sign in again."
+      : "Your email is not verified yet, and we couldn’t send a verification email. Try signing in again shortly to request another.");
     return;
   }
   const profile = await syncProfile(user);
