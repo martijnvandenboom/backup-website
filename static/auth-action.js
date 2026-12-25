@@ -1,5 +1,5 @@
 import { auth } from "/firebase-auth.js";
-import { t } from "/i18n.js";
+import { loginPath, t } from "/i18n.js";
 import {
   applyActionCode,
   confirmPasswordReset,
@@ -19,6 +19,7 @@ history.replaceState(null, "", location.pathname);
 
 const showSignIn = () => {
   link.hidden = false;
+  link.href = loginPath();
   if (mode !== "verifyEmail") return;
 
   let secondsRemaining = 5;
