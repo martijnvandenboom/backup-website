@@ -4,7 +4,7 @@ import {
   verifyAuthenticationResponse,
   verifyRegistrationResponse,
 } from "@simplewebauthn/server";
-import { getSessionUser, json, sha256, type AuthEnv, createSession } from "../../../lib/auth";
+import { getSessionUser, json, sha256, type AuthEnv, createSession } from "../../lib/auth";
 
 type PasskeyRow = { credential_id: string; public_key: ArrayBuffer; counter: number; transports: string | null; user_id: string; email: string; status: string; email_verified_at: number | null };
 
