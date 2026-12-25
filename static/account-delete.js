@@ -56,6 +56,7 @@ async function deleteAccount(provider) {
   if (deleteButton) deleteButton.disabled = true;
   if (googleButton) googleButton.disabled = true;
   showStatus("Confirming your identity…");
+  let profileRemoved = false;
 
   try {
     if (provider === "password") {
@@ -94,13 +95,16 @@ async function deleteAccount(provider) {
       return;
     }
 
+    profileRemoved = true;
     // Remove the Firebase identity only after the site's account data is gone.
     await deleteUser(user);
 
     showStatus("Your account has been deleted. Returning to vandenboom.icu…");
     window.setTimeout(() => window.location.assign("/"), 900);
   } catch (error) {
-    showStatus(friendlyError(error));
+    showStatus(profileRemoved
+      ? "Your vandenboom.icu profile data was removed, but Firebase could not finish deleting the sign-in. Sign in again and retry account deletion; the cleanup can be safely repeated."
+      : friendlyError(error));
   } finally {
     if (deleteButton) deleteButton.disabled = false;
     if (googleButton) googleButton.disabled = false;
