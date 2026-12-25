@@ -88,8 +88,8 @@ function showRegistrationComplete(email, verificationSent) {
   const statusTarget = document.querySelector("#registration-status");
   if (statusTarget) {
     statusTarget.textContent = verificationSent
-      ? "We sent a verification email to this address. Open it and select the verification link to confirm your email. Then return here to sign in. If you don’t see it, check your spam or junk folder."
-      : "Your account was created, but we couldn’t send the verification email. Continue to sign in and try verification again.";
+      ? "You’ll receive a verification email from Firebase at this address. Open it and follow the verification link to confirm your email, then return to vandenboom.icu and sign in. If it doesn’t arrive, check your spam or junk folder."
+      : "Your account was created, but Firebase couldn’t send the verification email just now. Sign in to vandenboom.icu and try requesting verification again.";
   }
   document.querySelector("#registration-success").hidden = false;
 }
