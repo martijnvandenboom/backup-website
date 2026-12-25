@@ -60,7 +60,7 @@ async function finishSignIn(user) {
   if (!user.emailVerified) {
     let verificationSent = false;
     try {
-      await sendEmailVerification(user, { url: "https://vandenboom.icu/login/" });
+      await sendEmailVerification(user, { url: new URL("/login/", window.location.origin).href });
       verificationSent = true;
     } catch {}
     try { await syncProfile(user); } catch {}
@@ -143,7 +143,7 @@ resendForm?.addEventListener("submit", async (event) => {
       return;
     }
 
-    await sendEmailVerification(resendUser, { url: "https://vandenboom.icu/login/" });
+    await sendEmailVerification(resendUser, { url: new URL("/login/", window.location.origin).href });
     resendStatus.textContent = "Firebase accepted a new verification email request. This confirms the request, not delivery. Look for noreply@vandenboom-icu.firebaseapp.com in your inbox or junk folder.";
   } catch (error) {
     if (resendStatus) {
@@ -180,7 +180,7 @@ document.querySelector("#register-form")?.addEventListener("submit", async (even
     form.reset();
 
     try {
-      await sendEmailVerification(createdUser, { url: "https://vandenboom.icu/login/" });
+      await sendEmailVerification(createdUser, { url: new URL("/login/", window.location.origin).href });
       verificationSent = true;
     } catch {}
     try {
