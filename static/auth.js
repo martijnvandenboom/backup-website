@@ -58,10 +58,15 @@ async function finishSignIn(user) {
       verificationSent = true;
     } catch {}
     try { await syncProfile(user); } catch {}
-    await signOut(auth);
     show(verificationSent
-      ? "We sent a verification email. Open it, confirm your address, then sign in again."
-      : "Your email is not verified yet, and we couldn’t send a verification email. Try signing in again shortly to request another.", true);
+      ? "Firebase accepted a verification email request. Check your inbox and spam folder. You can delete this pending account if you no longer want to use it."
+      : "Your email is not verified yet, and Firebase couldn’t send a verification email. You can retry later or delete this pending account.", true);
+    if (message) {
+      const deleteLink = document.createElement("a");
+      deleteLink.href = "/account/delete/";
+      deleteLink.textContent = "Delete account";
+      message.append(" ", deleteLink);
+    }
     return;
   }
   const profile = await syncProfile(user);
