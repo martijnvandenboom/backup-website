@@ -1,20 +1,15 @@
 <!doctype html>
 <html lang="{{ .Lang }}">
   <head>
-    <meta charset="utf-8">
-    {{ partial "head" . }}
-    <link rel="stylesheet" href="{{ "auth.css" | relURL }}">
-    <link rel="stylesheet" href="{{ "css/conversation-landing.css" | relURL }}">
+    <meta charset="UTF-8">
   </head>
+  {{ partial "head" . }}
   <body class="conversation-landing-body">
     {{ partial "site-header" . }}
-    <div id="wrapper">
-      <main id="site-main">
-        {{ block "main" . }}{{ end }}
-      </main>
-      {{ partial "site-footer" . }}
-      {{ partial "scripts" . }}
-    </div>
+    <main id="site-main">
+      {{ block "main" . }}{{ end }}
+    </main>
+    {{ partial "scripts" . }}
     <script src="{{ "js/site-theme-init.js" | relURL }}"></script>
   </body>
 </html>
