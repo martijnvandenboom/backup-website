@@ -55,5 +55,16 @@
 <div id="account-bar" aria-label="Account status" aria-live="polite">
   <span id="account-signed-out"><a href="/login/">Login</a><span aria-hidden="true"> / </span><a href="/register/">Register</a></span>
   <a id="account-email" href="/account/" hidden></a>
+  <div id="account-menu-wrap" hidden>
+    <button id="account-menu-toggle" type="button" aria-label="Open account menu" aria-expanded="false" aria-controls="account-menu" title="Account menu">
+      <i class="fas fa-bars" aria-hidden="true"></i>
+    </button>
+    <nav id="account-menu" aria-label="Account menu" hidden>
+      <a href="/account/">Account overview</a>
+      <a href="/account/settings/">Profile settings</a>
+      <a class="account-menu-danger" href="/account/delete/">Delete account</a>
+      <button id="account-menu-logout" type="button">Sign out</button>
+    </nav>
+  </div>
 </div>
 <script type="module" src="{{ "site-account.js" | relURL }}"></script>
