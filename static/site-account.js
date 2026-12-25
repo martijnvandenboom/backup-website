@@ -55,18 +55,52 @@ logoutButton?.addEventListener("click", async () => {
   }
 });
 
-onAuthStateChanged(auth, (user) => {
-  if (user?.email && user.emailVerified) {
-    emailLink.textContent = user.email;
-    emailLink.title = user.email;
-    emailLink.hidden = false;
-    menuWrap.hidden = false;
-    signedOut.hidden = true;
+let accountStateVersion = 0;
+
+onAuthStateChanged(auth, async (user) => {
+  const stateVersion = ++accountStateVersion;
+
+  if (!user?.email || !user.emailVerified) {
+    resetAccountMenu();
+    menuWrap.hidden = true;
+    emailLink.hidden = true;
+    signedOut.hidden = false;
     return;
   }
 
-  resetAccountMenu();
-  menuWrap.hidden = true;
   emailLink.hidden = true;
-  signedOut.hidden = false;
+  menuWrap.hidden = true;
+  signedOut.hidden = true;
+
+  let displayLabel = user.email;
+  try {
+    const token = await user.getIdToken();
+    const response = await fetch("/api/auth/me", {
+      headers: {
+        "Authorization": "Bearer " + token,
+        "Accept": "application/json",
+      },
+      credentials: "same-origin",
+      cache: "no-store",
+    });
+    if (response.ok) {
+      const data = await response.json();
+      const displayName = data.user?.profile?.displayName;
+      if (typeof displayName === "string" && displayName.trim()) {
+        displayLabel = displayName.trim();
+      }
+    }
+  } catch {
+    // Keep the email as a usable label if profile details cannot be loaded.
+  }
+
+  if (stateVersion !== accountStateVersion || auth.currentUser?.uid !== user.uid) {
+    return;
+  }
+
+  emailLink.textContent = displayLabel;
+  emailLink.title = displayLabel;
+  emailLink.hidden = false;
+  menuWrap.hidden = false;
+  signedOut.hidden = true;
 });
