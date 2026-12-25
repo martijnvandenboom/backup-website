@@ -25,7 +25,7 @@ async function requestProfile(user, options) {
   });
   let data = {};
   try { data = await response.json(); } catch {}
-  if (!response.ok) throw new Error(typeof data.error === "string" ? data.error : t("settings.saveFailed"));
+  if (!response.ok) throw new Error(t("settings.saveFailed"));
   return data;
 }
 
@@ -69,8 +69,8 @@ form?.addEventListener("submit", async (event) => {
   try {
     await requestProfile(user, { method: "PATCH", url: "/api/auth/profile", body });
     showStatus(t("settings.saved"));
-  } catch (error) {
-    showStatus(error instanceof Error ? error.message : t("settings.saveFailed"));
+  } catch { 
+    showStatus(t("settings.saveFailed"));
   } finally {
     if (saveButton) saveButton.disabled = false;
   }
