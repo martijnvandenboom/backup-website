@@ -124,7 +124,7 @@ onAuthStateChanged(auth, async (user) => {
 
 form?.addEventListener("submit", async (event) => {
   event.preventDefault();
-  await deleteAccount("password");
+  await deleteAccount(passwordField?.hidden ? "google" : "password");
 });
 
 googleButton?.addEventListener("click", async () => {
