@@ -48,7 +48,7 @@ logoutButton?.addEventListener("click", async () => {
   logoutButton.disabled = true;
   try {
     await signOut(auth);
-    window.location.assign("/login/");
+    window.location.assign("/");
   } catch {
     logoutButton.disabled = false;
     logoutButton.textContent = "Could not log out. Try again";
