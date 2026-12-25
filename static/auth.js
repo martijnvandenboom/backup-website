@@ -50,7 +50,7 @@ async function finishSignIn(user) {
   if (!user.emailVerified) {
     let verificationSent = false;
     try {
-      await sendEmailVerification(user);
+      await sendEmailVerification(user, { url: "https://vandenboom.icu/login/" });
       verificationSent = true;
     } catch {}
     try { await syncProfile(user); } catch {}
@@ -115,7 +115,7 @@ document.querySelector("#register-form")?.addEventListener("submit", async (even
     form.reset();
 
     try {
-      await sendEmailVerification(createdUser);
+      await sendEmailVerification(createdUser, { url: "https://vandenboom.icu/login/" });
       verificationSent = true;
     } catch {}
     try {
