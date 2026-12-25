@@ -1,5 +1,5 @@
 import { auth } from "/firebase-auth.js";
-import { t } from "/i18n.js";
+import { loginPath, t } from "/i18n.js";
 import { sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 const form = document.querySelector("#reset-form");
@@ -12,7 +12,7 @@ form?.addEventListener("submit", async (event) => {
   if (submit) submit.disabled = true;
   message.textContent = t("reset.sending");
   try {
-    await sendPasswordResetEmail(auth, String(email).trim(), { url: new URL("/login/", window.location.origin).href });
+    await sendPasswordResetEmail(auth, String(email).trim(), { url: new URL(loginPath(), window.location.origin).href });
     message.textContent = t("reset.sent");
   } catch {
     message.textContent = t("reset.failed");
