@@ -1,0 +1,24 @@
+{{ define "main" }}
+  <section id="service-conversation" class="auth conversation-landing" hidden>
+    <a id="conversation-home-link" class="conversation-home-link" href="{{ "/" | relLangURL }}">← vandenboom.icu</a>
+    <p id="conversation-kicker" class="conversation-kicker"></p>
+    <p id="conversation-greeting" class="conversation-greeting"></p>
+    <h1 id="conversation-heading"></h1>
+    <p id="conversation-lead" class="conversation-lead"></p>
+
+    <section class="conversation-section" aria-labelledby="conversation-start">
+      <h2 id="conversation-start"></h2>
+      <p id="conversation-start-copy"></p>
+    </section>
+
+    <section class="conversation-section" aria-labelledby="conversation-next">
+      <h2 id="conversation-next"></h2>
+      <p id="conversation-next-copy"></p>
+    </section>
+
+    <a id="conversation-contact" class="button-link conversation-contact" href="{{ "/contact/" | relLangURL }}"></a>
+    <a id="conversation-account-link" class="conversation-account-link" href="{{ "/account/" | relLangURL }}"></a>
+  </section>
+  <p id="conversation-access-status" class="conversation-access-status" role="status" aria-live="polite"></p>
+  <script type="module" src="{{ "account-construction.js" | relURL }}"></script>
+{{ end }}
