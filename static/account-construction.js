@@ -4,17 +4,11 @@ import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/fi
 const status = document.querySelector("#conversation-access-status");
 const page = document.querySelector("#service-conversation");
 const greeting = document.querySelector("#conversation-greeting");
-const languageButtons = {
-  nl: document.querySelector("#language-nl"),
-  en: document.querySelector("#language-en"),
-};
 let authCheckVersion = 0;
 let activeUser = null;
 
 const copy = {
   nl: {
-    title: "Een gesprek over wat je nodig hebt · vandenboom.icu",
-    languageLabel: "Taal kiezen",
     status: "Je account wordt gecontroleerd…",
     home: "← vandenboom.icu",
     kicker: "Een eerste gesprek",
@@ -31,8 +25,6 @@ const copy = {
     error: "Ik kon je account niet bevestigen. Log <a href=\"/login/\">in</a> en probeer het opnieuw.",
   },
   en: {
-    title: "A conversation about what you need · vandenboom.icu",
-    languageLabel: "Choose language",
     status: "Checking your account…",
     home: "← vandenboom.icu",
     kicker: "A first conversation",
@@ -50,60 +42,31 @@ const copy = {
   },
 };
 
-function getLanguage() {
-  const requested = new URL(window.location.href).searchParams.get("lang")?.toLowerCase();
-  if (requested === "nl" || requested === "en") return requested;
-  return "nl";
-}
-
-let language = getLanguage();
+const language = document.documentElement.lang.toLowerCase().startsWith("nl") ? "nl" : "en";
+const text = copy[language];
+document.title = language === "nl"
+  ? "Een gesprek over wat je nodig hebt · vandenboom.icu"
+  : "A conversation about what you need · vandenboom.icu";
+status.textContent = text.status;
+document.querySelector("#conversation-home-link").textContent = text.home;
+document.querySelector("#conversation-kicker").textContent = text.kicker;
+document.querySelector("#conversation-heading").textContent = text.heading;
+document.querySelector("#conversation-lead").textContent = text.lead;
+document.querySelector("#conversation-start").textContent = text.startHeading;
+document.querySelector("#conversation-start-copy").textContent = text.startCopy;
+document.querySelector("#conversation-next").textContent = text.nextHeading;
+document.querySelector("#conversation-next-copy").textContent = text.nextCopy;
+document.querySelector("#conversation-contact").textContent = text.contact;
+document.querySelector("#conversation-account-link").textContent = text.account;
 
 function renderGreeting() {
   if (!activeUser) return;
   const profile = activeUser.profile || {};
   const name = [profile.firstName, profile.displayName]
     .find((value) => typeof value === "string" && value.trim());
-  const greetingName = name ? name.trim() : copy[language].fallbackName;
-  greeting.textContent = copy[language].greeting(greetingName, activeUser.email);
+  const greetingName = name ? name.trim() : text.fallbackName;
+  greeting.textContent = text.greeting(greetingName, activeUser.email);
 }
-
-function setLanguage(nextLanguage, updateUrl = true) {
-  if (!copy[nextLanguage]) return;
-  language = nextLanguage;
-  const text = copy[language];
-  document.documentElement.lang = language;
-  document.title = text.title;
-  document.querySelector(".conversation-language").setAttribute("aria-label", text.languageLabel);
-  status.textContent = text.status;
-  document.querySelector("#conversation-home-link").textContent = text.home;
-  document.querySelector("#conversation-kicker").textContent = text.kicker;
-  document.querySelector("#conversation-heading").textContent = text.heading;
-  document.querySelector("#conversation-lead").textContent = text.lead;
-  document.querySelector("#conversation-start").textContent = text.startHeading;
-  document.querySelector("#conversation-start-copy").textContent = text.startCopy;
-  document.querySelector("#conversation-next").textContent = text.nextHeading;
-  document.querySelector("#conversation-next-copy").textContent = text.nextCopy;
-  document.querySelector("#conversation-contact").textContent = text.contact;
-  document.querySelector("#conversation-contact").href = language === "nl" ? "/contact/" : "/en/contact/";
-  document.querySelector("#conversation-account-link").textContent = text.account;
-  for (const [code, button] of Object.entries(languageButtons)) {
-    const selected = code === language;
-    button.setAttribute("aria-pressed", String(selected));
-    if (selected) button.setAttribute("aria-current", "true");
-    else button.removeAttribute("aria-current");
-  }
-  renderGreeting();
-  document.dispatchEvent(new CustomEvent("site-language-change", { detail: { language } }));
-  if (updateUrl) {
-    const url = new URL(window.location.href);
-    url.searchParams.set("lang", language);
-    window.history.replaceState(null, "", url);
-  }
-}
-
-languageButtons.nl.addEventListener("click", () => setLanguage("nl"));
-languageButtons.en.addEventListener("click", () => setLanguage("en"));
-setLanguage(language, false);
 
 onAuthStateChanged(auth, async (user) => {
   const version = ++authCheckVersion;
@@ -140,6 +103,6 @@ onAuthStateChanged(auth, async (user) => {
     status.hidden = true;
   } catch {
     if (version !== authCheckVersion) return;
-    status.innerHTML = copy[language].error;
+    status.innerHTML = text.error;
   }
 });
