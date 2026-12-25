@@ -81,6 +81,6 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
       }
     }
 
-    return json({ error: "Registration could not be completed. Please try again later." }, 500);
+    return json({ error: "Registration could not be completed. Please try again later.", diagnostic: stage }, 500);
   }
 };
