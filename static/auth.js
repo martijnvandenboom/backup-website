@@ -1,6 +1,39 @@
 const message = document.querySelector("#message");
 const show = (text) => { if (message) message.textContent = text; };
 
+async function postJson(url, payload) {
+  let response;
+  try {
+    response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload),
+      credentials: "same-origin",
+      cache: "no-store",
+    });
+  } catch {
+    throw new Error("Network request failed. Check your connection, then try again.");
+  }
+
+  const contentType = response.headers.get("content-type") || "";
+  if (!contentType.toLowerCase().includes("application/json")) {
+    throw new Error(`Server returned HTTP ${response.status} with an unexpected response type.`);
+  }
+
+  let result;
+  try {
+    result = await response.json();
+  } catch {
+    throw new Error(`Server returned HTTP ${response.status}, but its response was not valid JSON.`);
+  }
+
+  if (!response.ok) {
+    const detail = typeof result.error === "string" ? result.error : "The request was rejected.";
+    throw new Error(`HTTP ${response.status}: ${detail}`);
+  }
+  return result;
+}
+
 document.querySelector("#register-form")?.addEventListener("submit", async (event) => {
   event.preventDefault();
   const form = new FormData(event.currentTarget);
@@ -8,17 +41,13 @@ document.querySelector("#register-form")?.addEventListener("submit", async (even
   if (submit) submit.disabled = true;
   show("Creating your account…");
   try {
-    const response = await fetch("/api/auth/register", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: form.get("email"), password: form.get("password") }),
-      credentials: "same-origin",
-      cache: "no-store",
+    const result = await postJson("/api/auth/register", {
+      email: form.get("email"),
+      password: form.get("password"),
     });
-    const result = await response.json();
-    show(result.message ?? result.error ?? "Registration could not be completed.");
-  } catch {
-    show("Unable to contact the server. Please try again.");
+    show(result.message ?? "Registration could not be completed.");
+  } catch (error) {
+    show(error.message ?? "Registration failed.");
   } finally {
     if (submit) submit.disabled = false;
   }
@@ -31,15 +60,10 @@ document.querySelector("#login-form")?.addEventListener("submit", async (event) 
   if (submit) submit.disabled = true;
   show("Signing in…");
   try {
-    const response = await fetch("/api/auth/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: form.get("email"), password: form.get("password") }),
-      credentials: "same-origin",
-      cache: "no-store",
+    await postJson("/api/auth/login", {
+      email: form.get("email"),
+      password: form.get("password"),
     });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error ?? "Sign-in failed.");
     location.assign("/account/");
   } catch (error) {
     show(error.message ?? "Sign-in failed.");
@@ -49,26 +73,17 @@ document.querySelector("#login-form")?.addEventListener("submit", async (event) 
 });
 
 document.querySelector("#passkey-button")?.addEventListener("click", async () => {
-  const email = document.querySelector('#login-form input[name="email"]').value.trim();
+  const emailInput = document.querySelector('#login-form input[name="email"]');
+  const email = emailInput?.value.trim() ?? "";
   if (!email) { show("Enter your email address first."); return; }
   show("Waiting for your passkey…");
   try {
     // Load the passkey library only when the user explicitly chooses passkey sign-in.
     // A CDN failure must never prevent password-form handlers from being installed.
     const { startAuthentication } = await import("https://esm.sh/@simplewebauthn/browser@14.2.1");
-    const optionsResponse = await fetch("/api/auth/passkeys?action=authentication-options", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email }), credentials: "same-origin", cache: "no-store",
-    });
-    const options = await optionsResponse.json();
-    if (!optionsResponse.ok) throw new Error(options.error ?? "Passkey sign-in is unavailable.");
+    const options = await postJson("/api/auth/passkeys?action=authentication-options", { email });
     const credential = await startAuthentication({ optionsJSON: options });
-    const verifyResponse = await fetch("/api/auth/passkeys?action=authentication-verify", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ response: credential }), credentials: "same-origin", cache: "no-store",
-    });
-    const result = await verifyResponse.json();
-    if (!verifyResponse.ok) throw new Error(result.error ?? "Passkey sign-in failed.");
+    await postJson("/api/auth/passkeys?action=authentication-verify", { response: credential });
     location.assign("/account/");
   } catch (error) {
     show(error.message ?? "Passkey sign-in failed.");
