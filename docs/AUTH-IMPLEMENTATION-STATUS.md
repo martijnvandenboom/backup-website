@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-25  
 **Branch:** feature/user-accounts-auth  
-**Status:** Existing custom authentication is present but incomplete. Firebase project and Web app are configured; Firebase migration implementation has not started. Preview only.
+**Status:** Existing custom authentication is present but incomplete. Firebase project and Web app are configured, and the Preview D1 identity column is applied. Firebase login/backend migration is still pending. Preview only.
 
 ## Firebase project setup
 
@@ -81,8 +81,9 @@ The current SimpleWebAuthn implementation is coupled to custom D1 sessions. Leav
 - [x] Firebase Web app registered and public client configuration recorded in `static/firebase-config.js`.
 - [x] Email/Password and Google providers enabled; production and stable Preview domains authorized.
 - [x] `FIREBASE_PROJECT_ID=vandenboom-icu` added to Cloudflare Pages Preview and Production.
+- [x] Firebase verification and password-reset templates reviewed; both use default Firebase action links.
 - [ ] Firebase ID-token verifier implemented in Pages Functions.
-- [ ] D1 `firebase_uid` migration applied to Preview only.
+- [x] D1 `firebase_uid` migration applied to Preview only.
 - [ ] Profile provisioning and status/role enforcement implemented.
 - [ ] Frontend registration/login/logout migrated to Firebase SDK.
 - [ ] Email verification and password-reset handlers implemented.
