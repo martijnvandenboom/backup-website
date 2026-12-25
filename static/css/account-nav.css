@@ -1,0 +1,68 @@
+#account-bar {
+  position: fixed;
+  top: 3.5em;
+  left: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+  min-height: 2.25em;
+  padding: 0.25em 1.5em;
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  color: #333;
+  font-family: "Raleway", Helvetica, sans-serif;
+  font-size: 0.7em;
+  line-height: 1.6;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+#account-bar a {
+  border: 0;
+  color: inherit;
+  font-weight: 700;
+}
+
+#account-bar a:hover,
+#account-bar a:focus-visible {
+  color: #168d82;
+}
+
+#account-signed-out {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+#account-email {
+  display: inline-block;
+  max-width: min(72vw, 34em);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+#account-email[hidden],
+#account-signed-out[hidden] {
+  display: none;
+}
+
+body {
+  margin-top: 5.85em;
+}
+
+@media (max-width: 600px) {
+  #account-bar {
+    padding-right: 0.9em;
+    padding-left: 0.9em;
+  }
+
+  #account-email {
+    max-width: 78vw;
+  }
+}
