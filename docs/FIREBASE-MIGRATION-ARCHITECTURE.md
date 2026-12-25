@@ -170,7 +170,7 @@ Firebase built-in emails avoid needing Brevo for the initial release. If custom 
 
 1. **Firebase project/configuration:** existing project, Web app, Email/Password provider, and stable authorized domains are configured; review email templates.
 2. **Backend token verification:** add a shared verifier using `jose`; validate signature and all required claims.
-3. **D1 mapping:** add `firebase_uid` on Preview only; implement safe profile provisioning and status/role checks.
+3. **D1 mapping:** the unique `firebase_uid` column and index are applied on Preview only; implement safe profile provisioning and status/role checks.
 4. **Frontend migration:** Firebase SDK initialization, register, login, account page, logout, reset flow.
 5. **Email actions:** custom verification/reset handlers and end-to-end action-code handling.
 6. **Security/testing:** verified-email enforcement, suspended users, role authorization, token expiry, logout, rate limiting, CSP/referrer/no-store, no sensitive logs.
@@ -192,4 +192,4 @@ Firebase built-in emails avoid needing Brevo for the initial release. If custom 
 
 ## Next action
 
-Implement ID-token verification and D1 profile mapping on Preview. The Firebase project ID is configured in both Cloudflare Pages environments; avoid other Production changes until Preview is validated.
+Implement ID-token verification and safe profile provisioning on Preview. The Firebase project ID is configured in both Cloudflare Pages environments; the Preview D1 mapping column is applied. Keep Production authentication flows and D1 untouched until Preview is validated.
