@@ -1,4 +1,5 @@
 import { auth } from "/firebase-auth.js";
+import { t } from "/i18n.js";
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 const form = document.querySelector("#profile-settings-form");
@@ -24,7 +25,7 @@ async function requestProfile(user, options) {
   });
   let data = {};
   try { data = await response.json(); } catch {}
-  if (!response.ok) throw new Error(typeof data.error === "string" ? data.error : "Unable to update your profile.");
+  if (!response.ok) throw new Error(typeof data.error === "string" ? data.error : t("settings.saveFailed"));
   return data;
 }
 
@@ -44,7 +45,7 @@ onAuthStateChanged(auth, async (user) => {
     }
     showStatus("");
   } catch {
-    showStatus("We couldn’t load your profile. Please sign in again and retry.");
+    showStatus(t("settings.loadFailed"));
   }
 });
 
@@ -64,12 +65,12 @@ form?.addEventListener("submit", async (event) => {
   }
 
   if (saveButton) saveButton.disabled = true;
-  showStatus("Saving your settings…");
+  showStatus(t("settings.saving"));
   try {
     await requestProfile(user, { method: "PATCH", url: "/api/auth/profile", body });
-    showStatus("Your profile settings have been saved.");
+    showStatus(t("settings.saved"));
   } catch (error) {
-    showStatus(error instanceof Error ? error.message : "Unable to save your profile settings.");
+    showStatus(error instanceof Error ? error.message : t("settings.saveFailed"));
   } finally {
     if (saveButton) saveButton.disabled = false;
   }
