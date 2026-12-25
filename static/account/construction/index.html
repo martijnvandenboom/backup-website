@@ -5,34 +5,32 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Cache-Control" content="no-store">
-  <title>Let’s talk about what you need · vandenboom.icu</title>
+  <title>A conversation about what you need · vandenboom.icu</title>
   <link rel="stylesheet" href="/auth.css">
   <link rel="stylesheet" href="/css/conversation-landing.css">
 </head>
 <body>
-  <main class="auth conversation-landing">
+  <p id="conversation-access-status" class="conversation-access-status" role="status" aria-live="polite">Checking your account…</p>
+  <main id="service-conversation" class="auth conversation-landing" hidden>
     <a class="conversation-home-link" href="/">← vandenboom.icu</a>
     <p class="conversation-kicker">A first conversation</p>
-    <h1>Let’s talk about the service you have in mind.</h1>
-    <p class="conversation-lead">Tell me what you’re looking for and what you’d like to achieve. We can start with a chat, a coffee, an online coffee, or a meeting, and talk through what would suit your needs.</p>
+    <p id="conversation-greeting" class="conversation-greeting"></p>
+    <h1>What would you like a hand with?</h1>
+    <p class="conversation-lead">I’d be glad to hear what you have in mind. Whether you know exactly what you need or are still working it out, we can talk through it together.</p>
 
     <section class="conversation-section" aria-labelledby="conversation-start">
-      <h2 id="conversation-start">You don’t need a finished plan</h2>
-      <p>A few details are enough to begin:</p>
-      <ul>
-        <li>what you’d like help with</li>
-        <li>the service or support you have in mind</li>
-        <li>any questions or constraints you’d like to discuss</li>
-      </ul>
+      <h2>Let’s start with what matters to you</h2>
+      <p>Tell me what you’re hoping to achieve, the service or support you’re looking for, and any questions you’d like to explore. You don’t need to have everything figured out before we talk.</p>
     </section>
 
     <section class="conversation-section" aria-labelledby="conversation-next">
-      <h2 id="conversation-next">Choose how to get in touch</h2>
-      <p>Send me a message and mention whether you’d prefer a chat, coffee, online coffee, or a meeting. We can then discuss your needs and a suitable next step.</p>
+      <h2>We can talk in a way that suits you</h2>
+      <p>We could have a chat, meet over coffee, have an online coffee, or arrange a meeting. Let me know what feels comfortable, and we can discuss your needs and a useful next step.</p>
     </section>
 
-    <a class="button-link conversation-contact" href="/contact/">Contact Martijn</a>
+    <a class="button-link conversation-contact" href="/contact/">Start a conversation with Martijn</a>
     <a class="conversation-account-link" href="/account/">Back to your account</a>
   </main>
+  <script type="module" src="/account-construction.js"></script>
 </body>
 </html>
