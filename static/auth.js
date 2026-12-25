@@ -1,5 +1,5 @@
 import { auth } from "/firebase-auth.js";
-import { homePath, t } from "/i18n.js";
+import { homePath, loginPath, t } from "/i18n.js";
 import {
   createUserWithEmailAndPassword,
   GoogleAuthProvider,
@@ -61,7 +61,7 @@ async function finishSignIn(user) {
   if (!user.emailVerified) {
     let verificationSent = false;
     try {
-      await sendEmailVerification(user, { url: new URL("/login/", window.location.origin).href });
+      await sendEmailVerification(user, { url: new URL(loginPath(), window.location.origin).href });
       verificationSent = true;
     } catch {}
     try { await syncProfile(user); } catch {}
