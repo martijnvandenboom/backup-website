@@ -70,6 +70,10 @@ async function finishSignIn(user) {
 }
 
 function showRegistrationComplete(email, verificationSent) {
+  if (message) {
+    message.textContent = "";
+    message.hidden = true;
+  }
   const form = document.querySelector("#register-form");
   if (form) form.hidden = true;
   document.querySelector("#register-intro").hidden = true;
