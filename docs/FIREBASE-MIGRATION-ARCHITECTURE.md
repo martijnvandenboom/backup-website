@@ -1,0 +1,195 @@
+# Firebase Authentication migration architecture
+
+**Last updated:** 2026-12-25  
+**Website:** https://vandenboom.icu  
+**Repository:** martijnvandenboom/backup-website  
+**Working branch:** feature/user-accounts-auth  
+**Status:** Architecture selected; implementation not started. Preview only.
+
+## Decision
+
+Use **Firebase Authentication** as the sole authority for user identity, passwords, registration, login, email verification, password reset, and email changes.
+
+Keep Cloudflare Pages + Hugo + Pages Functions as the website and application backend. Keep Cloudflare D1 for application profiles, roles, account status, audit data, and future application-specific data. Do not build a second password/session system in D1.
+
+The user explicitly selected Firebase Authentication. Brevo is not the next step and is not required for the initial migration; use Firebase's built-in account-management emails first. Custom SMTP (including Brevo) can be considered later if necessary.
+
+## Target architecture
+
+```text
+Browser
+  |-- Hugo pages + Firebase Web SDK
+  |      |-- create account / sign in / sign out
+  |      |-- email verification / password reset
+  |      |-- Firebase ID token
+  |
+  | Authorization: Bearer <Firebase ID token>
+  v
+Cloudflare Pages Functions
+  |-- Verify Firebase ID token signature and claims
+  |-- Enforce email_verified where required
+  |-- Look up application profile by firebase_uid
+  |-- Enforce D1 account status and role
+  v
+Cloudflare D1
+  |-- users/profile + firebase_uid
+  |-- roles and application status
+  |-- audit events and application data
+
+Firebase Authentication
+  |-- identity, password, email actions, refresh tokens
+  |-- built-in verification and reset email delivery
+```
+
+## Responsibilities
+
+### Firebase Authentication
+
+- Email/password registration and login.
+- Password storage and password verification.
+- Email verification and password reset.
+- Email changes and account lifecycle.
+- Client SDK refresh-token handling and sign-out.
+- Firebase user UID is the external identity key.
+
+Enable Email/Password sign-in. Start on the Spark (no-cost) plan. Keep Analytics disabled unless explicitly needed. Configure only the required authorized domains.
+
+### Cloudflare Pages Functions
+
+For protected API requests, the browser sends:
+
+```http
+Authorization: Bearer <Firebase ID token>
+```
+
+The backend must validate the ID token before trusting any identity claim. Use a maintained JWT library such as `jose` and Google's Firebase Secure Token public signing keys. Validate at least:
+
+- RS256 signature and matching `kid`;
+- `aud` equals the configured Firebase project ID;
+- `iss` equals `https://securetoken.google.com/<projectId>`;
+- `exp`, `iat`, and `auth_time` are valid;
+- non-empty `sub` (Firebase UID);
+- `email_verified === true` for endpoints requiring verified email.
+
+Set `FIREBASE_PROJECT_ID` as a non-secret Pages environment variable. Do not put service-account JSON/private keys in the repository or Pages. Normal ID-token verification uses Google's public keys and does not require a service-account private key.
+
+Never accept a UID, email, role, or verification state from the request body as authoritative. Derive identity from the verified token. Load role and application status from D1. Reject suspended/disabled application profiles even if a previously issued ID token remains cryptographically valid.
+
+### Cloudflare D1
+
+Add a unique `firebase_uid` column to the existing `users` table. Keep the existing internal `id` as the stable application profile primary key. Keep profile fields, application role, account status, timestamps, and audit records.
+
+Suggested mapping:
+
+- `users.id`: existing internal profile ID;
+- `users.firebase_uid`: unique Firebase UID;
+- `users.email`: synchronized verified email;
+- `users.status`: application state (pending/active/suspended);
+- `users.role`: server-controlled application role.
+
+Do not let clients assign or change roles. Define a safe first-login/profile-provisioning path. A Firebase account should not gain application access until the D1 profile is created and its status is active.
+
+## Frontend flows
+
+### Registration
+
+1. Use Firebase SDK `createUserWithEmailAndPassword`.
+2. Send verification email using `sendEmailVerification`.
+3. Create/synchronize the D1 application profile using the authenticated Firebase ID token.
+4. Keep application status pending until email verification is confirmed.
+5. After verification, refresh the user's ID token and synchronize the verified state with the backend.
+6. Backend enforces verified-email and active-profile requirements.
+
+### Login and logout
+
+- Login with Firebase SDK `signInWithEmailAndPassword`.
+- Firebase SDK manages ID-token refresh.
+- Send ID token as Bearer authorization for API calls.
+- Logout with Firebase SDK `signOut`.
+- Do not create a parallel D1 password/session cookie system.
+
+### Email verification and password reset
+
+Use Firebase's action-code flow with custom action handler pages hosted on vandenboom.icu, for example:
+
+- `/verify-email/`
+- `/reset-password/`
+
+Use Firebase SDK functions such as `applyActionCode`, `verifyPasswordResetCode`, and `confirmPasswordReset`. Handle action modes and invalid/expired codes safely. Firebase action links carry an action code in their query parameters; do not log it, expose it to analytics, or forward it in referrers. Use no-store/no-referrer protections, no third-party scripts on these pages, and clear sensitive URL state from browser history as early as the flow safely permits. Show a deliberate confirmation step where appropriate.
+
+Use Firebase's built-in email templates initially. Custom SMTP can be configured later in Firebase Authentication email-template settings if branded delivery or a different provider is needed. Do not integrate Brevo before there is a concrete requirement.
+
+## Existing implementation and migration impact
+
+The current branch contains a custom authentication system:
+
+- PBKDF2-HMAC-SHA-256 password hashing (600,000 iterations);
+- custom D1 sessions and `__Host-vdb_session` cookie;
+- custom email-verification and password-reset token tables;
+- custom login/register/logout/me/verification endpoints;
+- SimpleWebAuthn passkey endpoints coupled to the custom session model.
+
+These components must be migrated deliberately. Do not leave both systems active as competing authorities.
+
+### Password hash compatibility
+
+The existing custom hashes use PBKDF2-SHA-256 with 600,000 rounds, a 16-byte salt, and a 256-bit result. Firebase's documented PBKDF2_SHA256 import configuration has a maximum rounds value of 120,000. Therefore the current 600,000-round hashes cannot be imported directly using that Firebase configuration.
+
+Do not export plaintext passwords or weaken the existing hashes to force an import. The last known handoff said Production D1 had no auth migrations applied, but verify the actual Preview and Production account state before choosing the migration path. If real users exist, plan a controlled password reset/re-enrollment or another explicitly validated migration strategy. Existing Preview test users can be recreated.
+
+### Passkeys
+
+Keep the existing `passkeys` and `webauthn_challenges` code/tables dormant during the initial Firebase migration. The current custom WebAuthn endpoints are coupled to the old D1 session model and cannot simply be assumed to work with Firebase identity. Design passkey support as a separate phase after the core Firebase flow is stable. Do not claim compatibility without a tested design.
+
+### D1 schema cleanup
+
+Initially add `firebase_uid` and preserve existing profile/role data. Stop using `password_hash`, custom session tables, and custom verification/reset token tables only after the Firebase flow is fully tested. Keep old schema/data during a rollback window. Drop obsolete columns/tables only after explicit review and a tested backup/rollback plan.
+
+## Firebase project setup
+
+Suggested project name: `vandenboom-icu-auth`.
+
+1. Create a Firebase project on Spark.
+2. Keep Google Analytics disabled initially.
+3. Register a Web app.
+4. Enable Authentication > Sign-in method > Email/Password.
+5. Add `vandenboom.icu` as an authorized domain.
+6. Add a stable Preview hostname for testing. Hashed Cloudflare Pages deployment hostnames change, so do not assume one old preview URL will remain valid. Prefer a stable branch alias/custom preview domain rather than authorizing arbitrary preview hosts.
+7. Configure sender name, From address, Reply-to, and built-in email templates.
+8. Record the Firebase project ID and public Web app configuration. Firebase Web API keys are client configuration, not service-account private keys; still restrict them appropriately where supported.
+
+Do not share secrets in chat. Do not commit service-account credentials or private keys.
+
+## Cost and quota notes
+
+The initial design is intended to remain on Firebase Spark at no cost. Firebase Authentication has documented per-operation limits, including verification and password-reset email quotas, and abuse protections. Spark does not provide the same SLA as paid Identity Platform. Recheck current official quotas and terms during setup; do not promise unlimited email delivery or an uptime SLA.
+
+Firebase built-in emails avoid needing Brevo for the initial release. If custom SMTP is later selected, review provider pricing and domain authentication first.
+
+## Implementation phases
+
+1. **Firebase project/configuration:** create project, Web app, Email/Password provider, authorized domains, templates.
+2. **Backend token verification:** add a shared verifier using `jose`; validate signature and all required claims.
+3. **D1 mapping:** add `firebase_uid` on Preview only; implement safe profile provisioning and status/role checks.
+4. **Frontend migration:** Firebase SDK initialization, register, login, account page, logout, reset flow.
+5. **Email actions:** custom verification/reset handlers and end-to-end action-code handling.
+6. **Security/testing:** verified-email enforcement, suspended users, role authorization, token expiry, logout, rate limiting, CSP/referrer/no-store, no sensitive logs.
+7. **Retirement:** remove old password/session/token flows only after successful Preview validation and rollback review; handle passkeys separately.
+
+## Preview acceptance criteria
+
+- Registration and login work using Firebase SDK.
+- Firebase verification email is delivered and action handler works.
+- Unverified users cannot access protected application endpoints.
+- Valid ID tokens are accepted; invalid, expired, wrong-audience, wrong-issuer, or wrong-signature tokens are rejected.
+- Backend derives UID/email only from verified claims.
+- D1 profile is mapped to the correct Firebase UID.
+- Suspended profiles are denied; roles come only from D1.
+- Password reset works end-to-end.
+- Logout clears Firebase client state and protected calls fail after token expiry/sign-out.
+- No passwords, ID tokens, refresh tokens, action codes, or API secrets are logged.
+- Production D1, secrets, Pages configuration, and `main` remain untouched.
+
+## Next action
+
+Create the Firebase project on Spark and configure Email/Password plus the stable Preview authorized domain. Then record the non-secret project ID and public Web app configuration in the project configuration plan; implementation can begin after the actual project settings are confirmed.
