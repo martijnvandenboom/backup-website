@@ -147,18 +147,18 @@ Initially add `firebase_uid` and preserve existing profile/role data. Stop using
 
 ## Firebase project setup
 
-Suggested project name: `vandenboom-icu-auth`.
+The existing Firebase project is configured for this website:
 
-1. Create a Firebase project on Spark.
-2. Keep Google Analytics disabled initially.
-3. Register a Web app.
-4. Enable Authentication > Sign-in method > Email/Password.
-5. Add `vandenboom.icu` as an authorized domain.
-6. Add a stable Preview hostname for testing. Hashed Cloudflare Pages deployment hostnames change, so do not assume one old preview URL will remain valid. Prefer a stable branch alias/custom preview domain rather than authorizing arbitrary preview hosts.
-7. Configure sender name, From address, Reply-to, and built-in email templates.
-8. Record the Firebase project ID and public Web app configuration. Firebase Web API keys are client configuration, not service-account private keys; still restrict them appropriately where supported.
+- Project ID: `vandenboom-icu` (Spark plan).
+- Registered Web app nickname: `vandenboom.icu`.
+- Web app ID: `1:354105323540:web:c8c50c1fa9d29b1ca23701`.
+- Email/Password and Google sign-in providers are enabled.
+- Authorized domains include `vandenboom.icu` and `feature-user-accounts-auth.backup-website.pages.dev`, plus Firebase defaults.
+- Analytics is not linked.
+- Public Web SDK configuration is recorded in `static/firebase-config.js`.
+- Cloudflare Pages Preview does not yet have a `FIREBASE_PROJECT_ID` environment variable.
 
-Do not share secrets in chat. Do not commit service-account credentials or private keys.
+Email template settings have not been reviewed. Do not commit service-account credentials or private keys.
 
 ## Cost and quota notes
 
@@ -168,7 +168,7 @@ Firebase built-in emails avoid needing Brevo for the initial release. If custom 
 
 ## Implementation phases
 
-1. **Firebase project/configuration:** create project, Web app, Email/Password provider, authorized domains, templates.
+1. **Firebase project/configuration:** existing project, Web app, Email/Password provider, and stable authorized domains are configured; review email templates.
 2. **Backend token verification:** add a shared verifier using `jose`; validate signature and all required claims.
 3. **D1 mapping:** add `firebase_uid` on Preview only; implement safe profile provisioning and status/role checks.
 4. **Frontend migration:** Firebase SDK initialization, register, login, account page, logout, reset flow.
@@ -192,4 +192,4 @@ Firebase built-in emails avoid needing Brevo for the initial release. If custom 
 
 ## Next action
 
-Create the Firebase project on Spark and configure Email/Password plus the stable Preview authorized domain. Then record the non-secret project ID and public Web app configuration in the project configuration plan; implementation can begin after the actual project settings are confirmed.
+Set `FIREBASE_PROJECT_ID=vandenboom-icu` in the Cloudflare Pages Preview environment, then implement ID-token verification and D1 profile mapping on Preview. Do not change Production or `main`.
