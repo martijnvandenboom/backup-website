@@ -36,9 +36,10 @@ onAuthStateChanged(auth, async (user) => {
     }
 
     const profile = data.user.profile || {};
-    const name = [profile.displayName, profile.firstName, user.displayName]
+    const name = [profile.firstName, profile.displayName]
       .find((value) => typeof value === "string" && value.trim());
-    greeting.textContent = name ? "Hi " + name.trim() + "," : "Hi there,";
+    const greetingName = name ? name.trim() : "reader";
+    greeting.textContent = `Dear ${greetingName}, thank you for registering with your email address: ${user.email}.`;
     page.hidden = false;
     status.hidden = true;
   } catch {
