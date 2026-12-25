@@ -12,6 +12,8 @@ body {
   align-items: center;
   gap: 0.65em;
   width: 100%;
+  box-sizing: border-box;
+  height: 2.25em;
   min-height: 2.25em;
   padding: 0.25em 1.5em;
   background: rgba(255, 255, 255, 0.97);
