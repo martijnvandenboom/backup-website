@@ -16,8 +16,6 @@ export const onRequestDelete: PagesFunction<AuthEnv> = async ({ request, env }) 
     return json({ error: "Authentication service is not configured" }, 503);
   }
   if (!identity) return json({ error: "Authentication required" }, 401);
-  if (!identity.emailVerified) return json({ error: "A verified email address is required" }, 403);
-
   const now = Math.floor(Date.now() / 1000);
   if (now - identity.authTime > 5 * 60) {
     return json({ error: "Recent sign-in required. Re-authenticate and try again." }, 403);
