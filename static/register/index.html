@@ -26,6 +26,12 @@
       <h2 id="registration-success-heading">Your next steps</h2>
       <p>Account email: <strong id="registration-email"></strong></p>
       <p id="registration-status" role="status" aria-live="polite"></p>
+      <p>If the message did not arrive or its link expired, <a id="show-resend-verification" href="#resend-verification-form">resend the verification email</a>.</p>
+      <form id="resend-verification-form" hidden>
+        <label>Password<input name="password" type="password" autocomplete="current-password" minlength="12" maxlength="128" required></label>
+        <button id="resend-verification-button" type="submit">Send a fresh verification email</button>
+      </form>
+      <p id="resend-verification-status" role="status" aria-live="polite"></p>
       <p>vandenboom.icu uses Firebase Authentication to verify email addresses and manage sign-in. Google acquired Firebase in 2014.</p>
       <a class="button-link" href="/login/">Continue to sign in</a>
     </section>
