@@ -4,8 +4,7 @@ var toggles = {
   ".theme-toggle": "#theme-menu",
   ".lang-toggle": "#lang-menu",
   ".share-toggle": "#share-menu",
-  ".nav-toggle": "#site-nav-menu",
-  ".account-menu-toggle": "#account-menu"
+  ".nav-toggle": "#site-nav-menu"
 };
 
 $.each(toggles, function(toggle, menu) {
@@ -23,15 +22,13 @@ $.each(toggles, function(toggle, menu) {
       }
       if (menu == "#search-input") {$("#search-results").toggleClass("active");}
     }
-    $(".account-menu-toggle").attr("aria-expanded", String($("#account-menu").hasClass("active")));
   });
 });
 
 // Click anywhere outside a flyout to close
 $(document).on("click", function(e) {
-  if ($(e.target).closest(".lang-toggle, #lang-menu, .share-toggle, #share-menu, .search-toggle, #search-input, #search-results .mini-post,  .theme-toggle, #theme-menu, .nav-toggle, #site-nav, .account-menu-toggle, #account-menu").length === 0) {
+  if ($(e.target).closest(".lang-toggle, #lang-menu, .share-toggle, #share-menu, .search-toggle, #search-input, #search-results .mini-post,  .theme-toggle, #theme-menu, .nav-toggle, #site-nav").length === 0) {
     $(".menu").removeClass("active");
-    $(".account-menu-toggle").attr("aria-expanded", "false");
     $("#wrapper").removeClass('overlay');
   }
 });

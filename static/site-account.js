@@ -16,6 +16,34 @@ function resetAccountMenu() {
   menuToggle?.setAttribute("aria-expanded", "false");
 }
 
+menuToggle?.addEventListener("click", (event) => {
+  event.preventDefault();
+
+  const shouldOpen = !menu?.classList.contains("active");
+  document.querySelectorAll(".menu.active").forEach((openMenu) => {
+    openMenu.classList.remove("active");
+  });
+
+  if (shouldOpen) {
+    menu?.classList.add("active");
+  }
+
+  menuToggle.setAttribute("aria-expanded", String(shouldOpen));
+});
+
+document.addEventListener("click", (event) => {
+  if (menu?.classList.contains("active") && !menuWrap?.contains(event.target)) {
+    resetAccountMenu();
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menu?.classList.contains("active")) {
+    resetAccountMenu();
+    menuToggle?.focus();
+  }
+});
+
 logoutButton?.addEventListener("click", async () => {
   logoutButton.disabled = true;
   try {
