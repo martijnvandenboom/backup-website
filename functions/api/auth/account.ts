@@ -31,9 +31,12 @@ export const onRequestDelete: PagesFunction<AuthEnv> = async ({ request, env }) 
     if (!profile) return json({ ok: true });
 
     await env.DB.batch([
-      env.DB.prepare(
-        "INSERT INTO audit_events (id,user_id,event_type,metadata) VALUES (?,?,?,?)"
-      ).bind(crypto.randomUUID(), profile.id, "account_deleted", '{"source":"self_service"}'),
+      env.DB.prepare("DELETE FROM audit_events WHERE user_id=?").bind(profile.id),
+      env.DB.prepare("DELETE FROM email_verification_tokens WHERE user_id=?").bind(profile.id),
+      env.DB.prepare("DELETE FROM password_reset_tokens WHERE user_id=?").bind(profile.id),
+      env.DB.prepare("DELETE FROM sessions WHERE user_id=?").bind(profile.id),
+      env.DB.prepare("DELETE FROM passkeys WHERE user_id=?").bind(profile.id),
+      env.DB.prepare("DELETE FROM webauthn_challenges WHERE user_id=?").bind(profile.id),
       env.DB.prepare("DELETE FROM users WHERE id=?").bind(profile.id),
     ]);
     return json({ ok: true });
