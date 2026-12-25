@@ -15,6 +15,7 @@ $.each(toggles, function(toggle, menu) {
     } else {
       $(".menu").not($(menu + ".menu")).removeClass("active");
       $(menu).addClass("active");
+      if (menu == "#search-input") { $("#search").addClass("active"); }
       if (menu == "#account-menu") {
         $("#wrapper").removeClass("overlay");
       } else {
