@@ -11,7 +11,7 @@ form?.addEventListener("submit", async (event) => {
   if (submit) submit.disabled = true;
   message.textContent = "Sending reset link…";
   try {
-    await sendPasswordResetEmail(auth, String(email).trim(), { url: "https://vandenboom.icu/login/" });
+    await sendPasswordResetEmail(auth, String(email).trim(), { url: new URL("/login/", window.location.origin).href });
     message.textContent = "If an account exists for that address, Firebase has sent a password reset link.";
   } catch {
     message.textContent = "Unable to send the reset link right now. Check the address and try again.";
