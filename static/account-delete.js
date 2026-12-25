@@ -55,7 +55,7 @@ async function deleteAccount(provider) {
 
   if (deleteButton) deleteButton.disabled = true;
   if (googleButton) googleButton.disabled = true;
-  showStatus("Confirming your identity…");
+  showStatus(t("delete.confirming"));
   let profileRemoved = false;
 
   try {
@@ -89,9 +89,7 @@ async function deleteAccount(provider) {
     if (!response?.ok) {
       let result = {};
       try { result = await response?.json(); } catch {}
-      showStatus(typeof result.error === "string"
-        ? result.error
-        : t("delete.dataFailed"));
+      showStatus(t("delete.dataFailed"));
       return;
     }
 
@@ -99,7 +97,7 @@ async function deleteAccount(provider) {
     // Remove the Firebase identity only after the site's account data is gone.
     await deleteUser(user);
 
-    showStatus("Your account has been deleted. Returning to vandenboom.icu…");
+    showStatus(t("delete.deleted"));
     window.setTimeout(() => window.location.assign(homePath()), 900);
   } catch (error) {
     showStatus(profileRemoved
