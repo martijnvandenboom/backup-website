@@ -5,7 +5,7 @@
   <a href="#" lang="{{ .Site.Language.Lang }}" class="nav link active">{{ .Site.Language.Label }} ({{ .Site.Language.Lang }})</a>
   {{ if .IsTranslated -}}
     {{ range .Translations }}
-      <a href="{{ .Permalink }}" lang="{{ .Lang }}" class="nav link">{{ .Language.Label }} ({{ .Lang }})</a>
+      <a href="{{ .RelPermalink }}" lang="{{ .Lang }}" class="nav link">{{ .Language.Label }} ({{ .Lang }})</a>
     {{ end }}
   {{ else }}
     {{ range hugo.Sites }}
