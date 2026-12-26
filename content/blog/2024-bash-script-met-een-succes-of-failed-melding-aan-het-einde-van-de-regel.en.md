@@ -7,7 +7,7 @@ categories:
 tags:
   - bash
   - script
-  - succes
+  - success
   - failed
   - melding
   - einde
@@ -27,7 +27,7 @@ success_message="Your command was successful"
 failed_message="Your command failed"
 
 # Set the "OK" string in green
-ok="$(tput setaf 2)[SUCCES]$(tput sgr0)"
+ok="$(tput setaf 2)[SUCCESS]$(tput sgr0)"
 failed="$(tput setaf 1)[FAILED]$(tput sgr0)"
 
 # Get the width of the terminal

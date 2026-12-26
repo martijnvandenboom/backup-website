@@ -21,7 +21,7 @@ authorImage: uploads/Martijn_001.jpg
 comments: true
 share: true
 ---
-Is computeren je hobby en heb je altijd al een Apple Mac willen proberen? Een tip / aanrader is dan OpenCore Lagacy Patcher.
+Is computeren je hobby en heb je altijd al een Apple Mac willen proberen? Een tip / aanrader is dan OpenCore Legacy Patcher.
 
 Zie de officiele website: <a href="https://github.com/dortania/OpenCore-Legacy-Patcher/releases">https://github.com/dortania/OpenCore-Legacy-Patcher/releases</a>
 

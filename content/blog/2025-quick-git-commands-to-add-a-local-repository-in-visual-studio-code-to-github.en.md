@@ -25,5 +25,5 @@ T﻿ype in the terminal of Visual Studio Code
 C﻿reate a new repository on GitHub
 
 > \#﻿ git remote add origin <the new .git URL>\
-> Example: #﻿ git remote add orign https://github.com/martijnvandenboom/Java_tools.git\
+> Example: #﻿ git remote add origin https://github.com/martijnvandenboom/Java_tools.git\
 > #﻿ git push -u origin main

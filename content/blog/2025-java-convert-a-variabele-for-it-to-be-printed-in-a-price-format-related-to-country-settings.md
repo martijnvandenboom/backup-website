@@ -1,5 +1,5 @@
 ---
-title: Java een variabele omzetten om af te drukken in een prijsnotatie gerelateerd
+title: Java een variabele omzetten om af te drukken in een prijsnotatie gerelateerde
   aan landinstellingen
 date: 2025-01-05T20:09:27.423Z
 draft: false

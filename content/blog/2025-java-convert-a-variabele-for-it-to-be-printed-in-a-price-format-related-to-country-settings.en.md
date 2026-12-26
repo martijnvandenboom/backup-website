@@ -1,5 +1,5 @@
 ---
-title: Java convert a variabele for it to be printed in a price format related
+title: Java convert a variable to be printed in a price format related
   to country settings
 date: 2025-01-05T20:09:27.423Z
 draft: false

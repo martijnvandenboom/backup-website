@@ -1,5 +1,5 @@
 ---
-title: This version of BootCamp is not intented for this computer
+title: This version of BootCamp is not intended for this computer
 date: 2025-04-28T16:04:39.408Z
 draft: false
 categories:
@@ -21,7 +21,7 @@ D﻿ear reader,\
 \
 R﻿ecently I updated my Windows version of my MacBook Pro 16,1 BootCamp setup to Windows 11. Now I ran into the problem that my build in keyboard and trackpad were not working anymore. I had to overcome this issue by connecting a separate keyboard and mouse on a USB port.
 
-I﻿ downloaded the software in the BootCamp utility on macOS that is compatible with my laptop, in this case version: Boot Camp drivers 6.1.6655. But when trying to startup the setup.exe I get the following error: This version of boot camp is not intented for this computer.
+I﻿ downloaded the software in the BootCamp utility on macOS that is compatible with my laptop, in this case version: Boot Camp drivers 6.1.6655. But when trying to startup the setup.exe I get the following error: This version of boot camp is not intended for this computer.
 
 T﻿o come around this follow the instructions below:
 

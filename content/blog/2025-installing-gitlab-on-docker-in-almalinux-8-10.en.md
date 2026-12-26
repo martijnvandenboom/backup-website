@@ -194,7 +194,7 @@ $ sudo reboot
 $ docker ps
 $ watch 'docker ps'
 
-Watch until the proces says: healthy, it take approx. 5 mins for it to be fully running
+Watch until the process reports “healthy”. It takes about five minutes to be fully running.
 </code></pre>
 
 Step X: Updating GitLab

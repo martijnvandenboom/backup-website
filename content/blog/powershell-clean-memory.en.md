@@ -26,7 +26,7 @@ Function Clean-Memory {
       #Write-Host "Variable '$($_.Name)' has been cleaned up."
     }
     catch [Exception] {
-      if ($_.Name -notlike '') { Write-Host "An error has occured. Error Details: $($_.Exception.Message)" }
+      if ($_.Name -notlike '') { Write-Host "An error has occurred. Error Details: $($_.Exception.Message)" }
     }
   }
 

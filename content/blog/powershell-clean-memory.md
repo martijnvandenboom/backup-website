@@ -26,7 +26,7 @@ Function Opschonen-geheugen {
       #Write-Host "Variabele '$($_.Name)' is opgeruimd."
     }
     catch [Exception] {
-      if ($_.Name -notlike '') { Write-Host "An error has occured. Error Details: $($_.Exception.Message)" }
+      if ($_.Name -notlike '') { Write-Host "An error has occurred. Error Details: $($_.Exception.Message)" }
     }
   }
 

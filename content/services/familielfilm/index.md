@@ -1,6 +1,6 @@
 +++
-title = "Familielfilm uit je foto- en videoarchief"
-meta_title = "Familielfilm van 15 minuten uit foto’s en video’s | Van den Boom"
+title = "Familiefilm uit je foto- en videoarchief"
+meta_title = "Familiefilm van 15 minuten uit foto’s en video’s | Van den Boom"
 description = "Rommelige map of schijf? Elke foto en elk filmpje in één Full HD-film van ongeveer 15 minuten, op echte opnamedatum, met jouw muziek onder de foto’s. Offerte op aanvraag."
 headline = "Van een volle map naar één film van een kwartier"
 lead = "Ik zet je foto’s en video’s — telefoonclips, camcorderbestanden, scans — om in één afspeelklare familiefilm van ongeveer 15 minuten, Full HD, klaar voor tv of beamer."

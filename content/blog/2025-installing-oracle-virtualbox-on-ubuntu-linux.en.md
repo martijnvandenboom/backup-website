@@ -36,4 +36,4 @@ T﻿ry the following steps:
 >
 > $﻿ sudo install virtualbox-7.1
 
-D﻿ownload the Extension Pack frm the website: https://www.virtualbox.org/wiki/Downloads
+D﻿ownload the Extension Pack from the website: https://www.virtualbox.org/wiki/Downloads
