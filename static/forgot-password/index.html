@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <title data-i18n="reset.title">Wachtwoord opnieuw instellen · vandenboom.icu</title>
+  <link rel="stylesheet" href="/auth.css">
+</head>
+<body>
+  <main class="auth">
+    <a href="/" data-i18n="common.home">← vandenboom.icu</a>
+    <h1 data-i18n="reset.heading">Wachtwoord opnieuw instellen</h1>
+    <p data-i18n="reset.info">Vul je e-mailadres in. Als er een account bestaat, stuurt Firebase een link om je wachtwoord opnieuw in te stellen.</p>
+    <form id="reset-form">
+      <label><span data-i18n="reset.email">E-mailadres</span><input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+      <button type="submit" data-i18n="reset.submit">Herstellink versturen</button>
+    </form>
+    <p id="message" role="status" aria-live="polite"></p>
+    <p><a href="/login/" data-i18n="reset.back">Terug naar inloggen</a></p>
+  </main>
+  <script type="module" src="/forgot-password.js"></script>
+</body>
+</html>

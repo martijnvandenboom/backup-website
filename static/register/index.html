@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <title data-i18n="register.title">Account aanmaken · vandenboom.icu</title>
+  <link rel="stylesheet" href="/auth.css">
+</head>
+<body>
+  <main class="auth">
+    <a href="/" data-i18n="common.home">← vandenboom.icu</a>
+    <h1 id="register-heading" data-i18n="register.heading">Maak je account aan</h1>
+    <p id="register-intro" data-i18n="register.intro">Registreer met je e-mailadres. Verifieer het voordat je je account gebruikt.</p>
+    <form id="register-form">
+      <label><span data-i18n="register.email">E-mailadres</span><input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+      <label><span data-i18n="register.password">Wachtwoord</span><input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+      <p class="hint" data-i18n="register.hint">Gebruik minimaal 12 tekens.</p>
+      <button type="submit" data-i18n="register.submit">Account aanmaken</button>
+    </form>
+    <div id="register-separator" class="separator" data-i18n="register.or">of</div>
+    <button id="google-signin-button" class="secondary" type="button" data-i18n="register.google">Doorgaan met Google</button>
+    <p id="message" role="status" aria-live="polite"></p>
+    <section id="registration-success" aria-labelledby="registration-success-heading" hidden>
+      <h2 id="registration-success-heading" data-i18n="register.message">Volgende stappen</h2>
+      <p><span data-i18n="register.accountEmail">Account e-mailadres:</span> <strong id="registration-email"></strong></p>
+      <p id="registration-status" role="status" aria-live="polite"></p>
+      <p><span data-i18n="register.resendInfo">Heb je het bericht niet ontvangen of is de link verlopen?</span> <a id="show-resend-verification" href="#resend-verification-form" data-i18n="register.resendLink">verstuur de verificatiemail opnieuw</a></p>
+      <form id="resend-verification-form" hidden>
+        <label><span data-i18n="register.resendPassword">Wachtwoord</span><input name="password" type="password" autocomplete="current-password" minlength="12" maxlength="128" required></label>
+        <button id="resend-verification-button" type="submit" data-i18n="register.resendSubmit">Nieuwe verificatiemail versturen</button>
+      </form>
+      <p id="resend-verification-status" role="status" aria-live="polite"></p>
+      <p data-i18n="register.firebaseInfo">vandenboom.icu gebruikt Firebase Authentication om e-mailadressen te verifiëren en inloggen te beheren. Google heeft Firebase in 2014 overgenomen.</p>
+      <a class="button-link" href="/login/" data-i18n="register.continue">Doorgaan naar inloggen</a>
+    </section>
+    <p id="register-footer"><span data-i18n="register.already">Heb je al een account?</span> <a href="/login/" data-i18n="register.signIn">Inloggen</a></p>
+  </main>
+  <script type="module" src="/auth.js"></script>
+</body>
+</html>

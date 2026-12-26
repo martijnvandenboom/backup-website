@@ -1,0 +1,138 @@
+import { auth } from "/firebase-auth.js";
+import { homePath, t } from "/i18n.js";
+import {
+  deleteUser,
+  EmailAuthProvider,
+  GoogleAuthProvider,
+  onAuthStateChanged,
+  reauthenticateWithCredential,
+  reauthenticateWithPopup,
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const form = document.querySelector("#delete-account-form");
+const passwordField = document.querySelector("#delete-password-field");
+const passwordInput = form?.elements.namedItem("password");
+const confirmationInput = form?.elements.namedItem("confirmation");
+const deleteButton = document.querySelector("#delete-account-button");
+const googleButton = document.querySelector("#delete-google-button");
+const status = document.querySelector("#delete-account-status");
+
+function showStatus(message) {
+  if (status) status.textContent = message;
+}
+
+function providerIds(user) {
+  return new Set((user.providerData || []).map((provider) => provider.providerId));
+}
+
+function friendlyError(error) {
+  switch (error?.code) {
+    case "auth/wrong-password":
+    case "auth/invalid-credential":
+      return t("delete.wrongPassword");
+    case "auth/popup-blocked":
+      return t("delete.popupBlocked");
+    case "auth/popup-closed-by-user":
+      return t("delete.popupCancelled");
+    case "auth/requires-recent-login":
+      return t("delete.recentLogin");
+    default:
+      return t("delete.genericError");
+  }
+}
+
+async function deleteAccount(provider) {
+  const user = auth.currentUser;
+  if (!user) {
+    window.location.assign("/login/");
+    return;
+  }
+  if (String(confirmationInput?.value || "").trim() !== "DELETE") {
+    showStatus(t("delete.typeConfirm"));
+    confirmationInput?.focus();
+    return;
+  }
+
+  if (deleteButton) deleteButton.disabled = true;
+  if (googleButton) googleButton.disabled = true;
+  showStatus(t("delete.confirming"));
+  let profileRemoved = false;
+
+  try {
+    if (provider === "password") {
+      const password = String(passwordInput?.value || "");
+      if (!user.email || !password) {
+        showStatus(t("delete.enterPassword"));
+        passwordInput?.focus();
+        return;
+      }
+      await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, password));
+    } else {
+      await reauthenticateWithPopup(user, new GoogleAuthProvider());
+    }
+
+    const token = await user.getIdToken(true);
+    let response;
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      try {
+        response = await fetch("/api/auth/account", {
+          method: "DELETE",
+          headers: { "Authorization": "Bearer " + token, "Accept": "application/json" },
+          credentials: "same-origin",
+          cache: "no-store",
+        });
+        if (response.ok || response.status < 500) break;
+      } catch {}
+      await new Promise((resolve) => window.setTimeout(resolve, 350 * (attempt + 1)));
+    }
+
+    if (!response?.ok) {
+      let result = {};
+      try { result = await response?.json(); } catch {}
+      showStatus(t("delete.dataFailed"));
+      return;
+    }
+
+    profileRemoved = true;
+    // Remove the Firebase identity only after the site's account data is gone.
+    await deleteUser(user);
+
+    showStatus(t("delete.deleted"));
+    window.setTimeout(() => window.location.assign(homePath()), 900);
+  } catch (error) {
+    showStatus(profileRemoved
+      ? t("delete.cleanupFailed")
+      : friendlyError(error));
+  } finally {
+    if (deleteButton) deleteButton.disabled = false;
+    if (googleButton) googleButton.disabled = false;
+  }
+}
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    window.location.replace("/login/");
+    return;
+  }
+
+  const providers = providerIds(user);
+  const hasPassword = providers.has("password");
+  const hasGoogle = providers.has("google.com");
+  if (passwordField) passwordField.hidden = !hasPassword;
+  if (deleteButton) deleteButton.hidden = !hasPassword;
+  if (googleButton) googleButton.hidden = !hasGoogle;
+  if (!hasPassword && !hasGoogle) {
+    showStatus(t("delete.unsupported"));
+  } else {
+    showStatus("");
+  }
+});
+
+form?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  await deleteAccount(passwordField?.hidden ? "google" : "password");
+});
+
+googleButton?.addEventListener("click", async () => {
+  await deleteAccount("google");
+});

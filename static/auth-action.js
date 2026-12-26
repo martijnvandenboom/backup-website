@@ -1,4 +1,5 @@
 import { auth } from "/firebase-auth.js";
+import { loginPath, t } from "/i18n.js";
 import {
   applyActionCode,
   confirmPasswordReset,
@@ -18,11 +19,12 @@ history.replaceState(null, "", location.pathname);
 
 const showSignIn = () => {
   link.hidden = false;
+  link.href = loginPath();
   if (mode !== "verifyEmail") return;
 
   let secondsRemaining = 5;
   const updateCountdown = () => {
-    status.textContent = `Your email address is confirmed. Redirecting to sign in in ${secondsRemaining} seconds.`;
+    status.textContent = t("action.confirmed", { seconds: secondsRemaining });
   };
   updateCountdown();
 
@@ -38,50 +40,48 @@ const showSignIn = () => {
   window.setTimeout(() => window.location.assign(link.href), 5000);
 };
 const fail = (text) => {
-  heading.textContent = "This link can’t be used";
+  heading.textContent = t("action.unusable");
   status.textContent = text;
 };
 
 if (!code) {
-  fail("This account link is incomplete. Request a new email from vandenboom.icu.");
+  fail(t("action.incomplete"));
 } else if (mode === "verifyEmail" || mode === "verifyAndChangeEmail" || mode === "recoverEmail") {
   try {
     await applyActionCode(auth, code);
-    heading.textContent = mode === "verifyEmail"
-      ? "Email address confirmed"
-      : mode === "recoverEmail" ? "Email address restored" : "Email address updated";
-    status.textContent = "Your email address has been confirmed. You can now sign in to vandenboom.icu.";
+    heading.textContent = mode === "verifyEmail" ? t("action.verifiedHeading") : t("action.updatedHeading");
+    status.textContent = t("action.verified");
     showSignIn();
   } catch {
-    fail("This verification link may have expired or already been used. Sign in to vandenboom.icu to request another email.");
+    fail(t("action.expiredVerify"));
   }
 } else if (mode === "resetPassword") {
   try {
     await verifyPasswordResetCode(auth, code);
-    heading.textContent = "Choose a new password";
-    status.textContent = "Enter a new password for your vandenboom.icu account.";
+    heading.textContent = t("action.choosePassword");
+    status.textContent = t("action.enterPassword");
     form.hidden = false;
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       const button = form.querySelector('button[type="submit"]');
       const password = new FormData(form).get("password");
       if (button) button.disabled = true;
-      status.textContent = "Updating your password…";
+      status.textContent = t("action.updating");
       try {
         await confirmPasswordReset(auth, code, String(password ?? ""));
         form.hidden = true;
-        heading.textContent = "Password updated";
-        status.textContent = "Your password has been updated. You can now sign in to vandenboom.icu.";
+        heading.textContent = t("action.passwordUpdated");
+        status.textContent = t("action.passwordSuccess");
         showSignIn();
       } catch {
-        status.textContent = "We couldn’t update your password. Choose a new password and try again.";
+        status.textContent = t("action.passwordFailed");
       } finally {
         if (button) button.disabled = false;
       }
     });
   } catch {
-    fail("This password reset link may have expired or already been used. Request a new reset email from vandenboom.icu.");
+    fail(t("action.expiredReset"));
   }
 } else {
-  fail("This account link isn’t supported. Request a new email from vandenboom.icu.");
+  fail(t("action.unsupported"));
 }

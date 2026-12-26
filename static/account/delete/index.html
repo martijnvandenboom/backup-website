@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <title data-i18n="delete.title">Account verwijderen · vandenboom.icu</title>
+  <link rel="stylesheet" href="/auth.css">
+</head>
+<body>
+  <main class="auth">
+    <a href="/account/" data-i18n="common.backAccount">← Je account</a>
+    <h1 data-i18n="delete.heading">Account verwijderen</h1>
+    <p data-i18n="delete.info">Hiermee verwijder je definitief je Firebase-inloggegevens en profielgegevens die bij je vandenboom.icu-account zijn opgeslagen. Deze actie kan niet ongedaan worden gemaakt.</p>
+    <form id="delete-account-form" class="danger-zone">
+      <div id="delete-password-field" hidden>
+        <label><span data-i18n="delete.password">Huidig wachtwoord</span><input name="password" type="password" autocomplete="current-password" maxlength="128"></label>
+      </div>
+      <label><span data-i18n="delete.confirm">Typ DELETE om te bevestigen</span><input name="confirmation" autocomplete="off" required maxlength="6"></label>
+      <button id="delete-account-button" class="danger-button" type="submit" hidden data-i18n="delete.submit">Mijn account verwijderen</button>
+      <button id="delete-google-button" class="danger-button" type="button" hidden data-i18n="delete.google">Bevestig met Google en verwijder</button>
+    </form>
+    <p id="delete-account-status" class="auth-status" role="status" aria-live="polite"></p>
+    <p><a href="/account/" data-i18n="delete.cancel">Annuleren en terug naar je account</a></p>
+  </main>
+  <script type="module" src="/account-delete.js"></script>
+</body>
+</html>

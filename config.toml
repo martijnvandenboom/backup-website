@@ -27,7 +27,7 @@ enableRobotsTXT         = true
 [params]
   author                = "van den Boom"
   enableCDN             = false
-  cssFiles              = ["default"]
+  cssFiles              = ["default", "css/account-nav.css"]
   jsFiles               = ["default"]
   highlightjs           = true
   highlightjsTheme      = "dark"
