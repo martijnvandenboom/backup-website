@@ -14,12 +14,13 @@ export const onRequestGet: PagesFunction<AdminEnv> = async ({request,env}) => {
       env.DB.prepare("SELECT COUNT(*) AS sample FROM users").run()
     ]);
     const cf=(request as Request & {cf?:{colo?:string;country?:string;region?:string;city?:string;timezone?:string}}).cf;
-    const d1Bytes=(snapshot.meta as {size_after?:number}|undefined)?.size_after ?? null;
+    const snapshotMeta=snapshot.meta as {size_after?:number;rows_read?:number;duration?:number}|undefined;
+    const d1Bytes=snapshotMeta?.size_after ?? null;
     const d1Limit=10*1024*1024*1024;
     return json({
       generatedAt:new Date().toISOString(),
       runtime:{platform:"Cloudflare Pages Functions / Workers runtime",requestMs:Date.now()-started,colo:cf?.colo??null,country:cf?.country??null,region:cf?.region??null,city:cf?.city??null,timezone:cf?.timezone??null},
-      d1:{bytesUsed:d1Bytes,maximumBytes:d1Limit,bytesRemaining:d1Bytes===null?null:Math.max(0,d1Limit-d1Bytes),measurement:"D1 query metadata size_after; per-database 10 GB ceiling"},
+      d1:{bytesUsed:d1Bytes,maximumBytes:d1Limit,bytesRemaining:d1Bytes===null?null:Math.max(0,d1Limit-d1Bytes),rowsRead:snapshotMeta?.rows_read??null,queryDurationMs:snapshotMeta?.duration??null,measurement:"D1 query metadata size_after; per-database 10 GB ceiling"},
       application:{users:users??{},sessions:sessions??{},auditEvents:events??{},rateLimitBuckets:limits?.buckets??0},
       unavailable:["Host free disk space, CPU, and memory are not exposed by Cloudflare Pages Functions. Use Cloudflare account analytics for account-wide traffic and billing." ]
     });

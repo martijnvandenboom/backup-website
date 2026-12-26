@@ -31,5 +31,5 @@ export async function firebaseAdminDeleteUser(env: AdminEnv, uid: string): Promi
   const tokenData=await tokenResponse.json() as {access_token?:string};
   if (!tokenData.access_token) throw new Error("Firebase Admin token is missing");
   const response=await fetch("https://identitytoolkit.googleapis.com/v1/projects/"+encodeURIComponent(project)+"/accounts:delete",{method:"POST",headers:{"Authorization":"Bearer "+tokenData.access_token,"Content-Type":"application/json"},body:JSON.stringify({localId:uid})});
-  if (!response.ok && response.status!==400) throw new Error("Firebase user deletion failed");
+  if (!response.ok) { const errorBody=await response.json().catch(()=>({})) as {error?:{message?:string}}; if (!/USER_NOT_FOUND|user not found/i.test(errorBody.error?.message??"")) throw new Error("Firebase user deletion failed"); }
 }
