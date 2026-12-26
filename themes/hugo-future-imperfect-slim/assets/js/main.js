@@ -13,9 +13,14 @@ $.each(toggles, function(toggle, menu) {
       $(".menu").removeClass("active");
       $("#wrapper").removeClass("overlay");
     } else {
-      $("#wrapper").addClass("overlay");
       $(".menu").not($(menu + ".menu")).removeClass("active");
       $(menu).addClass("active");
+      if (menu == "#search-input") { $("#search").addClass("active"); }
+      if (menu == "#account-menu") {
+        $("#wrapper").removeClass("overlay");
+      } else {
+        $("#wrapper").addClass("overlay");
+      }
       if (menu == "#search-input") {$("#search-results").toggleClass("active");}
     }
   });
@@ -23,7 +28,7 @@ $.each(toggles, function(toggle, menu) {
 
 // Click anywhere outside a flyout to close
 $(document).on("click", function(e) {
-  if ($(e.target).closest(".lang-toggle, #lang-menu, .share-toggle, #share-menu, .search-toggle, #search-input, #search-results .mini-post, .theme-toggle, #theme-menu, .nav-toggle, #site-nav").length === 0) {
+  if ($(e.target).closest(".lang-toggle, #lang-menu, .share-toggle, #share-menu, .search-toggle, #search-input, #search-results .mini-post,  .theme-toggle, #theme-menu, .nav-toggle, #site-nav, .account-menu-toggle, #account-menu").length === 0) {
     $(".menu").removeClass("active");
     $("#wrapper").removeClass('overlay');
   }

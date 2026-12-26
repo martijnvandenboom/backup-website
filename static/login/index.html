@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <title data-i18n="login.title">Inloggen · vandenboom.icu</title>
+  <link rel="stylesheet" href="/auth.css">
+</head>
+<body>
+  <main class="auth">
+    <a href="/" data-i18n="common.home">← vandenboom.icu</a>
+    <h1 data-i18n="login.heading">Inloggen</h1>
+    <form id="login-form">
+      <label><span data-i18n="login.email">E-mailadres</span><input name="email" type="email" autocomplete="username" required maxlength="254"></label>
+      <label><span data-i18n="login.password">Wachtwoord</span><input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+      <button type="submit" data-i18n="login.submit">Inloggen</button>
+    </form>
+    <p><a href="/forgot-password/" data-i18n="login.forgot">Wachtwoord vergeten?</a></p>
+    <div class="separator" data-i18n="login.or">of</div>
+    <button id="google-signin-button" class="secondary" type="button" data-i18n="login.google">Doorgaan met Google</button>
+    <p id="message" role="status" aria-live="polite"></p>
+    <p><span data-i18n="login.newHere">Nieuw hier?</span> <a href="/register/" data-i18n="login.createAccount">Account aanmaken</a></p>
+  </main>
+  <script type="module" src="/auth.js"></script>
+</body>
+</html>

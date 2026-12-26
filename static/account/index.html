@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <title data-i18n="account.title">Je account · vandenboom.icu</title>
+  <link rel="stylesheet" href="/auth.css">
+</head>
+<body>
+  <main class="auth">
+    <a href="/" data-i18n="common.home">← vandenboom.icu</a>
+    <h1 data-i18n="account.heading">Je account</h1>
+    <p id="account-status" role="status" aria-live="polite"></p>
+    <nav class="account-page-links" aria-label="Accountopties" data-i18n-aria-label="common.accountOptions">
+      <a class="button-link account-outline-link" href="/account/settings/" data-i18n="account.profile">Profielinstellingen</a>
+      <a class="button-link account-danger-link" href="/account/delete/" data-i18n="account.delete">Account verwijderen</a>
+    </nav>
+    <button id="logout" type="button" data-i18n="account.signOut">Uitloggen</button>
+  </main>
+  <script type="module" src="/account.js"></script>
+</body>
+</html>

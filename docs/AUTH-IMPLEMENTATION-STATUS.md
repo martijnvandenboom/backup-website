@@ -1,0 +1,92 @@
+# Authentication implementation status
+
+**Last updated:** 2026-12-25  
+**Branch:** feature/user-accounts-auth  
+**Status:** Firebase login and backend profile integration are implemented on this branch. The latest Cloudflare Preview build succeeded. End-to-end authentication and security checks have not yet been run. Preview only.
+
+## Firebase project setup
+
+- Firebase project: `vandenboom-icu` (Spark plan).
+- Registered Web app nickname: `vandenboom.icu`.
+- Web app ID: `1:354105323540:web:c8c50c1fa9d29b1ca23701`.
+- Email/Password and Google sign-in providers are enabled.
+- Authorized domains include `vandenboom.icu` and the stable Preview alias `feature-user-accounts-auth.backup-website.pages.dev`, along with Firebase defaults.
+- Cloudflare Pages Preview and Production both have `FIREBASE_PROJECT_ID=vandenboom-icu`.
+- Public Web SDK configuration is in `static/firebase-config.js`; Analytics is not linked.
+
+## Current decision
+
+Firebase Authentication is the approved identity/password provider for vandenboom.icu.
+
+- Firebase owns registration, login, passwords, email verification, password reset, email changes, and refresh-token lifecycle.
+- Cloudflare Pages Functions verify Firebase ID tokens and authorize application API access.
+- Cloudflare D1 stores the application profile, role, status, audit data, and app-specific records.
+- Add a unique `firebase_uid` to map Firebase identity to the existing D1 profile.
+- Use Firebase built-in account-management emails initially. Brevo is not required for the initial migration.
+- Keep the first implementation on Firebase Spark/no-cost plan.
+
+See [FIREBASE-MIGRATION-ARCHITECTURE.md](FIREBASE-MIGRATION-ARCHITECTURE.md) for the full design and acceptance criteria.
+
+## Existing custom implementation (legacy; not the target)
+
+Current branch files include:
+
+- `functions/lib/auth.ts`: custom PBKDF2-HMAC-SHA-256 hashing (600,000 iterations), D1 session creation/validation, `__Host-vdb_session` cookie, origin/rate-limit helpers, and email sending.
+- `functions/api/auth/register.ts`, `login.ts`, `logout.ts`, `me.ts`, `verify-email.ts`, `passkeys.ts`.
+- Frontend pages/scripts for register, login, verification, and account.
+- D1 migrations for users, sessions, verification/reset tokens, WebAuthn, audit events, and rate limits.
+
+These are legacy components. Do not extend them as a parallel authentication authority. Retire them in controlled stages after Firebase Preview tests pass.
+
+## Historical blocking defect
+
+A prior Preview registration request returned HTTP 500 at stage `password-hash-pbkdf2-derive`. The observed failure occurred in the custom PBKDF2 password-hashing flow before D1 user creation or email delivery.
+
+This issue is not a blocker for implementing Firebase Auth as the new authority, but it matters for rollback and existing-account migration. Do not spend time debugging the legacy PBKDF2 path unless required for transition. Do not weaken password hashing.
+
+## Existing password hash migration constraint
+
+Legacy hashes use PBKDF2-SHA-256 with 600,000 rounds, a 16-byte salt, and 256-bit output. Firebase's documented PBKDF2_SHA256 import configuration has a maximum rounds value of 120,000. The legacy hashes therefore cannot be imported directly with matching parameters.
+
+Before migration:
+- inspect Preview and Production account counts/data safely;
+- do not assume there are no users based only on the previous handoff;
+- never export plaintext passwords;
+- if real users exist, design a controlled password reset/re-enrollment or another validated migration route;
+- Preview test accounts can be recreated.
+
+## Security design requirements
+
+- Verify Firebase ID token signature and claims on every protected API request.
+- Validate RS256, key ID, audience, issuer, expiration, issued-at, auth time, and subject.
+- Require verified email where appropriate.
+- Derive UID/email only from validated token claims, never from request JSON.
+- Read roles and application status from D1; never trust client-supplied roles.
+- Reject suspended profiles.
+- Do not store or log passwords, Firebase ID tokens, refresh tokens, action codes, cookies, or API secrets.
+- Keep secrets out of Git and chat.
+- Use no-store/no-referrer protections on account-action pages; do not load third-party analytics/scripts there.
+- Use stable authorized Preview domain(s); hashed Pages deployment hostnames change.
+- Keep Production and `main` untouched until explicit approval.
+
+## Passkeys
+
+The current SimpleWebAuthn implementation is coupled to custom D1 sessions. Leave passkey code/tables dormant during the initial Firebase migration. Revisit as a separate phase after core Firebase flows are stable; do not assume existing endpoints work with Firebase identity.
+
+## Implementation state
+
+- [x] Firebase Authentication selected by user.
+- [x] Migration architecture documented.
+- [x] Firebase project configured: `vandenboom-icu` on Spark.
+- [x] Firebase Web app registered and public client configuration recorded in `static/firebase-config.js`.
+- [x] Email/Password and Google providers enabled; production and stable Preview domains authorized.
+- [x] `FIREBASE_PROJECT_ID=vandenboom-icu` added to Cloudflare Pages Preview and Production.
+- [x] Firebase verification and password-reset templates reviewed; both use default Firebase action links.
+- [x] Firebase ID-token verifier implemented in Pages Functions (`jose`, Secure Token JWKs, project audience/issuer and time claims).
+- [x] D1 `firebase_uid` migration applied to Preview only.
+- [x] Profile provisioning and status/role enforcement implemented in `/api/auth/profile` and `/api/auth/me`.
+- [x] Frontend registration/login/logout migrated to Firebase SDK; Google sign-in is wired.
+- [x] Firebase verification email sending and password-reset email request are wired. Firebase default action links are used; custom action-code pages are not implemented.
+- [ ] Preview security and end-to-end acceptance tests passed (not run).
+- [ ] Legacy custom auth retired after rollback review.
+- [ ] Production release approved explicitly by user.

@@ -1,0 +1,10 @@
+{
+  "name": "vandenboom-icu-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@simplewebauthn/server": "14.2.1",
+    "jose": "6.3.1"
+  }
+}

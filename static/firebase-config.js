@@ -1,4 +1,5 @@
 // Public Firebase Web SDK configuration for project vandenboom-icu.
+// This contains client configuration only; never put service-account credentials here.
 export const firebaseConfig = Object.freeze({
   apiKey: "AIzaSyC5lFVbL34ZnAi4MXoRvSjfmG-z_Jup0xo",
   authDomain: "vandenboom-icu.firebaseapp.com",

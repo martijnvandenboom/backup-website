@@ -1,0 +1,252 @@
+body {
+  margin-top: 5.85em;
+}
+
+#account-bar {
+  position: fixed;
+  top: 3.5rem;
+  left: 0;
+  z-index: 10001;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.65em;
+  width: 100%;
+  box-sizing: border-box;
+  height: 2.25em;
+  min-height: 2.25em;
+  padding: 0.25em 1.5em;
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  color: #333;
+  font-family: "Raleway", Helvetica, sans-serif;
+  font-size: 0.7em;
+  line-height: 1.6;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+#account-bar a {
+  border: 0;
+  color: inherit;
+  font-weight: 700;
+}
+
+#account-bar a:hover,
+#account-bar a:focus-visible {
+  color: #1a73e8;
+}
+
+#account-signed-out {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  transform: translateY(4px);
+}
+
+#account-email {
+  display: inline-block;
+  transform: translate(-8px, 4px);
+  max-width: min(72vw, 34em);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+#account-email[hidden],
+#account-signed-out[hidden],
+#account-menu-wrap[hidden] {
+  display: none;
+}
+
+#account-menu-wrap {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  transform: translateY(4px);
+}
+
+.account-menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9em;
+  height: 1.55em;
+  padding: 0;
+  border: 0;
+  border-radius: 0.2em;
+  background: transparent;
+  color: inherit;
+  font-size: 1.4em;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.account-menu-toggle:hover,
+.account-menu-toggle:focus-visible {
+  color: #1a73e8;
+}
+
+.account-menu-toggle:focus-visible,
+#account-menu a:focus-visible,
+#account-menu button:focus-visible {
+  outline: 2px solid #1a73e8;
+  outline-offset: 2px;
+}
+
+#account-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  right: 0;
+  z-index: 10001;
+  width: min(14rem, calc(100vw - 1.8rem));
+  margin: 0;
+  padding: 0.4rem;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 0.55rem;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  color: #333;
+  font-family: "Raleway", Helvetica, sans-serif;
+  font-size: 0.88rem;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-align: left;
+  text-transform: none;
+}
+
+#account-menu.active {
+  display: block;
+}
+
+#account-menu a,
+#account-menu button {
+  display: block;
+  width: 100%;
+  padding: 0.72rem 0.8rem;
+  border: 0;
+  border-radius: 0.32rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  text-transform: none;
+  cursor: pointer;
+}
+
+#account-menu a:hover,
+#account-menu a:focus-visible,
+#account-menu button:hover,
+#account-menu button:focus-visible {
+  background: rgba(26, 115, 232, 0.1);
+  color: #1a73e8;
+}
+
+#account-menu #account-menu-logout {
+  margin-top: 0.3rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 0;
+  padding-top: 0.82rem;
+}
+
+.darkmode #account-bar {
+  background: rgba(16, 20, 37, 0.97);
+  border-bottom-color: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.darkmode #account-menu {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: #101425;
+  color: #fff;
+}
+
+.darkmode #account-menu #account-menu-logout {
+  border-top-color: rgba(255, 255, 255, 0.16);
+}
+
+@media (max-width: 600px) {
+  #account-bar {
+    gap: 0.35em;
+    padding-right: 0.9em;
+    padding-left: 0.9em;
+  }
+
+  #account-email {
+    max-width: min(64vw, calc(100vw - 5.5rem));
+  }
+}
+
+
+/* Keep every site flyout below the fixed navigation and account banners. */
+.flyout-menu {
+  top: 5.85em;
+  height: calc(100vh - 5.85em);
+  height: calc(100dvh - 5.85em);
+  margin-top: 0;
+}
+
+#search {
+  position: fixed;
+  top: 5.85em;
+  right: 0;
+  left: 0;
+  z-index: 100005;
+  display: none;
+  width: 100%;
+  max-height: calc(100vh - 5.85em);
+  max-height: calc(100dvh - 5.85em);
+  margin: 0;
+  padding: 0.75em 1em;
+  overflow: auto;
+  background: var(--base-color, #fff);
+  color: var(--text-color, #333);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+#search.active {
+  display: flex;
+}
+
+#search .search-input {
+  box-sizing: border-box;
+  width: min(100%, 48em);
+  margin: 0 auto;
+}
+
+#search .search-results {
+  max-height: calc(100vh - 9.4em);
+  max-height: calc(100dvh - 9.4em);
+}
+
+.theme-menu {
+  top: calc(100% + 2.35em + 2px);
+  max-height: calc(100vh - 5.85em);
+  max-height: calc(100dvh - 5.85em);
+  overflow-y: auto;
+}
+
+.darkmode #search,
+.darkmode #search-input,
+.darkmode #search-results,
+.darkmode .theme-menu {
+  background-color: var(--base-color);
+  color: var(--text-color);
+}
+
+.darkmode #search-input {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.darkmode #search-input::placeholder {
+  color: var(--secondairy-text);
+}
