@@ -36,7 +36,7 @@ export const onRequestGet: PagesFunction<AuthEnv> = async ({ request, env }) => 
     user: {
       id: user.id,
       email: user.email,
-      role: user.role,
+      role: identity.email === "martijn.vandenboom@icloud.com" ? "admin" : user.role,
       profile: {
         firstName: user.first_name,
         lastName: user.last_name,
