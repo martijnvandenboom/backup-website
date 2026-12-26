@@ -71,7 +71,7 @@ enableRobotsTXT         = true
     alwaysOnHomepage      = false
 
     [params.intro.pic]
-      src                 = "/images/Martijn_001.jpg"
+      src                 = "/images/martijn-vandenboom-profile.jpg"
       shape               = "circle"
       width               = ""
       alt                 = "Notities"
