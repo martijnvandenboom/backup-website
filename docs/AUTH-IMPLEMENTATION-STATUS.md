@@ -118,3 +118,16 @@ The current deletion flow removes the D1 application profile first and then call
 
 - Latest security-cleanup commit `85036293427b410898d7fc269bc5756d02541c77` deployed successfully to `https://3bd55133.backup-website.pages.dev` (Preview).
 - Unauthenticated API smoke tests could not be completed through the available browser access path; run them against the Preview deployment with direct HTTP tooling before Production review.
+
+## Two-phase account deletion implementation (2026-12-30)
+
+- Added `POST /api/auth/account/prepare-delete`: requires a valid Firebase ID token, recent authentication (within five minutes), verified email, active D1 profile, and the final-active-administrator safeguard.
+- The prepare endpoint creates a cryptographically random 256-bit intent token, stores only its SHA-256 hash, and expires it after ten minutes.
+- Added `POST /api/auth/account/finalize-delete`: requires same-origin JSON and the one-time intent token. It atomically consumes the intent and deletes the user's D1 records in a D1 batch.
+- Consumed intent rows remain until expiry so a repeated finalize request can return idempotent success after a lost response. Expired intents are pruned on the next prepare request.
+- Updated the browser deletion flow to prepare first, delete the Firebase identity second, and finalize D1 cleanup last. The intent token is kept in sessionStorage only to retry finalization in the same browser session.
+- Retired the previous `DELETE /api/auth/account` endpoint with HTTP 410 so clients cannot invoke the unsafe profile-first deletion flow.
+- Added English and Dutch status text for a pending finalization.
+- Added migration `0005_account_deletion_intents.sql`. **Not yet applied to any D1 database.** Preview schema application requires explicit approval; Production is untouched.
+- Remaining limitation: if Firebase deletion succeeds and the browser session is lost before finalization reaches D1, the intent remains until expiry and D1 profile data may remain orphaned. The current design supports same-session retry, not guaranteed server-side recovery after browser loss. A scheduled or operator recovery mechanism is a separate follow-up.
+- End-to-end tests, migration application, and Preview deployment validation are still pending. Do not mark account deletion or Production readiness complete.
