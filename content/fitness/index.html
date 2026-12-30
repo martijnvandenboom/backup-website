@@ -1,0 +1,38 @@
++++
+title = "Build your bodyweight programme"
+description = "Choose your level and select five equipment-free exercises for a personal training routine."
++++
+
+<div id="fitness-builder" class="fitness-builder">
+  <header class="fitness-hero">
+    <div class="fitness-hero-copy">
+      <p class="fitness-eyebrow">BODYWEIGHT TRAINING · YOUR PROGRAMME</p>
+      <h1>Build your own workout</h1>
+      <p>Choose a level, explore the movement library and select five exercises that fit your goals.</p>
+    </div>
+    <img class="fitness-hero-character" src="/images/fitness/universal-character.svg" alt="Universal fitness demonstration character">
+  </header>
+  <section class="fitness-controls" aria-label="Exercise filters">
+    <label for="fitness-level">Training level</label>
+    <select id="fitness-level">
+      <option value="beginner">Beginner</option>
+      <option value="advanced">Advanced</option>
+      <option value="professional">Professional</option>
+    </select>
+    <label for="fitness-search">Find an exercise</label>
+    <input id="fitness-search" type="search" placeholder="Search by name, muscle or category">
+    <p class="fitness-level-note" id="fitness-level-note">Foundation movements focused on control, confidence and technique.</p>
+  </section>
+  <section class="fitness-selection" aria-live="polite">
+    <div><strong>Your programme</strong><span id="fitness-count">0 / 5 selected</span></div>
+    <div class="fitness-selected-list" id="fitness-selected-list">Choose five exercises from the catalogue.</div>
+    <button type="button" class="fitness-clear" id="fitness-clear">Clear selection</button>
+    <p class="fitness-feedback" id="fitness-feedback">Select exactly five exercises to build your starting programme.</p>
+  </section>
+  <div class="fitness-library-heading"><div><p class="fitness-eyebrow">THE MOVEMENT LIBRARY</p><h2>Choose your five</h2></div><span id="fitness-visible-count"></span></div>
+  <div class="fitness-category-filters" id="fitness-categories" aria-label="Filter by exercise category"></div>
+  <div class="fitness-grid" id="fitness-grid"><p>Loading exercise library…</p></div>
+  <section class="fitness-note"><strong>Training responsibly</strong><p>Difficulty labels are guidance, not a substitute for assessing your current ability. Start with a manageable variation, use controlled technique and stop if you experience pain. This first catalogue is equipment-free; it does not yet provide a complete pulling-strength solution.</p></section>
+</div>
+<link rel="stylesheet" href="/fitness/selection.css">
+<script defer src="/fitness/selection.js"></script>
