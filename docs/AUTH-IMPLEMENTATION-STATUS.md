@@ -94,6 +94,8 @@ The current SimpleWebAuthn implementation is coupled to custom D1 sessions. Leav
 - [x] Bootstrapped the first Preview administrator role for the verified, active Firebase-linked account; verified by read-only D1 query.
 - [x] Latest Preview deployment completed successfully (commit `8571a73406ee3de549d89097dcc969c23c23ed30`; deployment `bba72984`).
 - [x] User reports that all flows they personally tried in Preview are working.
-- [ ] Complete independent security review and remaining acceptance coverage (including account deletion, admin authorization, and unauthenticated API checks).
+- [x] Self-service deletion now refuses to remove the final active D1 administrator; change committed to Preview branch.
+- [ ] Complete independent security review and remaining acceptance coverage (including account deletion failure recovery, admin authorization, and unauthenticated API checks).
+- [ ] Retire legacy D1 password/session, email-token, and WebAuthn endpoints after confirming no live frontend references and preserving rollback requirements.
 - [ ] Legacy custom auth endpoints and PBKDF2/session code reviewed for safe retirement; do not treat them as part of the Firebase path.
 - [ ] Production release approved explicitly by user.
