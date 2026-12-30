@@ -76,4 +76,16 @@ See [NEXT-SESSION-CHECKLIST.md](NEXT-SESSION-CHECKLIST.md).
 Retired the unused legacy D1 authentication routes on `feature/user-accounts-auth`: password login, logout, registration, D1 email-token verification and legacy D1/WebAuthn passkeys. Reviewed the relevant frontend/account/admin/middleware files; updated the remaining legacy verification-page script so it no longer calls the removed endpoint. Firebase email verification and password reset remain handled by Firebase action codes in `static/auth-action.js`. Legacy D1 tables were retained; no data or Production resources were changed. Preview deployment and regression validation remain outstanding.
 
 
-Account deletion has a documented recovery gap: the current browser flow deletes the D1 profile before deleting the Firebase identity. If Firebase deletion fails after D1 cleanup, the Firebase identity may remain without its application profile. Do not mark account deletion production-ready until a two-phase deletion intent/finalize design is implemented and tested on Preview.
+Account deletion now has a two-phase implementation on this branch: recent-authenticated prepare creates a 10-minute single-use intent; the browser deletes the Firebase identity; then finalize removes D1 data. The old unsafe endpoint is retired. Migration `0005_account_deletion_intents.sql` is committed but NOT applied. The flow has not yet been deployed or end-to-end tested. Same-session retries are supported; losing the browser session after Firebase deletion but before D1 finalization can still leave orphaned D1 data. Obtain explicit approval before applying the migration to Preview only; Production and `main` remain untouched.
+
+## Account deletion implementation update — 2026-12-30
+
+The two-phase account deletion code and migration are committed on `feature/user-accounts-auth`:
+
+- `migrations/0005_account_deletion_intents.sql` creates the intent table and expiry index.
+- `POST /api/auth/account/prepare-delete` verifies Firebase identity, recent authentication, verified email, active profile and final-admin protection; stores only a hash of a random 256-bit token with a ten-minute expiry.
+- `POST /api/auth/account/finalize-delete` consumes the intent and removes the D1 profile and related records in a D1 batch.
+- Browser flow stores the intent in sessionStorage for same-session retries after Firebase deletion.
+- Old `DELETE /api/auth/account` route now returns 410.
+- Migration is not applied. Preview deployment and end-to-end tests are pending.
+- Recovery is not guaranteed if the browser session is lost after Firebase identity deletion but before D1 finalization. Treat that as a known residual limitation, not as solved.
