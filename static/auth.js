@@ -1,5 +1,6 @@
 import { auth } from "/firebase-auth.js";
 import { homePath, loginPath, t } from "/i18n.js";
+import { createEmailAttempt } from "/email-diagnostics.js";
 import {
   createUserWithEmailAndPassword,
   GoogleAuthProvider,
@@ -60,10 +61,15 @@ async function syncProfile(user) {
 async function finishSignIn(user) {
   if (!user.emailVerified) {
     let verificationSent = false;
+    const emailAttempt = createEmailAttempt("email_verification");
+    await emailAttempt("request_started", "firebase_verification_request_started");
     try {
       await sendEmailVerification(user, { url: new URL(loginPath(), window.location.origin).href });
       verificationSent = true;
-    } catch {}
+      await emailAttempt("firebase_sdk_resolved", "accepted_by_firebase_sdk");
+    } catch (error) {
+      await emailAttempt("firebase_sdk_rejected", "firebase_sdk_rejected", error);
+    }
     try { await syncProfile(user); } catch {}
     show(verificationSent
       ? t("login.verificationSent")
@@ -144,8 +150,16 @@ resendForm?.addEventListener("submit", async (event) => {
       return;
     }
 
-    await sendEmailVerification(resendUser, { url: new URL("/login/", window.location.origin).href });
-    resendStatus.textContent = t("register.resent");
+    const emailAttempt = createEmailAttempt("email_verification");
+    await emailAttempt("request_started", "firebase_verification_request_started");
+    try {
+      await sendEmailVerification(resendUser, { url: new URL("/login/", window.location.origin).href });
+      await emailAttempt("firebase_sdk_resolved", "accepted_by_firebase_sdk");
+      resendStatus.textContent = t("register.resent");
+    } catch (error) {
+      await emailAttempt("firebase_sdk_rejected", "firebase_sdk_rejected", error);
+      throw error;
+    }
   } catch (error) {
     if (resendStatus) {
       resendStatus.textContent = authError(error);
@@ -180,13 +194,22 @@ document.querySelector("#register-form")?.addEventListener("submit", async (even
     createdUser = credential.user;
     form.reset();
 
+    const emailAttempt = createEmailAttempt("email_verification");
+    await emailAttempt("request_started", "firebase_verification_request_started");
     try {
       await sendEmailVerification(createdUser, { url: new URL("/login/", window.location.origin).href });
       verificationSent = true;
-    } catch {}
+      await emailAttempt("firebase_sdk_resolved", "accepted_by_firebase_sdk");
+    } catch (error) {
+      await emailAttempt("firebase_sdk_rejected", "firebase_sdk_rejected", error);
+    }
     try {
       await syncProfile(createdUser);
-    } catch {}
+    } catch {
+      await signOut(auth);
+      show(t("register.profileSyncFailed"), true);
+      return;
+    }
     await signOut(auth);
     showRegistrationComplete(email, verificationSent);
   } catch (error) {

@@ -139,9 +139,11 @@ Do not export plaintext passwords or weaken the existing hashes to force an impo
 
 ### Passkeys
 
-Keep the existing `passkeys` and `webauthn_challenges` code/tables dormant during the initial Firebase migration. The current custom WebAuthn endpoints are coupled to the old D1 session model and cannot simply be assumed to work with Firebase identity. Design passkey support as a separate phase after the core Firebase flow is stable. Do not claim compatibility without a tested design.
+The existing `functions/api/auth/passkeys.ts` endpoint is still present on the feature branch and uses the legacy D1 session model. It must be treated as an exposed legacy route, not merely assumed dormant. Before release, confirm no frontend references remain, then disable/remove the route and related legacy session code in a controlled Preview change. Keep the existing `passkeys` and `webauthn_challenges` tables during the rollback window. The current custom WebAuthn endpoints are coupled to the old D1 session model and cannot simply be assumed to work with Firebase identity. Design passkey support as a separate phase after the core Firebase flow is stable. Do not claim compatibility without a tested design.
 
 ### D1 schema cleanup
+
+The old `/api/auth/login`, `/api/auth/logout`, `/api/auth/register`, `/api/auth/verify-email`, and `/api/auth/passkeys` routes remain in the current branch. They are not used by the Firebase frontend path, but must be checked for remaining references and retired before Production cutover so the custom D1 authentication system is not left exposed as a parallel authority.
 
 Initially add `firebase_uid` and preserve existing profile/role data. Stop using `password_hash`, custom session tables, and custom verification/reset token tables only after the Firebase flow is fully tested. Keep old schema/data during a rollback window. Drop obsolete columns/tables only after explicit review and a tested backup/rollback plan.
 
@@ -193,3 +195,36 @@ Firebase built-in emails avoid needing Brevo for the initial release. If custom 
 ## Next action
 
 Run the Preview registration, email verification, login, account, and password-reset flows, then review the corresponding security checks. The latest Pages build for `feature/user-accounts-auth` succeeded. The Firebase project ID is configured in both Cloudflare Pages environments; the Preview D1 mapping column is applied. Keep Production authentication flows and D1 untouched until Preview is validated.
+
+## Legacy authentication retirement — 2026-12-30
+
+The obsolete D1 password/session login, logout, registration, email-token verification and D1/WebAuthn passkeys API routes were removed from the Firebase migration feature branch after checking the relevant frontend, account, admin and middleware files for references. The old verification-page script no longer calls the D1 verification endpoint. Firebase email verification and password reset remain implemented through Firebase action codes handled by `static/auth-action.js`. D1 legacy tables are intentionally retained during the rollback/audit window; this change does not delete database data or affect Production. Preview deployment and regression tests must pass before any Production consideration.
+
+
+## Account deletion recovery requirement
+
+The existing delete endpoint currently removes D1 records before the browser deletes the Firebase identity. This ordering avoids trying to use an invalidated Firebase token after identity deletion, but it creates a partial-failure case if Firebase deletion fails after D1 cleanup. Production readiness requires a two-phase design: a fresh-authenticated prepare endpoint issues a short-lived, single-use deletion intent while leaving the D1 profile intact; the browser deletes the Firebase identity; then a one-time finalize endpoint consumes the intent and deletes the D1 profile and dependent data. If Firebase deletion fails, no finalize call occurs and the D1 profile remains intact. Implement the intent store via a Preview-only migration, hash stored tokens, bind intents to Firebase UID, expire quickly, enforce single use, rate-limit, and test retry/network-loss cases.
+
+## Two-phase account deletion
+
+The feature branch implements a prepare/delete/finalize flow:
+
+1. After Firebase reauthentication, `POST /api/auth/account/prepare-delete` verifies a fresh Firebase token, verified email, active D1 profile and administrator safeguards. It creates a random 256-bit deletion intent, stores only its SHA-256 hash and sets a ten-minute expiry.
+2. The browser stores the intent in sessionStorage and deletes the Firebase identity using the Firebase SDK.
+3. The browser calls `POST /api/auth/account/finalize-delete`. The endpoint validates same-origin JSON, consumes the one-time intent and deletes the associated D1 records in a D1 batch.
+4. A repeated finalize request is idempotent while the consumed intent remains in the table. The browser retries finalization within the current session.
+
+The former `DELETE /api/auth/account` endpoint is retired (HTTP 410). Migration `0005_account_deletion_intents.sql` is committed but must be applied to Preview before this flow can work. It has not been applied to any database. Do not apply it to Production.
+
+Residual recovery limitation: if Firebase deletion succeeds and the browser session is lost before D1 finalization, the D1 profile can remain orphaned. Same-session retry is implemented, but no scheduled server-side recovery mechanism exists. Preview migration, deployment and end-to-end tests are outstanding.
+
+
+## Implementation checkpoint — 2026-12-30
+
+- Preview-only migration `0005_account_deletion_intents.sql` has been applied successfully to `vandenboom-icu-preview`; the intent table and expiry index were verified. Production D1 remains untouched.
+- The two-phase account deletion implementation is present on `feature/user-accounts-auth` and deployed to Preview. The known residual case remains: browser-session loss after Firebase identity deletion but before D1 finalization can leave an orphaned D1 profile.
+- Password-reset requests use Firebase SDK `sendPasswordResetEmail`. The user observed the UI success message but did not receive the email. That UI response is not proof of delivery because Firebase may suppress account-existence disclosure.
+- Preview D1 has a Firebase-UID-linked profile for the test account with pending application status and no recorded email verification. D1 state cannot establish Firebase Auth user existence or mail delivery.
+- The reset UI now provides safe localized diagnostics for common Firebase errors and logs only error code/name.
+- Next: use the configured Firebase ChatGPT integration from the user's laptop/desktop (reported unavailable on iPad) to inspect Auth user existence/disabled state, Email/Password provider, authorized domains, reset template/action URL and available delivery evidence. Then validate actual email receipt and action-code completion on Preview.
+- Latest branch commit: `e10f71d6b7ee98c51fd6e0b993a479e4a3aae5dd`; latest successful Preview deployment: `https://5af259f6.backup-website.pages.dev`. Production and `main` remain untouched.

@@ -56,7 +56,10 @@ async function deleteAccount(provider) {
   if (deleteButton) deleteButton.disabled = true;
   if (googleButton) googleButton.disabled = true;
   showStatus(t("delete.confirming"));
-  let profileRemoved = false;
+  let firebaseDeleted = false;
+  let deletionFinalized = false;
+  let deletionPrepared = false;
+  let preparedIdToken = "";
 
   try {
     if (provider === "password") {
@@ -71,47 +74,91 @@ async function deleteAccount(provider) {
       await reauthenticateWithPopup(user, new GoogleAuthProvider());
     }
 
-    const token = await user.getIdToken(true);
-    let response;
-    for (let attempt = 0; attempt < 3; attempt += 1) {
-      try {
-        response = await fetch("/api/auth/account", {
-          method: "DELETE",
-          headers: { "Authorization": "Bearer " + token, "Accept": "application/json" },
-          credentials: "same-origin",
-          cache: "no-store",
-        });
-        if (response.ok || response.status < 500) break;
-      } catch {}
-      await new Promise((resolve) => window.setTimeout(resolve, 350 * (attempt + 1)));
-    }
-
-    if (!response?.ok) {
-      let result = {};
-      try { result = await response?.json(); } catch {}
+    const idToken = await user.getIdToken(true);
+    preparedIdToken = idToken;
+    const prepareResponse = await fetch("/api/auth/account/prepare-delete", {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + idToken, "Accept": "application/json" },
+      credentials: "same-origin",
+      cache: "no-store",
+    });
+    if (!prepareResponse.ok) {
       showStatus(t("delete.dataFailed"));
       return;
     }
+    const prepared = await prepareResponse.json();
+    if (prepared?.ok !== true) {
+      showStatus(t("delete.dataFailed"));
+      return;
+    }
+    deletionPrepared = true;
 
-    profileRemoved = true;
-    // Remove the Firebase identity only after the site's account data is gone.
     await deleteUser(user);
+    firebaseDeleted = true;
+
+    const finalized = await finalizePendingDeletion();
+    deletionFinalized = finalized;
+    if (!finalized) {
+      showStatus(t("delete.finalizePending"));
+      return;
+    }
 
     showStatus(t("delete.deleted"));
     window.setTimeout(() => window.location.assign(homePath()), 900);
   } catch (error) {
-    showStatus(profileRemoved
-      ? t("delete.cleanupFailed")
-      : friendlyError(error));
+    if (firebaseDeleted) {
+      showStatus(t("delete.finalizePending"));
+    } else {
+      if (deletionPrepared) await cancelPendingDeletion(preparedIdToken);
+      showStatus(friendlyError(error));
+    }
   } finally {
-    if (deleteButton) deleteButton.disabled = false;
-    if (googleButton) googleButton.disabled = false;
+    // Once Firebase has deleted the identity, keep the controls locked if D1
+    // finalization is still pending. Re-enabling them would imply another
+    // deletion attempt is possible even though the Firebase user is gone.
+    if (!firebaseDeleted || deletionFinalized) {
+      if (deleteButton) deleteButton.disabled = false;
+      if (googleButton) googleButton.disabled = false;
+    }
   }
+}
+
+async function cancelPendingDeletion(idToken) {
+  try {
+    const response = await fetch("/api/auth/account/cancel-delete", {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + idToken, "Accept": "application/json" },
+      credentials: "same-origin",
+      cache: "no-store",
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
+async function finalizePendingDeletion() {
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    try {
+      const response = await fetch("/api/auth/account/finalize-delete", {
+        method: "POST",
+        headers: { "Accept": "application/json" },
+        credentials: "same-origin",
+        cache: "no-store",
+      });
+      if (response.ok) return true;
+      if (response.status < 500) return false;
+    } catch {}
+    await new Promise((resolve) => window.setTimeout(resolve, 500 * (attempt + 1)));
+  }
+  return false;
 }
 
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
-    window.location.replace("/login/");
+    const finalized = await finalizePendingDeletion();
+    if (finalized) window.location.replace("/login/");
+    else showStatus(t("delete.finalizePending"));
     return;
   }
 
