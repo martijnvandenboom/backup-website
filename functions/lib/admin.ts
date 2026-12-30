@@ -2,7 +2,6 @@ import { SignJWT, importPKCS8 } from "jose";
 import { json, type AuthEnv } from "./auth";
 import { verifiedFirebaseIdentity } from "./firebase";
 
-export const ADMIN_EMAIL = "martijn.vandenboom@icloud.com";
 export type AdminEnv = AuthEnv & { FIREBASE_ADMIN_CLIENT_EMAIL?: string; FIREBASE_ADMIN_PRIVATE_KEY?: string };
 
 export async function requireAdmin(request: Request, env: AdminEnv): Promise<{ identity: {uid:string;email:string;emailVerified:boolean;authTime:number} } | Response> {
@@ -12,7 +11,12 @@ export async function requireAdmin(request: Request, env: AdminEnv): Promise<{ i
   try { identity=await verifiedFirebaseIdentity(request,env); } catch { return json({error:"Authentication service is not configured"},503); }
   if (!identity) return json({error:"Authentication required"},401);
   if (!identity.emailVerified) return json({error:"Verify your email address first"},403);
-  if (identity.email !== ADMIN_EMAIL) return json({error:"Administrator access required"},403);
+  const profile = await env.DB.prepare(
+    "SELECT role,status FROM users WHERE firebase_uid=? LIMIT 1"
+  ).bind(identity.uid).first<{role:string;status:string}>();
+  if (!profile || profile.role !== "admin" || profile.status !== "active") {
+    return json({error:"Administrator access required"},403);
+  }
   return {identity};
 }
 
