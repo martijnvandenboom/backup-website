@@ -84,13 +84,11 @@ async function deleteAccount(provider) {
       return;
     }
     const prepared = await prepareResponse.json();
-    const deletionIntent = prepared?.deletionIntent;
-    if (typeof deletionIntent !== "string" || !/^[a-f0-9]{64}$/.test(deletionIntent)) {
+    if (prepared?.ok !== true) {
       showStatus(t("delete.dataFailed"));
       return;
     }
 
-    sessionStorage.setItem("vdb_pending_account_deletion", deletionIntent);
     await deleteUser(user);
     firebaseDeleted = true;
 
@@ -107,7 +105,6 @@ async function deleteAccount(provider) {
     if (firebaseDeleted) {
       showStatus(t("delete.finalizePending"));
     } else {
-      sessionStorage.removeItem("vdb_pending_account_deletion");
       showStatus(friendlyError(error));
     }
   } finally {
@@ -122,21 +119,15 @@ async function deleteAccount(provider) {
 }
 
 async function finalizePendingDeletion() {
-  const deletionIntent = sessionStorage.getItem("vdb_pending_account_deletion");
-  if (!deletionIntent) return true;
   for (let attempt = 0; attempt < 5; attempt += 1) {
     try {
       const response = await fetch("/api/auth/account/finalize-delete", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        headers: { "Accept": "application/json" },
         credentials: "same-origin",
         cache: "no-store",
-        body: JSON.stringify({ deletionIntent }),
       });
-      if (response.ok) {
-        sessionStorage.removeItem("vdb_pending_account_deletion");
-        return true;
-      }
+      if (response.ok) return true;
       if (response.status < 500) return false;
     } catch {}
     await new Promise((resolve) => window.setTimeout(resolve, 500 * (attempt + 1)));
