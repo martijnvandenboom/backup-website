@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-30  
 **Branch:** feature/user-accounts-auth  
-**Status:** Firebase login and backend profile integration are implemented on this branch. Two security/reliability fixes were committed on 2026-12-30. Latest changes are deploying to Cloudflare Preview; end-to-end authentication and security checks remain outstanding. Preview only.
+**Status:** Firebase Authentication implementation is deployed successfully to Cloudflare Preview. User-reported functional testing of the flows they tried is successful. Independent security review and complete acceptance coverage remain outstanding. Preview only.
 
 ## Firebase project setup
 
@@ -92,7 +92,8 @@ The current SimpleWebAuthn implementation is coupled to custom D1 sessions. Leav
 - [x] Profile settings support display name, first/last name, phone, country, optional address, and optional birth date with server-side validation.
 - [x] Registration now reports D1 profile provisioning failures instead of silently treating registration as complete.
 - [x] Bootstrapped the first Preview administrator role for the verified, active Firebase-linked account; verified by read-only D1 query.
-- [ ] Latest Preview deployment completed successfully and was smoke-tested.
-- [ ] Preview security and end-to-end acceptance tests passed (not run).
-- [ ] Legacy custom auth retired after rollback review.
+- [x] Latest Preview deployment completed successfully (commit `8571a73406ee3de549d89097dcc969c23c23ed30`; deployment `bba72984`).
+- [x] User reports that all flows they personally tried in Preview are working.
+- [ ] Complete independent security review and remaining acceptance coverage (including account deletion, admin authorization, and unauthenticated API checks).
+- [ ] Legacy custom auth endpoints and PBKDF2/session code reviewed for safe retirement; do not treat them as part of the Firebase path.
 - [ ] Production release approved explicitly by user.
