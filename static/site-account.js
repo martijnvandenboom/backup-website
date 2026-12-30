@@ -169,7 +169,7 @@ onAuthStateChanged(auth, async (user) => {
       const isAdmin = data.user?.role === "admin";
       if (monitorLink) monitorLink.hidden = !isAdmin;
       if (usersLink) usersLink.hidden = !isAdmin;
-      if (fitnessLink) fitnessLink.hidden = data.user?.status !== "active";
+      if (fitnessLink) fitnessLink.hidden = data.authenticated !== true;
       const displayName = data.user?.profile?.displayName;
       if (typeof displayName === "string" && displayName.trim()) {
         displayLabel = displayName.trim();
