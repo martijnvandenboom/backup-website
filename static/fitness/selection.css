@@ -14,9 +14,10 @@
 .fitness-demo svg{width:100%;height:100%;max-height:180px;overflow:visible}
 .fitness-demo>span{position:absolute;left:8px;right:8px;bottom:7px;text-align:center;font-size:.72rem;font-weight:800;color:#315b50}
 .demo-floor{stroke:#aabbb4;stroke-width:3;stroke-linecap:round}.demo-head{fill:#e2a77e;stroke:#714f3d;stroke-width:2}.demo-body,.demo-arm,.demo-leg{fill:none;stroke:#216b58;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}.demo-arrow{fill:none;stroke:#d18b36;stroke-width:4;stroke-linecap:round;stroke-dasharray:5 6}
-.fitness-demo .demo-figure{transform-origin:160px 100px;animation:demo-cycle 2.2s ease-in-out infinite alternate}
-.fitness-demo-lower .demo-figure{animation-name:demo-squat}.fitness-demo-floor .demo-figure{animation-name:demo-floor-move}.fitness-demo-mat .demo-figure{animation-name:demo-mat-move}.fitness-demo-standing .demo-figure{animation-name:demo-stand-move}
-.fitness-demo.variation-1 .demo-figure{animation-duration:1.8s}.fitness-demo.variation-2 .demo-figure{animation-duration:2.6s}.fitness-demo.variation-3 .demo-figure{animation-direction:alternate-reverse}
+.fitness-demo .demo-figure{transform-origin:160px 100px;animation:none}
+.fitness-demo.is-playing .demo-figure{animation:demo-cycle 2.2s ease-in-out infinite alternate}
+.fitness-demo.is-playing.fitness-demo-lower .demo-figure{animation-name:demo-squat}.fitness-demo.is-playing.fitness-demo-floor .demo-figure{animation-name:demo-floor-move}.fitness-demo.is-playing.fitness-demo-mat .demo-figure{animation-name:demo-mat-move}.fitness-demo.is-playing.fitness-demo-standing .demo-figure{animation-name:demo-stand-move}
+.fitness-demo.is-playing.variation-1 .demo-figure{animation-duration:1.8s}.fitness-demo.is-playing.variation-2 .demo-figure{animation-duration:2.6s}.fitness-demo.is-playing.variation-3 .demo-figure{animation-direction:alternate-reverse}
 @keyframes demo-cycle{from{transform:translateY(3px) rotate(-3deg)}to{transform:translateY(-3px) rotate(3deg)}}
 @keyframes demo-squat{from{transform:translateY(0) scaleY(1)}to{transform:translateY(13px) scaleY(.88)}}
 @keyframes demo-floor-move{from{transform:translateY(0) rotate(-7deg)}to{transform:translateY(5px) rotate(7deg)}}
