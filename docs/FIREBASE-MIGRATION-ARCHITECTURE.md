@@ -139,9 +139,11 @@ Do not export plaintext passwords or weaken the existing hashes to force an impo
 
 ### Passkeys
 
-Keep the existing `passkeys` and `webauthn_challenges` code/tables dormant during the initial Firebase migration. The current custom WebAuthn endpoints are coupled to the old D1 session model and cannot simply be assumed to work with Firebase identity. Design passkey support as a separate phase after the core Firebase flow is stable. Do not claim compatibility without a tested design.
+The existing `functions/api/auth/passkeys.ts` endpoint is still present on the feature branch and uses the legacy D1 session model. It must be treated as an exposed legacy route, not merely assumed dormant. Before release, confirm no frontend references remain, then disable/remove the route and related legacy session code in a controlled Preview change. Keep the existing `passkeys` and `webauthn_challenges` tables during the rollback window. The current custom WebAuthn endpoints are coupled to the old D1 session model and cannot simply be assumed to work with Firebase identity. Design passkey support as a separate phase after the core Firebase flow is stable. Do not claim compatibility without a tested design.
 
 ### D1 schema cleanup
+
+The old `/api/auth/login`, `/api/auth/logout`, `/api/auth/register`, `/api/auth/verify-email`, and `/api/auth/passkeys` routes remain in the current branch. They are not used by the Firebase frontend path, but must be checked for remaining references and retired before Production cutover so the custom D1 authentication system is not left exposed as a parallel authority.
 
 Initially add `firebase_uid` and preserve existing profile/role data. Stop using `password_hash`, custom session tables, and custom verification/reset token tables only after the Firebase flow is fully tested. Keep old schema/data during a rollback window. Drop obsolete columns/tables only after explicit review and a tested backup/rollback plan.
 
