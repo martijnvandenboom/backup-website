@@ -1,0 +1,1052 @@
+{
+  "version": 1,
+  "total": 104,
+  "notes": [
+    "Difficulty labels are editorial starting points, not medical clearance or a guarantee of ability.",
+    "Some movements use a wall or stable household surface but require no dedicated fitness equipment.",
+    "Pulling strength is difficult to train comprehensively with no equipment; prone upper-back movements are not equivalent to pull-ups or rows.",
+    "Professional-level skills require staged progressions, appropriate space and, for inversions, suitable supervision."
+  ],
+  "exercises": [
+    {
+      "id": "BW001",
+      "level": "beginner",
+      "name": "Wall push-up",
+      "category": "Upper body",
+      "muscles": "Chest, shoulders, triceps",
+      "movement": "Push",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW002",
+      "level": "beginner",
+      "name": "Incline push-up",
+      "category": "Upper body",
+      "muscles": "Chest, shoulders, triceps",
+      "movement": "Push",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW003",
+      "level": "beginner",
+      "name": "Knee push-up",
+      "category": "Upper body",
+      "muscles": "Chest, shoulders, triceps",
+      "movement": "Push",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW004",
+      "level": "beginner",
+      "name": "Scapular push-up",
+      "category": "Upper body",
+      "muscles": "Serratus, shoulders",
+      "movement": "Push",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW005",
+      "level": "beginner",
+      "name": "Prone W raise",
+      "category": "Upper back",
+      "muscles": "Upper back, rear shoulders",
+      "movement": "Pull-support",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight pull-support movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW006",
+      "level": "beginner",
+      "name": "Prone Y raise",
+      "category": "Upper back",
+      "muscles": "Upper back, shoulders",
+      "movement": "Pull-support",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight pull-support movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW007",
+      "level": "beginner",
+      "name": "Wall slide",
+      "category": "Shoulders",
+      "muscles": "Shoulders, upper back",
+      "movement": "Mobility",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight mobility movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW008",
+      "level": "beginner",
+      "name": "Arm circles",
+      "category": "Shoulders",
+      "muscles": "Shoulders",
+      "movement": "Mobility",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight mobility movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW009",
+      "level": "beginner",
+      "name": "Standing chest opener",
+      "category": "Chest",
+      "muscles": "Chest, shoulders",
+      "movement": "Mobility",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight mobility movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW010",
+      "level": "beginner",
+      "name": "Bodyweight squat",
+      "category": "Legs",
+      "muscles": "Quadriceps, glutes",
+      "movement": "Squat",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight squat movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW011",
+      "level": "beginner",
+      "name": "Chair-assisted sit-to-stand",
+      "category": "Legs",
+      "muscles": "Quadriceps, glutes",
+      "movement": "Squat",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight squat movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW012",
+      "level": "beginner",
+      "name": "Shallow squat",
+      "category": "Legs",
+      "muscles": "Quadriceps, glutes",
+      "movement": "Squat",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight squat movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW013",
+      "level": "beginner",
+      "name": "Supported reverse lunge",
+      "category": "Legs",
+      "muscles": "Quadriceps, glutes",
+      "movement": "Lunge",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight lunge movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW014",
+      "level": "beginner",
+      "name": "Static split squat",
+      "category": "Legs",
+      "muscles": "Quadriceps, glutes",
+      "movement": "Lunge",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight lunge movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW015",
+      "level": "beginner",
+      "name": "Glute bridge",
+      "category": "Glutes",
+      "muscles": "Glutes, hamstrings",
+      "movement": "Hip",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight hip movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW016",
+      "level": "beginner",
+      "name": "Glute bridge hold",
+      "category": "Glutes",
+      "muscles": "Glutes, hamstrings",
+      "movement": "Isometric",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight isometric movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW017",
+      "level": "beginner",
+      "name": "Standing calf raise",
+      "category": "Lower legs",
+      "muscles": "Calves",
+      "movement": "Calf",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight calf movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW018",
+      "level": "beginner",
+      "name": "Seated calf raise",
+      "category": "Lower legs",
+      "muscles": "Calves",
+      "movement": "Calf",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight calf movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW019",
+      "level": "beginner",
+      "name": "Standing hip abduction",
+      "category": "Hips",
+      "muscles": "Hip abductors, glute medius",
+      "movement": "Hip",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight hip movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW020",
+      "level": "beginner",
+      "name": "Standing hip extension",
+      "category": "Hips",
+      "muscles": "Glutes, hamstrings",
+      "movement": "Hip",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight hip movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW021",
+      "level": "beginner",
+      "name": "Dead bug heel tap",
+      "category": "Core",
+      "muscles": "Deep abdominals",
+      "movement": "Core",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW022",
+      "level": "beginner",
+      "name": "Bird dog",
+      "category": "Core",
+      "muscles": "Core, back, glutes",
+      "movement": "Core",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW023",
+      "level": "beginner",
+      "name": "Knee plank",
+      "category": "Core",
+      "muscles": "Abdominals, shoulders",
+      "movement": "Core",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW024",
+      "level": "beginner",
+      "name": "Wall plank",
+      "category": "Core",
+      "muscles": "Abdominals, shoulders",
+      "movement": "Core",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW025",
+      "level": "beginner",
+      "name": "Supine abdominal brace",
+      "category": "Core",
+      "muscles": "Deep abdominals",
+      "movement": "Core",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW026",
+      "level": "beginner",
+      "name": "Bent-knee fallout",
+      "category": "Core",
+      "muscles": "Deep abdominals, hips",
+      "movement": "Core",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW027",
+      "level": "beginner",
+      "name": "Heel slides",
+      "category": "Core",
+      "muscles": "Deep abdominals",
+      "movement": "Core",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW028",
+      "level": "beginner",
+      "name": "Cat-cow",
+      "category": "Mobility",
+      "muscles": "Spine, trunk",
+      "movement": "Mobility",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight mobility movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW029",
+      "level": "beginner",
+      "name": "Child's pose",
+      "category": "Mobility",
+      "muscles": "Hips, back, shoulders",
+      "movement": "Mobility",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight mobility movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW030",
+      "level": "beginner",
+      "name": "Supine knee-to-chest",
+      "category": "Mobility",
+      "muscles": "Hips, lower back",
+      "movement": "Mobility",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight mobility movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW031",
+      "level": "beginner",
+      "name": "Standing march",
+      "category": "Cardio",
+      "muscles": "Cardiovascular, hip flexors",
+      "movement": "Cardio",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight cardio movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW032",
+      "level": "beginner",
+      "name": "Step-touch",
+      "category": "Cardio",
+      "muscles": "Cardiovascular, legs",
+      "movement": "Cardio",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight cardio movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW033",
+      "level": "beginner",
+      "name": "Low-impact jumping jack",
+      "category": "Cardio",
+      "muscles": "Cardiovascular, legs",
+      "movement": "Cardio",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight cardio movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW034",
+      "level": "beginner",
+      "name": "Heel digs",
+      "category": "Cardio",
+      "muscles": "Cardiovascular, legs",
+      "movement": "Cardio",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight cardio movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW035",
+      "level": "beginner",
+      "name": "Standing side bend",
+      "category": "Mobility",
+      "muscles": "Trunk, side body",
+      "movement": "Mobility",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight mobility movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW036",
+      "level": "advanced",
+      "name": "Standard push-up",
+      "category": "Upper body",
+      "muscles": "Chest, shoulders, triceps",
+      "movement": "Push",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW037",
+      "level": "advanced",
+      "name": "Wide-grip push-up",
+      "category": "Upper body",
+      "muscles": "Chest, shoulders",
+      "movement": "Push",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW038",
+      "level": "advanced",
+      "name": "Close-grip push-up",
+      "category": "Upper body",
+      "muscles": "Triceps, chest",
+      "movement": "Push",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW039",
+      "level": "advanced",
+      "name": "Diamond push-up",
+      "category": "Upper body",
+      "muscles": "Triceps, chest",
+      "movement": "Push",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW040",
+      "level": "advanced",
+      "name": "Decline push-up",
+      "category": "Upper body",
+      "muscles": "Chest, shoulders, triceps",
+      "movement": "Push",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW041",
+      "level": "advanced",
+      "name": "Pike push-up",
+      "category": "Shoulders",
+      "muscles": "Shoulders, triceps",
+      "movement": "Push",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW042",
+      "level": "advanced",
+      "name": "Archer push-up progression",
+      "category": "Upper body",
+      "muscles": "Chest, triceps",
+      "movement": "Push",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW043",
+      "level": "advanced",
+      "name": "Pseudo-planche push-up",
+      "category": "Upper body",
+      "muscles": "Chest, shoulders, wrists",
+      "movement": "Push",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW044",
+      "level": "advanced",
+      "name": "Prone swimmer",
+      "category": "Upper back",
+      "muscles": "Back, rear shoulders",
+      "movement": "Pull-support",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight pull-support movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW045",
+      "level": "advanced",
+      "name": "Prone reverse snow angel",
+      "category": "Upper back",
+      "muscles": "Back, rear shoulders",
+      "movement": "Pull-support",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight pull-support movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW046",
+      "level": "advanced",
+      "name": "Prone T raise",
+      "category": "Upper back",
+      "muscles": "Upper back, rear shoulders",
+      "movement": "Pull-support",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight pull-support movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW047",
+      "level": "advanced",
+      "name": "Hindu push-up",
+      "category": "Upper body",
+      "muscles": "Shoulders, chest, triceps",
+      "movement": "Push",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW048",
+      "level": "advanced",
+      "name": "Reverse lunge",
+      "category": "Legs",
+      "muscles": "Quadriceps, glutes",
+      "movement": "Lunge",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight lunge movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW049",
+      "level": "advanced",
+      "name": "Forward lunge",
+      "category": "Legs",
+      "muscles": "Quadriceps, glutes",
+      "movement": "Lunge",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight lunge movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW050",
+      "level": "advanced",
+      "name": "Walking lunge",
+      "category": "Legs",
+      "muscles": "Quadriceps, glutes",
+      "movement": "Lunge",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight lunge movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW051",
+      "level": "advanced",
+      "name": "Lateral lunge",
+      "category": "Legs",
+      "muscles": "Adductors, glutes, quadriceps",
+      "movement": "Lunge",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight lunge movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW052",
+      "level": "advanced",
+      "name": "Curtsy lunge",
+      "category": "Legs",
+      "muscles": "Glutes, quadriceps",
+      "movement": "Lunge",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight lunge movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW053",
+      "level": "advanced",
+      "name": "Split squat",
+      "category": "Legs",
+      "muscles": "Quadriceps, glutes",
+      "movement": "Lunge",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight lunge movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW054",
+      "level": "advanced",
+      "name": "Single-leg glute bridge",
+      "category": "Glutes",
+      "muscles": "Glutes, hamstrings",
+      "movement": "Hip",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight hip movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW055",
+      "level": "advanced",
+      "name": "Single-leg calf raise",
+      "category": "Lower legs",
+      "muscles": "Calves",
+      "movement": "Calf",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight calf movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW056",
+      "level": "advanced",
+      "name": "Single-leg Romanian hinge",
+      "category": "Legs",
+      "muscles": "Hamstrings, glutes",
+      "movement": "Hinge",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight hinge movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW057",
+      "level": "advanced",
+      "name": "Wall sit",
+      "category": "Legs",
+      "muscles": "Quadriceps, glutes",
+      "movement": "Isometric",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight isometric movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW058",
+      "level": "advanced",
+      "name": "Squat pulse",
+      "category": "Legs",
+      "muscles": "Quadriceps, glutes",
+      "movement": "Squat",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight squat movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW059",
+      "level": "advanced",
+      "name": "Cossack squat",
+      "category": "Legs",
+      "muscles": "Adductors, glutes, quadriceps",
+      "movement": "Squat",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight squat movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW060",
+      "level": "advanced",
+      "name": "Forearm plank",
+      "category": "Core",
+      "muscles": "Abdominals, shoulders",
+      "movement": "Core",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW061",
+      "level": "advanced",
+      "name": "Side plank",
+      "category": "Core",
+      "muscles": "Obliques, shoulders",
+      "movement": "Core",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW062",
+      "level": "advanced",
+      "name": "Reverse crunch",
+      "category": "Core",
+      "muscles": "Abdominals",
+      "movement": "Core",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW063",
+      "level": "advanced",
+      "name": "Bicycle crunch",
+      "category": "Core",
+      "muscles": "Abdominals, obliques",
+      "movement": "Core",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW064",
+      "level": "advanced",
+      "name": "Hollow body hold",
+      "category": "Core",
+      "muscles": "Abdominals",
+      "movement": "Core",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW065",
+      "level": "advanced",
+      "name": "Mountain climber",
+      "category": "Cardio",
+      "muscles": "Core, shoulders, hip flexors",
+      "movement": "Cardio",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight cardio movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW066",
+      "level": "advanced",
+      "name": "Burpee step-back",
+      "category": "Full body",
+      "muscles": "Full body, cardiovascular",
+      "movement": "Cardio",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight cardio movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW067",
+      "level": "advanced",
+      "name": "Jumping jack",
+      "category": "Cardio",
+      "muscles": "Cardiovascular, legs",
+      "movement": "Cardio",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight cardio movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW068",
+      "level": "advanced",
+      "name": "High knees",
+      "category": "Cardio",
+      "muscles": "Cardiovascular, hip flexors",
+      "movement": "Cardio",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight cardio movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW069",
+      "level": "advanced",
+      "name": "Skater step",
+      "category": "Cardio",
+      "muscles": "Glutes, legs, cardiovascular",
+      "movement": "Cardio",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight cardio movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW070",
+      "level": "professional",
+      "name": "Wall-supported handstand hold",
+      "category": "Shoulders",
+      "muscles": "Shoulders, core",
+      "movement": "Skill",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight skill movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW071",
+      "level": "professional",
+      "name": "Wall-supported handstand push-up",
+      "category": "Shoulders",
+      "muscles": "Shoulders, triceps, core",
+      "movement": "Push",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW072",
+      "level": "professional",
+      "name": "Freestanding handstand hold",
+      "category": "Shoulders",
+      "muscles": "Shoulders, core",
+      "movement": "Skill",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight skill movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW073",
+      "level": "professional",
+      "name": "Clap push-up",
+      "category": "Power",
+      "muscles": "Chest, shoulders, triceps",
+      "movement": "Explosive",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight explosive movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW074",
+      "level": "professional",
+      "name": "Archer push-up",
+      "category": "Upper body",
+      "muscles": "Chest, triceps, shoulders",
+      "movement": "Push",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW075",
+      "level": "professional",
+      "name": "One-arm push-up progression",
+      "category": "Upper body",
+      "muscles": "Chest, shoulders, triceps, core",
+      "movement": "Push",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW076",
+      "level": "professional",
+      "name": "One-arm push-up",
+      "category": "Upper body",
+      "muscles": "Chest, shoulders, triceps, core",
+      "movement": "Push",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW077",
+      "level": "professional",
+      "name": "Planche lean",
+      "category": "Skill",
+      "muscles": "Shoulders, wrists, core",
+      "movement": "Skill",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight skill movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW078",
+      "level": "professional",
+      "name": "Tuck planche progression",
+      "category": "Skill",
+      "muscles": "Shoulders, wrists, core",
+      "movement": "Skill",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight skill movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW079",
+      "level": "professional",
+      "name": "Straddle planche progression",
+      "category": "Skill",
+      "muscles": "Shoulders, wrists, core",
+      "movement": "Skill",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight skill movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW080",
+      "level": "professional",
+      "name": "Full planche progression",
+      "category": "Skill",
+      "muscles": "Shoulders, wrists, core",
+      "movement": "Skill",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight skill movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW081",
+      "level": "professional",
+      "name": "L-sit floor progression",
+      "category": "Core",
+      "muscles": "Core, hip flexors, triceps",
+      "movement": "Skill",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight skill movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW082",
+      "level": "professional",
+      "name": "L-sit hold",
+      "category": "Core",
+      "muscles": "Core, hip flexors, shoulders",
+      "movement": "Skill",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight skill movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW083",
+      "level": "professional",
+      "name": "V-sit progression",
+      "category": "Core",
+      "muscles": "Core, hip flexors, shoulders",
+      "movement": "Skill",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight skill movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW084",
+      "level": "professional",
+      "name": "Dragon flag progression",
+      "category": "Core",
+      "muscles": "Abdominals, lats",
+      "movement": "Core",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW085",
+      "level": "professional",
+      "name": "Dragon flag",
+      "category": "Core",
+      "muscles": "Abdominals, lats",
+      "movement": "Core",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW086",
+      "level": "professional",
+      "name": "Pistol squat to target",
+      "category": "Legs",
+      "muscles": "Quadriceps, glutes, balance",
+      "movement": "Squat",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight squat movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW087",
+      "level": "professional",
+      "name": "Full pistol squat",
+      "category": "Legs",
+      "muscles": "Quadriceps, glutes, balance",
+      "movement": "Squat",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight squat movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW088",
+      "level": "professional",
+      "name": "Shrimp squat progression",
+      "category": "Legs",
+      "muscles": "Quadriceps, glutes, balance",
+      "movement": "Squat",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight squat movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW089",
+      "level": "professional",
+      "name": "Full shrimp squat",
+      "category": "Legs",
+      "muscles": "Quadriceps, glutes, balance",
+      "movement": "Squat",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight squat movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW090",
+      "level": "professional",
+      "name": "Skater squat",
+      "category": "Legs",
+      "muscles": "Quadriceps, glutes, balance",
+      "movement": "Squat",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight squat movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW091",
+      "level": "professional",
+      "name": "Jump lunge",
+      "category": "Power",
+      "muscles": "Quadriceps, glutes, calves",
+      "movement": "Explosive",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight explosive movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW092",
+      "level": "professional",
+      "name": "Tuck jump",
+      "category": "Power",
+      "muscles": "Legs, calves, cardiovascular",
+      "movement": "Explosive",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight explosive movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW093",
+      "level": "professional",
+      "name": "Broad jump",
+      "category": "Power",
+      "muscles": "Glutes, quadriceps, calves",
+      "movement": "Explosive",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight explosive movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW094",
+      "level": "professional",
+      "name": "Single-leg squat jump",
+      "category": "Power",
+      "muscles": "Quadriceps, glutes, calves",
+      "movement": "Explosive",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight explosive movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW095",
+      "level": "professional",
+      "name": "Burpee with push-up and jump",
+      "category": "Full body",
+      "muscles": "Full body, cardiovascular",
+      "movement": "Cardio",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight cardio movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW096",
+      "level": "professional",
+      "name": "Burpee broad jump",
+      "category": "Full body",
+      "muscles": "Full body, cardiovascular",
+      "movement": "Cardio",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight cardio movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW097",
+      "level": "professional",
+      "name": "Explosive mountain climber",
+      "category": "Cardio",
+      "muscles": "Core, shoulders, hip flexors",
+      "movement": "Cardio",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight cardio movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW098",
+      "level": "professional",
+      "name": "Side plank with star",
+      "category": "Core",
+      "muscles": "Obliques, shoulders, glutes",
+      "movement": "Core",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW099",
+      "level": "professional",
+      "name": "Hollow-to-arch rock",
+      "category": "Core",
+      "muscles": "Abdominals, back",
+      "movement": "Core",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW100",
+      "level": "professional",
+      "name": "Reverse plank leg lift",
+      "category": "Core",
+      "muscles": "Glutes, hamstrings, shoulders",
+      "movement": "Core",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW101",
+      "level": "professional",
+      "name": "Single-leg bridge walkout",
+      "category": "Glutes",
+      "muscles": "Glutes, hamstrings",
+      "movement": "Hip",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight hip movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW102",
+      "level": "professional",
+      "name": "Deep-range Cossack squat",
+      "category": "Legs",
+      "muscles": "Adductors, glutes, quadriceps",
+      "movement": "Squat",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight squat movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW103",
+      "level": "professional",
+      "name": "Wall handstand shoulder tap",
+      "category": "Shoulders",
+      "muscles": "Shoulders, core",
+      "movement": "Skill",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight skill movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    },
+    {
+      "id": "BW104",
+      "level": "professional",
+      "name": "Handstand shoulder tap progression",
+      "category": "Shoulders",
+      "muscles": "Shoulders, core",
+      "movement": "Skill",
+      "equipment": "No dedicated equipment",
+      "description": "Bodyweight skill movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+    }
+  ]
+}
