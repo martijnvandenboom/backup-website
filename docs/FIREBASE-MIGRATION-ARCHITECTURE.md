@@ -199,3 +199,8 @@ Run the Preview registration, email verification, login, account, and password-r
 ## Legacy authentication retirement — 2026-12-30
 
 The obsolete D1 password/session login, logout, registration, email-token verification and D1/WebAuthn passkeys API routes were removed from the Firebase migration feature branch after checking the relevant frontend, account, admin and middleware files for references. The old verification-page script no longer calls the D1 verification endpoint. Firebase email verification and password reset remain implemented through Firebase action codes handled by `static/auth-action.js`. D1 legacy tables are intentionally retained during the rollback/audit window; this change does not delete database data or affect Production. Preview deployment and regression tests must pass before any Production consideration.
+
+
+## Account deletion recovery requirement
+
+The existing delete endpoint currently removes D1 records before the browser deletes the Firebase identity. This ordering avoids trying to use an invalidated Firebase token after identity deletion, but it creates a partial-failure case if Firebase deletion fails after D1 cleanup. Production readiness requires a two-phase design: a fresh-authenticated prepare endpoint issues a short-lived, single-use deletion intent while leaving the D1 profile intact; the browser deletes the Firebase identity; then a one-time finalize endpoint consumes the intent and deletes the D1 profile and dependent data. If Firebase deletion fails, no finalize call occurs and the D1 profile remains intact. Implement the intent store via a Preview-only migration, hash stored tokens, bind intents to Firebase UID, expire quickly, enforce single use, rate-limit, and test retry/network-loss cases.
