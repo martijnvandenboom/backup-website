@@ -19,8 +19,7 @@ enableRobotsTXT         = true
   archive = "/archive/"
 
 [security]
-  [security.allowContent]
-    # Permit the standalone HTML fitness page.
+  allowContent = ['^text/html$']
 
 [markup.goldmark.renderer]
   unsafe = true
