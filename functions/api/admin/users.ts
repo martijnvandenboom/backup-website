@@ -60,5 +60,5 @@ export const onRequestDelete: PagesFunction<AdminEnv> = async ({request,env}) =>
     ]);
     await env.DB.prepare("INSERT INTO audit_events (id,event_type,metadata) VALUES (?,?,?)").bind(crypto.randomUUID(),"admin.user.deleted",JSON.stringify({admin:access.identity.email,email:target.email})).run();
     return json({ok:true});
-  }catch{return json({error:"Firebase user was deleted but the application profile cleanup failed"},503)}
+  }catch{return json({error:"Firebase deletion succeeded, but D1 profile cleanup did not complete. The profile was retained; retry Delete for this same user to safely finish cleanup."},503)}
 };
