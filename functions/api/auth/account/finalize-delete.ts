@@ -41,7 +41,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
     // or suspended between preparation and finalization.
     await env.DB.batch([
       env.DB.prepare(
-        "UPDATE account_deletion_intents SET consumed_at=? WHERE id=? AND consumed_at IS NULL AND expires_at>=? AND EXISTS (SELECT 1 FROM users u WHERE u.id=? AND (u.role<>'admin' OR u.status<>'active' OR EXISTS (SELECT 1 FROM users other WHERE other.role='admin' AND other.status='active' AND other.id<>u.id)))"
+        "UPDATE account_deletion_intents SET consumed_at=? WHERE id=? AND consumed_at IS NULL AND expires_at>=? AND EXISTS (SELECT 1 FROM users u WHERE u.id=? AND (u.role<>'admin' OR (account_deletion_intents.admin_lock=1 AND (u.status<>'active' OR EXISTS (SELECT 1 FROM users other WHERE other.role='admin' AND other.status='active' AND other.id<>u.id)))))"
       ).bind(now, intent.id, now, intent.user_id),
       env.DB.prepare("DELETE FROM audit_events WHERE user_id=? AND EXISTS (SELECT 1 FROM account_deletion_intents WHERE id=? AND consumed_at=?)").bind(intent.user_id, intent.id, now),
       env.DB.prepare("DELETE FROM email_verification_tokens WHERE user_id=? AND EXISTS (SELECT 1 FROM account_deletion_intents WHERE id=? AND consumed_at=?)").bind(intent.user_id, intent.id, now),
