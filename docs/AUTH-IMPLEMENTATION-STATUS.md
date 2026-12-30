@@ -88,7 +88,10 @@ The current SimpleWebAuthn implementation is coupled to custom D1 sessions. Leav
 - [x] Frontend registration/login/logout migrated to Firebase SDK; Google sign-in is wired.
 - [x] Firebase verification email sending and password-reset email request are wired. Firebase default action links are used; custom action-code pages are not implemented.
 - [x] Removed hardcoded email-based administrator override; D1 role is the sole application role source.
+- [x] Admin API checks the active Firebase UID against the D1 administrator role and protects administrator profiles from user-management actions.
+- [x] Profile settings support display name, first/last name, phone, country, optional address, and optional birth date with server-side validation.
 - [x] Registration now reports D1 profile provisioning failures instead of silently treating registration as complete.
+- [ ] Bootstrap the first Preview administrator role in D1; current Preview has no D1 administrator role.
 - [ ] Latest Preview deployment completed successfully and was smoke-tested.
 - [ ] Preview security and end-to-end acceptance tests passed (not run).
 - [ ] Legacy custom auth retired after rollback review.
