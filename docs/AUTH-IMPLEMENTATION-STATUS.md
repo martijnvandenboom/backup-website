@@ -91,7 +91,7 @@ The current SimpleWebAuthn implementation is coupled to custom D1 sessions. Leav
 - [x] Admin API checks the active Firebase UID against the D1 administrator role and protects administrator profiles from user-management actions.
 - [x] Profile settings support display name, first/last name, phone, country, optional address, and optional birth date with server-side validation.
 - [x] Registration now reports D1 profile provisioning failures instead of silently treating registration as complete.
-- [ ] Bootstrap the first Preview administrator role in D1; current Preview has no D1 administrator role.
+- [x] Bootstrapped the first Preview administrator role for the verified, active Firebase-linked account; verified by read-only D1 query.
 - [ ] Latest Preview deployment completed successfully and was smoke-tested.
 - [ ] Preview security and end-to-end acceptance tests passed (not run).
 - [ ] Legacy custom auth retired after rollback review.
