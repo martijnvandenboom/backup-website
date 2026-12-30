@@ -52,7 +52,12 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
       ).bind(crypto.randomUUID(), profile.id, identity.uid, await sha256(rawToken), expiresAt, now, profile.role === "admin" ? 1 : 0).run();
     } catch {
       if (profile.role === "admin") {
-        return json({ error: "Another administrator deletion is already in progress. Try again after it completes or its intent expires." }, 409);
+        const pending = await env.DB.prepare(
+          "SELECT id FROM account_deletion_intents WHERE admin_lock=1 AND consumed_at IS NULL LIMIT 1"
+        ).first<{ id: string }>();
+        if (pending) {
+          return json({ error: "Another administrator deletion is already in progress. Try again after it completes or its intent expires." }, 409);
+        }
       }
       throw new Error("Unable to create account deletion intent");
     }
