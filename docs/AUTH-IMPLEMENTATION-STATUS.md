@@ -201,3 +201,14 @@ This section supersedes earlier statements in this file that migration 0005 was 
 - Commits: migration `b456446a13a78821e2703a40a14e7f4d39cd20e3`; preparation serialization `d29fee6be06c7efe00a63d80aa0128b30740bf06`; error classification `ecb9b924727012454334508e8b4a88edfb39d7ad`; finalization reservation check `f5fccf4e63e66809c9101d9267831f93a7d7ac3f`.
 - Reservation lifetime is bounded by the existing 10-minute intent expiry. Expired intents are removed when a new deletion is prepared. A failed/incomplete admin deletion may therefore block another admin self-deletion until expiry; it does not block ordinary user deletion.
 - No account was deleted, no user status was changed, and no Production or `main` change was made.
+
+
+## Deletion-intent recovery and regression test automation (2026-12-30)
+
+- Replaced the browser-readable deletion-intent value and tab-scoped sessionStorage dependency with a short-lived `__Host-vdb_delete_intent` cookie (`HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=600`). The browser no longer receives or stores the bearer intent in JavaScript.
+- The finalization endpoint reads the cookie, remains same-origin-only, and clears the cookie after successful/idempotent finalization or expiry. With no pending cookie it returns an idempotent no-op, allowing ordinary sign-out to continue normally.
+- Added authenticated `POST /api/auth/account/cancel-delete` so a still-authenticated user can cancel an unconsumed intent if Firebase account deletion fails. The cancellation checks that the intent belongs to the Firebase UID before deleting it and clearing the cookie.
+- The client now attempts cancellation after a failed Firebase delete, and relies on the HttpOnly cookie for recovery after a tab/browser restart while the 10-minute intent remains valid.
+- Added Node built-in regression tests for the D1 administrator reservation constraint and a GitHub Actions workflow on `feature/user-accounts-auth`. Four tests passed locally under Node 22: exclusive admin reservation, ordinary user reservation independence, reservation release after consumption, and the 0/1 constraint.
+- GitHub Actions run 6 was queued for commit `571d6b2fda8f26d1268ed8fc562a0fea9b404d27` at the time of this update. Preview deployment of that commit was also queued; deployment completion and browser-level cookie behavior remain to be verified.
+- No account deletion was performed. No Production or `main` changes were made.
