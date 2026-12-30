@@ -113,6 +113,7 @@ const messages = {
     "delete.dataFailed": "We couldn’t remove your account data. Your Firebase sign-in is still intact; please try again.",
     "delete.deleted": "Your account has been deleted. Returning to vandenboom.icu…",
     "delete.cleanupFailed": "Your vandenboom.icu profile data was removed, but Firebase could not finish deleting the sign-in. Sign in again and retry account deletion; the cleanup can be safely repeated.",
+    "delete.finalizePending": "Your Firebase sign-in was deleted, but the final profile cleanup is still pending. Keep this browser session open and retry the page when the connection is restored.",
     "delete.unsupported": "This sign-in method cannot be confirmed here. Sign out and sign in again before retrying.",
     "action.title": "Account verification · vandenboom.icu",
     "action.heading": "Confirming your email",
