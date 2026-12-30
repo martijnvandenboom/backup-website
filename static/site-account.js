@@ -12,6 +12,7 @@ const menu = document.querySelector("#account-menu");
 const logoutButton = document.querySelector("#account-menu-logout");
 const monitorLink = document.querySelector("#account-menu-monitor");
 const usersLink = document.querySelector("#account-menu-users");
+const fitnessLink = document.querySelector("#account-menu-fitness");
 
 function rememberCurrentLanguage() {
   const language = document.documentElement.lang.toLowerCase().startsWith("nl") ? "nl" : "en";
@@ -38,6 +39,7 @@ const accountCopy = {
     items: ["Account", "Profiel", "Constructie"],
     monitor: "Monitor",
     users: "Gebruikers",
+    fitness: "Fitness",
     logout: "Uitloggen",
     logoutError: "Uitloggen mislukt. Probeer het opnieuw",
   },
@@ -50,6 +52,7 @@ const accountCopy = {
     items: ["Account", "Profile", "Construction"],
     monitor: "Monitor",
     users: "Users",
+    fitness: "Fitness",
     logout: "Log out",
     logoutError: "Could not log out. Try again",
   },
@@ -78,6 +81,7 @@ function applyAccountLanguage() {
   }
   if (monitorLink) monitorLink.textContent = text.monitor;
   if (usersLink) usersLink.textContent = text.users;
+  if (fitnessLink) fitnessLink.textContent = text.fitness;
   if (logoutButton) logoutButton.textContent = text.logout;
   if (logoutButton && !logoutButton.disabled) logoutButton.dataset.logoutError = text.logoutError;
 }
@@ -139,6 +143,7 @@ onAuthStateChanged(auth, async (user) => {
     menuWrap.hidden = true;
     if (monitorLink) monitorLink.hidden = true;
     if (usersLink) usersLink.hidden = true;
+    if (fitnessLink) fitnessLink.hidden = true;
     emailLink.hidden = true;
     signedOut.hidden = false;
     return;
@@ -164,6 +169,7 @@ onAuthStateChanged(auth, async (user) => {
       const isAdmin = data.user?.role === "admin";
       if (monitorLink) monitorLink.hidden = !isAdmin;
       if (usersLink) usersLink.hidden = !isAdmin;
+      if (fitnessLink) fitnessLink.hidden = data.user?.status !== "active";
       const displayName = data.user?.profile?.displayName;
       if (typeof displayName === "string" && displayName.trim()) {
         displayLabel = displayName.trim();
@@ -172,6 +178,7 @@ onAuthStateChanged(auth, async (user) => {
   } catch {
     if (monitorLink) monitorLink.hidden = true;
     if (usersLink) usersLink.hidden = true;
+    if (fitnessLink) fitnessLink.hidden = true;
     // Keep the email as a usable label if profile details cannot be loaded.
   }
 
