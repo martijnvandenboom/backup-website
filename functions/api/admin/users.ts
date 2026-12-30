@@ -56,9 +56,9 @@ export const onRequestDelete: PagesFunction<AdminEnv> = async ({request,env}) =>
       env.DB.prepare("DELETE FROM passkeys WHERE user_id=?").bind(id),
       env.DB.prepare("DELETE FROM webauthn_challenges WHERE user_id=?").bind(id),
       env.DB.prepare("DELETE FROM audit_events WHERE user_id=?").bind(id),
-      env.DB.prepare("DELETE FROM users WHERE id=?").bind(id)
+      env.DB.prepare("DELETE FROM users WHERE id=?").bind(id),
+      env.DB.prepare("INSERT INTO audit_events (id,event_type,metadata) VALUES (?,?,?)").bind(crypto.randomUUID(),"admin.user.deleted",JSON.stringify({admin:access.identity.email,email:target.email}))
     ]);
-    await env.DB.prepare("INSERT INTO audit_events (id,event_type,metadata) VALUES (?,?,?)").bind(crypto.randomUUID(),"admin.user.deleted",JSON.stringify({admin:access.identity.email,email:target.email})).run();
     return json({ok:true});
   }catch{return json({error:"Firebase deletion succeeded, but D1 profile cleanup did not complete. The profile was retained; retry Delete for this same user to safely finish cleanup."},503)}
 };
