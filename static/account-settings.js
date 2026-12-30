@@ -59,7 +59,7 @@ form?.addEventListener("submit", async (event) => {
 
   const values = new FormData(form);
   const body = {};
-  for (const name of ["displayName", "firstName", "lastName", "phone", "country"]) {
+  for (const name of ["displayName", "firstName", "lastName", "phone", "country", "address", "birthDate"]) {
     const value = String(values.get(name) || "").trim();
     body[name] = value || null;
   }
