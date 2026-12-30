@@ -4,7 +4,7 @@
 **Repository:** martijnvandenboom/backup-website  
 **Working branch:** feature/user-accounts-auth  
 **Production branch:** main  
-**Status:** Firebase Authentication implementation is present on the feature branch. Security fixes committed 2026-12-30; Preview validation remains. Preview-only.  
+**Status:** Firebase Authentication implementation is deployed successfully to Preview. User reports the flows they tried are working. Independent security review and remaining acceptance coverage are still required. Preview-only.  
 **Architecture source of truth:** [FIREBASE-MIGRATION-ARCHITECTURE.md](FIREBASE-MIGRATION-ARCHITECTURE.md)
 
 ## Objective
@@ -30,7 +30,7 @@ The user explicitly selected **Firebase Authentication** as the identity/passwor
 - Preview D1: `vandenboom-icu-preview`, UUID `a5b44d6f-b585-45d1-8ae3-04b9e7f8a543`
 - Production D1: `vandenboom-icu`, UUID `1bbd85a3-e994-4e9f-bfec-05d34a9743ce`
 
-The last known Preview deployment was `https://1ac540d7.backup-website.pages.dev`; this is historical. Check latest branch head and deployment before testing. The last known Production state had no auth migrations applied; verify before relying on this.
+Latest verified Preview deployment: `https://feature-user-accounts-auth.backup-website.pages.dev` (deployment `bba72984`, commit `8571a73406ee3de549d89097dcc969c23c23ed30`); build and deploy stages succeeded. The last known Production state had no auth migrations applied; verify before relying on this.
 
 ## Current repository state
 
@@ -65,7 +65,7 @@ Read the architecture document for exact claims, flows, schema approach, securit
 
 ## Current state and next action
 
-Firebase project `vandenboom-icu` is already configured on Spark, the Web SDK is integrated, Email/Password and Google providers are enabled, and Firebase token verification plus D1 profile mapping are implemented. The stable Preview alias is configured. On 2026-12-30, the D1 role was made the sole source of application roles and registration was changed to report profile-provisioning failures. These commits triggered a Preview deployment. Profile settings now include the requested optional address and birth-date fields. Admin APIs authorize from the D1 role mapped to the verified Firebase UID, not from a hardcoded email. The Preview database currently has four profiles and no D1 administrator role; one verified, active Firebase-linked profile matches the previously designated bootstrap account, but the D1 promotion has not been applied. Next: complete a guarded Preview-only first-admin bootstrap, confirm the latest Preview build succeeds, smoke-test public pages and unauthenticated API behavior, then run end-to-end registration, email verification, login, password reset, profile, and account deletion tests. Keep all testing on Preview. Do not change Production D1, Production auth settings, or main.
+Firebase project `vandenboom-icu` is already configured on Spark, the Web SDK is integrated, Email/Password and Google providers are enabled, and Firebase token verification plus D1 profile mapping are implemented. The stable Preview alias is configured. On 2026-12-30, the D1 role was made the sole source of application roles and registration was changed to report profile-provisioning failures. These commits triggered a Preview deployment. Profile settings now include the requested optional address and birth-date fields. Admin APIs authorize from the D1 role mapped to the verified Firebase UID, not from a hardcoded email. The Preview database has a designated verified, active Firebase-linked administrator profile. The guarded Preview-only role promotion succeeded and was verified with a read-only query. Next: complete the independent security review and remaining acceptance coverage (especially account deletion, admin authorization, and unauthenticated API behavior). User-reported functional testing of the flows they tried has passed. Keep all testing on Preview. Do not change Production D1, Production auth settings, or main.
 
 ## Session start checklist
 
