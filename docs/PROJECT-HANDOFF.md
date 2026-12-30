@@ -89,3 +89,8 @@ The two-phase account deletion code and migration are committed on `feature/user
 - Old `DELETE /api/auth/account` route now returns 410.
 - Migration is not applied. Preview deployment and end-to-end tests are pending.
 - Recovery is not guaranteed if the browser session is lost after Firebase identity deletion but before D1 finalization. Treat that as a known residual limitation, not as solved.
+
+
+## Password-reset diagnostics update — 2026-12-30
+
+Password-reset handling now maps common Firebase failures to specific safe messages (unauthorized domain, disabled Email/Password provider, too many requests, network failure, invalid email). Unknown errors remain generic. Console diagnostics contain only the Firebase error code and error name; the submitted email and credentials are never logged. This change is committed to `feature/user-accounts-auth`; wait for and verify its Preview deployment before testing. No Production or `main` changes.
