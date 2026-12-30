@@ -22,15 +22,64 @@ $("fitness-start").disabled=!chosen.length||left!==0;
 $("fitness-selected-list").querySelectorAll("[data-time]").forEach(s=>s.addEventListener("change",()=>{durations[s.dataset.time]=Number(s.value);renderPlan()}));
 $("fitness-selected-list").querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>{selected.delete(b.dataset.remove);delete durations[b.dataset.remove];distribute();render()}));
 }
+
+const movementCue={
+BW001:"Face a wall with hands at chest height. Bend elbows to bring your chest toward the wall, then press away.",
+BW002:"Place hands on a stable raised surface. Keep your body straight, lower your chest, then press away.",
+BW003:"Keep knees grounded and body aligned from knees to head. Lower your chest with control, then press away.",
+BW010:"Stand with feet about shoulder-width apart. Send hips back, bend knees, then drive through your feet to stand.",
+BW011:"Sit on a stable chair with feet planted. Lean forward and stand; lower slowly to sit.",
+BW013:"Stand near stable support. Step one foot back, bend both knees, then return to standing.",
+BW015:"Lie on your back with knees bent and feet flat. Squeeze glutes and lift hips; lower with control.",
+BW021:"Lie on your back with arms up and knees bent. Brace abdomen; lower the opposite heel gently, then return.",
+BW022:"Start on hands and knees with a neutral spine. Reach opposite arm and leg long; return and switch.",
+BW023:"Support yourself on forearms and knees. Keep shoulders over elbows and brace without sagging.",
+BW028:"Start on hands and knees. Round your spine gently, then extend into a comfortable arch.",
+BW029:"Kneel and sit hips toward heels; reach arms forward. Breathe calmly and relax shoulders.",
+BW031:"Stand tall. Alternate lifting knees while swinging opposite arms.",
+BW032:"Stand with feet hip-width apart. Step sideways and bring the other foot in; alternate.",
+BW036:"Hands just wider than shoulders, body in one line. Lower chest between hands; press back up.",
+BW041:"Start in an inverted V with hips high. Bend elbows to lower head toward floor; press away.",
+BW048:"Stand tall with feet hip-width apart. Step back, lower both knees, then push back to stand.",
+BW049:"Stand tall and step forward. Lower until both knees bend, then push back to start.",
+BW051:"Stand wide and shift hips over one bent leg. Keep the other leg long, then push back to centre.",
+BW057:"Back against wall, feet forward. Slide down until thighs are comfortable; hold position.",
+BW060:"Set forearms on floor with elbows under shoulders. Keep body straight and abdomen braced.",
+BW061:"Lie on one side, elbow under shoulder. Lift hips and keep shoulders, hips and feet aligned.",
+BW065:"Start in a strong high plank. Drive one knee toward chest, then alternate smoothly.",
+BW066:"Stand tall, squat and place hands down. Step feet back one at a time, then step forward and stand.",
+BW067:"Stand with arms by sides. Jump feet apart as arms rise; return together.",
+BW070:"Use a wall-supported handstand only if competent. Keep body stacked and hold with control; use a spotter.",
+BW071:"Only attempt if competent with handstands. Bend elbows carefully, lower head under control, then press up.",
+BW073:"Set up in a strong push-up position. Lower under control, press explosively and land softly.",
+BW076:"Use a wide stable stance and one hand under chest. Keep trunk square; lower and press without twisting.",
+BW082:"Sit tall with hands beside hips. Press hands down, lift hips and legs, and hold.",
+BW086:"Stand on one leg near a stable target. Reach free leg forward and lower toward target; stand smoothly.",
+BW087:"Balance on one leg with free leg extended forward. Bend standing knee and hip, then drive back up.",
+BW091:"Start in a split stance with knees soft. Jump and switch legs in the air; land softly.",
+BW092:"Stand with feet hip-width apart. Dip at hips and knees, jump, tuck knees, and land softly.",
+BW093:"Stand with feet hip-width apart and swing arms back. Drive forward powerfully, land on both feet and absorb impact.",
+BW095:"Squat down and place hands on floor. Step or jump back, perform push-up, return feet and jump.",
+BW098:"Set up in a side plank. Lift top leg and reach top arm upward; keep hips lifted.",
+BW103:"Use wall support in a stable handstand only if trained. Shift weight carefully and tap opposite shoulder; avoid twisting."
+};
+function cueFor(e){return movementCue[e.id]||e.description}
+function demoMarkup(e){
+ const name=e.name.toLowerCase();
+ const kind=/squat|lunge|pistol|shrimp|skater/.test(name)?"lower":/plank|push|planche|handstand|l-sit|v-sit|dragon|mountain climber|burpee/.test(name)?"floor":/bridge|dead bug|heel slide|crunch|hollow|bird dog|cat-cow|child|knee-to-chest/.test(name)?"mat":/calf|march|jack|high knees|step|arm circle|wall slide|chest opener|side bend|hip abduction|hip extension/.test(name)?"standing":"mobility";
+ const variation=Number(e.id.slice(2))%4;
+ return '<div class="fitness-demo fitness-demo-'+kind+' variation-'+variation+'" role="img" aria-label="Movement illustration for '+esc(e.name)+'"><svg viewBox="0 0 320 190" aria-hidden="true"><path class="demo-floor" d="M18 160H302"/><g class="demo-figure"><circle class="demo-head" cx="160" cy="35" r="13"/><path class="demo-body" d="M160 50L160 105"/><path class="demo-arm demo-arm-left" d="M160 62L125 83L100 105"/><path class="demo-arm demo-arm-right" d="M160 62L195 83L220 105"/><path class="demo-leg demo-leg-left" d="M160 105L135 132L120 158"/><path class="demo-leg demo-leg-right" d="M160 105L185 132L200 158"/></g><path class="demo-arrow" d="M255 52q24 20 0 42"/></svg><span>'+esc(e.name)+'</span></div>'
+}
+
 function render(){const q=search.value.trim().toLowerCase(),list=exercises.filter(e=>e.level===level.value&&(category==="All"||e.category===category)&&[e.name,e.category,e.muscles,e.movement].join(" ").toLowerCase().includes(q));
 $("fitness-level-note").textContent=({beginner:"Foundation movements focused on control, confidence and technique.",advanced:"More demanding strength, stability and endurance variations.",professional:"High-skill movements. Build prerequisites before attempting these."})[level.value];
 $("fitness-visible-count").textContent=list.length+" exercises";
-grid.innerHTML=list.map(e=>'<article class="fitness-card"><div class="fitness-card-visual motion-'+esc(String(e.movement).toLowerCase().replace(/[^a-z]+/g,"-"))+'"><img src="/images/fitness/universal-character.svg" alt="Fitness character illustration"><span class="fitness-motion-label">'+esc(e.movement)+' movement</span><button class="fitness-play" type="button" data-preview="'+e.id+'">View details</button></div><div class="fitness-card-body"><h3>'+esc(e.name)+'</h3><span class="fitness-card-meta">'+esc(e.category)+" · "+esc(e.muscles)+'</span><p>'+esc(e.description)+'</p><div class="fitness-card-footer"><span class="fitness-tag">'+esc(e.movement)+'</span><button class="fitness-add" type="button" data-select="'+e.id+'" aria-pressed="'+selected.has(e.id)+'">'+(selected.has(e.id)?"Selected ✓":"Add to plan +")+"</button></div></div></article>').join("");
+grid.innerHTML=list.map(e=>'<article class="fitness-card"><div class="fitness-card-visual motion-'+esc(String(e.movement).toLowerCase().replace(/[^a-z]+/g,"-"))+'"><img src="/images/fitness/universal-character.svg" alt="Fitness character illustration"><span class="fitness-motion-label">'+esc(e.movement)+' movement</span><button class="fitness-play" type="button" data-preview="'+e.id+'">View details</button></div><div class="fitness-card-body"><h3>'+esc(e.name)+'</h3><span class="fitness-card-meta">'+esc(e.category)+" · "+esc(e.muscles)+'</span><p>'+esc(cueFor(e))+'</p><div class="fitness-card-footer"><span class="fitness-tag">'+esc(e.movement)+'</span><button class="fitness-add" type="button" data-select="'+e.id+'" aria-pressed="'+selected.has(e.id)+'">'+(selected.has(e.id)?"Selected ✓":"Add to plan +")+"</button></div></div></article>').join("");
 grid.querySelectorAll("[data-select]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.select;if(selected.has(id)){selected.delete(id);delete durations[id]}else{if(selected.size>=mainTarget()){alert("This session has "+mainTarget()+" main-workout minutes, so select no more than "+mainTarget()+" exercises.");return}selected.add(id);durations[id]=1}distribute();render()}));
 grid.querySelectorAll("[data-preview]").forEach(b=>b.addEventListener("click",()=>{const e=exercises.find(x=>x.id===b.dataset.preview);alert(e.name+"\n\n"+e.description+"\n\nMovement family: "+e.movement+"\nEquipment: "+e.equipment)}));
 renderPlan()}
 function renderCats(){const values=["All",...new Set(exercises.filter(e=>e.level===level.value).map(e=>e.category))].sort((a,b)=>a==="All"?-1:b==="All"?1:a.localeCompare(b));if(!values.includes(category))category="All";cats.innerHTML=values.map(c=>'<button type="button" data-category="'+esc(c)+'" aria-pressed="'+(category===c)+'">'+esc(c)+"</button>").join("");cats.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.category;renderCats();render()}))}
-function makeSteps(){const warm=[["Easy march","March gently on the spot and let your arms swing."],["Shoulder circles","Make small, relaxed circles with your shoulders."],["Gentle side steps","Step side to side at a comfortable pace."]],cool=[["Slow march","Slow your movement and let your breathing settle."],["Gentle mobility","Move comfortably and avoid forcing any stretch."]];const split=(minutes,count)=>{const sec=minutes*60,base=Math.floor(sec/count);return Array.from({length:count},(_,i)=>base+(i<sec%count?1:0))};const out=[];warm.forEach((x,i)=>out.push({phase:"Warm-up",name:x[0],instruction:x[1],seconds:split(warmup(),3)[i]}));exercises.filter(e=>selected.has(e.id)).forEach(e=>out.push({phase:"Main workout",name:e.name,instruction:e.description,seconds:(durations[e.id]||1)*60,exercise:e}));cool.forEach((x,i)=>out.push({phase:"Cool-down",name:x[0],instruction:x[1],seconds:split(cooldown(),2)[i]}));return out}
+function makeSteps(){const warm=[["Easy march","March gently on the spot and let your arms swing."],["Shoulder circles","Make small, relaxed circles with your shoulders."],["Gentle side steps","Step side to side at a comfortable pace."]],cool=[["Slow march","Slow your movement and let your breathing settle."],["Gentle mobility","Move comfortably and avoid forcing any stretch."]];const split=(minutes,count)=>{const sec=minutes*60,base=Math.floor(sec/count);return Array.from({length:count},(_,i)=>base+(i<sec%count?1:0))};const out=[];warm.forEach((x,i)=>out.push({phase:"Warm-up",name:x[0],instruction:x[1],seconds:split(warmup(),3)[i]}));exercises.filter(e=>selected.has(e.id)).forEach(e=>out.push({phase:"Main workout",name:e.name,instruction:cueFor(e),seconds:(durations[e.id]||1)*60,exercise:e}));cool.forEach((x,i)=>out.push({phase:"Cool-down",name:x[0],instruction:x[1],seconds:split(cooldown(),2)[i]}));return out}
 function paint(){const s=steps[stepIndex];$("fitness-player-phase").textContent=transition?"Get ready":s.phase;$("fitness-player-step").textContent=transition?"UP NEXT":"STEP "+(stepIndex+1)+" OF "+steps.length;$("fitness-player-name").textContent=transition?"Get into position":s.name;$("fitness-player-instruction").textContent=transition?"Starting in a few seconds. Prepare for the next movement.":s.instruction;$("fitness-player-count").textContent=fmt(remaining);$("fitness-player-next").textContent=steps[stepIndex+1]?"Next: "+steps[stepIndex+1].name:"Final movement";$("fitness-player-progress").style.width=((completedSeconds+(transition?0:s.seconds-remaining))/totalSeconds*100)+"%"}
 function beginTimer(seconds){remaining=seconds;deadline=Date.now()+seconds*1000;paint()}
 function showStep(announce=true){if(stepIndex>=steps.length){finish();return}transition=false;const s=steps[stepIndex];beginTimer(s.seconds);if(announce)speak(s.phase+". "+s.name+". "+s.instruction)}
