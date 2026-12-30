@@ -204,3 +204,16 @@ The obsolete D1 password/session login, logout, registration, email-token verifi
 ## Account deletion recovery requirement
 
 The existing delete endpoint currently removes D1 records before the browser deletes the Firebase identity. This ordering avoids trying to use an invalidated Firebase token after identity deletion, but it creates a partial-failure case if Firebase deletion fails after D1 cleanup. Production readiness requires a two-phase design: a fresh-authenticated prepare endpoint issues a short-lived, single-use deletion intent while leaving the D1 profile intact; the browser deletes the Firebase identity; then a one-time finalize endpoint consumes the intent and deletes the D1 profile and dependent data. If Firebase deletion fails, no finalize call occurs and the D1 profile remains intact. Implement the intent store via a Preview-only migration, hash stored tokens, bind intents to Firebase UID, expire quickly, enforce single use, rate-limit, and test retry/network-loss cases.
+
+## Two-phase account deletion
+
+The feature branch implements a prepare/delete/finalize flow:
+
+1. After Firebase reauthentication, `POST /api/auth/account/prepare-delete` verifies a fresh Firebase token, verified email, active D1 profile and administrator safeguards. It creates a random 256-bit deletion intent, stores only its SHA-256 hash and sets a ten-minute expiry.
+2. The browser stores the intent in sessionStorage and deletes the Firebase identity using the Firebase SDK.
+3. The browser calls `POST /api/auth/account/finalize-delete`. The endpoint validates same-origin JSON, consumes the one-time intent and deletes the associated D1 records in a D1 batch.
+4. A repeated finalize request is idempotent while the consumed intent remains in the table. The browser retries finalization within the current session.
+
+The former `DELETE /api/auth/account` endpoint is retired (HTTP 410). Migration `0005_account_deletion_intents.sql` is committed but must be applied to Preview before this flow can work. It has not been applied to any database. Do not apply it to Production.
+
+Residual recovery limitation: if Firebase deletion succeeds and the browser session is lost before D1 finalization, the D1 profile can remain orphaned. Same-session retry is implemented, but no scheduled server-side recovery mechanism exists. Preview migration, deployment and end-to-end tests are outstanding.
