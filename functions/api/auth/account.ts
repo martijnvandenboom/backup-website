@@ -23,10 +23,20 @@ export const onRequestDelete: PagesFunction<AuthEnv> = async ({ request, env }) 
 
   try {
     const profile = await env.DB.prepare(
-      "SELECT id FROM users WHERE firebase_uid=? LIMIT 1"
-    ).bind(identity.uid).first<{ id: string }>();
+      "SELECT id,role FROM users WHERE firebase_uid=? LIMIT 1"
+    ).bind(identity.uid).first<{ id: string; role: string }>();
 
     if (!profile) return json({ ok: true });
+
+    // Never allow self-service deletion to remove the final active administrator.
+    if (profile.role === "admin") {
+      const otherAdmins = await env.DB.prepare(
+        "SELECT COUNT(*) AS total FROM users WHERE role='admin' AND status='active' AND id<>?"
+      ).bind(profile.id).first<{ total: number }>();
+      if (!otherAdmins || otherAdmins.total < 1) {
+        return json({ error: "Transfer administrator access to another active administrator before deleting this account." }, 409);
+      }
+    }
 
     await env.DB.batch([
       env.DB.prepare("DELETE FROM audit_events WHERE user_id=?").bind(profile.id),
