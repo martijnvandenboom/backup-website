@@ -186,7 +186,11 @@ document.querySelector("#register-form")?.addEventListener("submit", async (even
     } catch {}
     try {
       await syncProfile(createdUser);
-    } catch {}
+    } catch {
+      await signOut(auth);
+      show(t("register.profileSyncFailed"), true);
+      return;
+    }
     await signOut(auth);
     showRegistrationComplete(email, verificationSent);
   } catch (error) {
