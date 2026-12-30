@@ -32,7 +32,7 @@ See [FIREBASE-MIGRATION-ARCHITECTURE.md](FIREBASE-MIGRATION-ARCHITECTURE.md) for
 Current branch files include:
 
 - `functions/lib/auth.ts`: custom PBKDF2-HMAC-SHA-256 hashing (600,000 iterations), D1 session creation/validation, `__Host-vdb_session` cookie, origin/rate-limit helpers, and email sending.
-- `functions/api/auth/register.ts`, `login.ts`, `logout.ts`, `me.ts`, `verify-email.ts`, `passkeys.ts`.
+- `functions/api/auth/me.ts` remains part of the Firebase-backed API. The old D1 password/session, email-token verification and D1/WebAuthn passkeys routes have been retired.
 - Frontend pages/scripts for register, login, verification, and account.
 - D1 migrations for users, sessions, verification/reset tokens, WebAuthn, audit events, and rate limits.
 
@@ -81,12 +81,12 @@ The current SimpleWebAuthn implementation is coupled to custom D1 sessions. Leav
 - [x] Firebase Web app registered and public client configuration recorded in `static/firebase-config.js`.
 - [x] Email/Password and Google providers enabled; production and stable Preview domains authorized.
 - [x] `FIREBASE_PROJECT_ID=vandenboom-icu` added to Cloudflare Pages Preview and Production.
-- [x] Firebase verification and password-reset templates reviewed; both use default Firebase action links.
+- [x] Firebase verification and password-reset flows use Firebase action codes handled by `static/auth-action.js` at `/auth/action/`.
 - [x] Firebase ID-token verifier implemented in Pages Functions (`jose`, Secure Token JWKs, project audience/issuer and time claims).
 - [x] D1 `firebase_uid` migration applied to Preview only.
 - [x] Profile provisioning and status/role enforcement implemented in `/api/auth/profile` and `/api/auth/me`.
 - [x] Frontend registration/login/logout migrated to Firebase SDK; Google sign-in is wired.
-- [x] Firebase verification email sending and password-reset email request are wired. Firebase default action links are used; custom action-code pages are not implemented.
+- [x] Firebase verification email sending and password-reset email request are wired; custom Firebase action-code handling is implemented.
 - [x] Removed hardcoded email-based administrator override; D1 role is the sole application role source.
 - [x] Admin API checks the active Firebase UID against the D1 administrator role and protects administrator profiles from user-management actions.
 - [x] Profile settings support display name, first/last name, phone, country, optional address, and optional birth date with server-side validation.
@@ -96,8 +96,8 @@ The current SimpleWebAuthn implementation is coupled to custom D1 sessions. Leav
 - [x] User reports that all flows they personally tried in Preview are working.
 - [x] Self-service deletion now refuses to remove the final active D1 administrator; change committed to Preview branch.
 - [ ] Complete independent security review and remaining acceptance coverage (including account deletion failure recovery, admin authorization, and unauthenticated API checks).
-- [ ] Retire legacy D1 password/session, email-token, and WebAuthn endpoints after confirming no live frontend references and preserving rollback requirements.
-- [ ] Legacy custom auth endpoints and PBKDF2/session code reviewed for safe retirement; do not treat them as part of the Firebase path.
+- [x] Retired legacy D1 password/session, email-token, and WebAuthn endpoints after checking frontend references; legacy D1 tables remain for rollback/audit assessment.
+- [ ] Review and remove unused legacy PBKDF2/session helper code and obsolete D1 schema only after confirming no remaining dependencies.
 - [ ] Production release approved explicitly by user.
 
 ## Legacy authentication endpoint retirement (2026-12-30)
@@ -108,3 +108,13 @@ The current SimpleWebAuthn implementation is coupled to custom D1 sessions. Leav
 - Firebase email verification and password reset continue through Firebase action codes handled by `static/auth-action.js` at `/auth/action/`.
 - Legacy D1 tables were intentionally retained for rollback/audit assessment; no database rows or Production resources were changed.
 - Preview deployment and functional regression checks are still required after these commits. Do not mark Production readiness until those checks pass.
+
+
+## Account deletion recovery limitation
+
+The current deletion flow removes the D1 application profile first and then calls Firebase `deleteUser` in the browser. If Firebase deletion fails after the D1 cleanup succeeds (for example, an unexpected network/service failure), the Firebase identity can remain while its D1 profile and profile fields have already been deleted. The UI reports this as a cleanup failure, but there is not yet a transactional recovery path. Do not treat account deletion as fully production-ready until a two-phase deletion design is implemented and tested. A safer design is: authenticated, recent-login prepare step creates a short-lived one-time deletion intent; client deletes the Firebase identity; then a one-time finalize request removes D1 data. If Firebase deletion fails, the intent expires and the D1 profile remains intact. This requires a Preview-only D1 migration and end-to-end testing.
+
+## Latest Preview validation
+
+- Latest security-cleanup commit `85036293427b410898d7fc269bc5756d02541c77` deployed successfully to `https://3bd55133.backup-website.pages.dev` (Preview).
+- Unauthenticated API smoke tests could not be completed through the available browser access path; run them against the Preview deployment with direct HTTP tooling before Production review.
