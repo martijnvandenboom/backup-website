@@ -1,5 +1,6 @@
 import { auth } from "/firebase-auth.js";
 import { loginPath, t } from "/i18n.js";
+import { createEmailAttempt } from "/email-diagnostics.js";
 import { sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 const form = document.querySelector("#reset-form");
@@ -31,19 +32,18 @@ form?.addEventListener("submit", async (event) => {
   if (submit) submit.disabled = true;
   message.textContent = t("reset.sending");
 
+  const emailAttempt = createEmailAttempt("password_reset");
+  await emailAttempt("request_started", "firebase_password_reset_request_started");
   try {
     await sendPasswordResetEmail(
       auth,
       email,
       { url: new URL(loginPath(), window.location.origin).href }
     );
+    await emailAttempt("firebase_sdk_resolved", "accepted_by_firebase_sdk");
     message.textContent = t("reset.sent");
   } catch (error) {
-    // Log only the Firebase error code; never log the submitted email or credentials.
-    console.error("[auth] Password reset request failed", {
-      code: error?.code || "unknown",
-      name: error?.name || "Error",
-    });
+    await emailAttempt("firebase_sdk_rejected", "firebase_sdk_rejected", error);
     message.textContent = resetErrorMessage(error);
   } finally {
     if (submit) submit.disabled = false;
