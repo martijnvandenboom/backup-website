@@ -6,5 +6,8 @@
   "dependencies": {
     "@simplewebauthn/server": "14.2.1",
     "jose": "6.3.1"
+  },
+  "scripts": {
+    "test": "node --test"
   }
 }
