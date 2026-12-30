@@ -1,0 +1,31 @@
+import fs from "node:fs";
+import { spawnSync } from "node:child_process";
+import assert from "node:assert/strict";
+
+const catalogue=JSON.parse(fs.readFileSync("static/fitness/exercises.json","utf8"));
+const html=fs.readFileSync("content/fitness/index.html","utf8");
+const js=fs.readFileSync("static/fitness/selection.js","utf8");
+const css=fs.readFileSync("static/fitness/selection.css","utf8");
+
+assert.equal(catalogue.exercises.length,104,"expected 104 catalogue entries");
+for (const level of ["beginner","advanced","professional"]) {
+  assert.ok(catalogue.exercises.some(e=>e.level===level),`missing level: ${level}`);
+}
+const ids=catalogue.exercises.map(e=>e.id);
+assert.equal(new Set(ids).size,ids.length,"exercise IDs must be unique");
+for (const e of catalogue.exercises) {
+  for (const key of ["id","name","level","category","muscles","movement","description"]) {
+    assert.ok(typeof e[key]==="string"&&e[key].trim(),`${e.id}: missing ${key}`);
+  }
+}
+for (const id of ["fitness-player","fitness-player-image","fitness-player-count","fitness-player-name","fitness-player-instruction","fitness-player-progress","fitness-player-pause","fitness-player-skip","fitness-exit"]) {
+  assert.ok(html.includes(`id="${id}"`),`missing player element ${id}`);
+}
+for (const feature of ["function makeSteps()","function demoMarkup(e)","function cueFor(e)","function tick()","function finish()","transition=true;beginTimer(5)","navigator.wakeLock","SpeechSynthesisUtterance"]) {
+  assert.ok(js.includes(feature),`missing player feature: ${feature}`);
+}
+assert.ok(css.includes("@media(max-width:560px)"),"mobile layout media query missing");
+assert.ok(css.includes("prefers-reduced-motion"),"reduced-motion support missing");
+const syntax=spawnSync(process.execPath,["--check","static/fitness/selection.js"],{encoding:"utf8"});
+assert.equal(syntax.status,0,syntax.stderr||"JavaScript syntax check failed");
+console.log("Fitness validation passed: 104 exercises, unique IDs, required player elements, player features, mobile CSS and JavaScript syntax.");
