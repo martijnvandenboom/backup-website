@@ -7,7 +7,7 @@ description = "Choose your level and select five equipment-free exercises for a 
 <div id="fitness-builder" class="fitness-builder">
   <header class="fitness-hero">
     <div class="fitness-hero-copy">
-      <p class="fitness-eyebrow">BODYWEIGHT TRAINING · YOUR PROGRAMME</p>
+      <p class="fitness-eyebrow" data-fitness-i18n>BODYWEIGHT TRAINING · YOUR PROGRAMME</p>
       <h1 data-fitness-i18n>Build your own workout</h1>
       <p data-fitness-i18n>Choose your training level, build a balanced routine and let your spoken coach guide the session.</p>
     </div>
@@ -16,38 +16,38 @@ description = "Choose your level and select five equipment-free exercises for a 
   <section class="fitness-controls" aria-label="Exercise filters">
     <label for="fitness-level" data-fitness-i18n>Training level</label>
     <select id="fitness-level">
-      <option value="beginner">Beginner</option>
-      <option value="advanced">Advanced</option>
-      <option value="professional">Professional</option>
+      <option value="beginner" data-fitness-i18n>Beginner</option>
+      <option value="advanced" data-fitness-i18n>Advanced</option>
+      <option value="professional" data-fitness-i18n>Professional</option>
     </select>
     <label for="fitness-search" data-fitness-i18n>Find an exercise</label>
     <input id="fitness-search" type="search" placeholder="Search by name, muscle or category" data-fitness-i18n-placeholder>
-    <p class="fitness-level-note" id="fitness-level-note">Foundation movements focused on control, confidence and technique.</p>
+    <p class="fitness-level-note" id="fitness-level-note" data-fitness-i18n>Foundation movements focused on control, confidence and technique.</p>
   </section>
-  <section class="fitness-guidance"><strong data-fitness-i18n>WHO guidance for adults</strong><p data-fitness-i18n>Aim for 150–300 minutes of moderate aerobic activity per week, or 75–150 minutes of vigorous activity (or an equivalent mix). Add muscle-strengthening activity covering all major muscle groups on at least 2 days each week. Start small and build up gradually. Your bodyweight session contributes to the aerobic target only when its intensity is moderate or vigorous; strength work is tracked separately in this builder.</p><p><a href="https://www.who.int/europe/news-room/fact-sheets/item/physical-activity" target="_blank" rel="noopener">WHO physical activity recommendations</a></p></section>
+  <section class="fitness-guidance"><strong data-fitness-i18n>WHO guidance for adults</strong><p data-fitness-i18n>Aim for 150–300 minutes of moderate aerobic activity per week, or 75–150 minutes of vigorous activity (or an equivalent mix). Add muscle-strengthening activity covering all major muscle groups on at least 2 days each week. Start small and build up gradually. Your bodyweight session contributes to the aerobic target only when its intensity is moderate or vigorous; strength work is tracked separately in this builder.</p><p><a data-fitness-i18n href="https://www.who.int/europe/news-room/fact-sheets/item/physical-activity" target="_blank" rel="noopener">WHO physical activity recommendations</a></p></section>
   <section class="fitness-selection" aria-live="polite">
     <div><strong data-fitness-i18n>Your programme</strong><span id="fitness-count">0 exercises selected</span></div>
-    <div class="fitness-plan-controls"><label for="fitness-duration" data-fitness-i18n>Workout length</label><select id="fitness-duration"><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20" selected>20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select><button type="button" class="fitness-recommend" id="fitness-recommend" data-fitness-i18n>Choose WHO-informed starter set</button></div>
+    <div class="fitness-plan-controls"><label for="fitness-duration" data-fitness-i18n>Workout length</label><select id="fitness-duration"><option value="10" data-fitness-i18n>10 minutes</option><option value="15" data-fitness-i18n>15 minutes</option><option value="20" selected data-fitness-i18n>20 minutes</option><option value="30" data-fitness-i18n>30 minutes</option><option value="45" data-fitness-i18n>45 minutes</option><option value="60" data-fitness-i18n>60 minutes</option></select><button type="button" class="fitness-recommend" id="fitness-recommend" data-fitness-i18n>Choose WHO-informed starter set</button></div>
     <div class="fitness-session-breakdown" aria-live="polite"><div><label for="fitness-warmup-duration" data-fitness-i18n>Warm-up duration</label><select id="fitness-warmup-duration"><option value="2">2 minutes</option><option value="3">3 minutes</option><option value="4" selected>4 minutes</option><option value="5">5 minutes</option><option value="7">7 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option></select></div><div><span data-fitness-i18n>Warm-up allocated</span><strong id="fitness-warmup">4 min</strong></div><div><span data-fitness-i18n>Main exercises</span><strong id="fitness-main-time">12 min</strong></div><div><span data-fitness-i18n>Cool-down</span><strong id="fitness-cooldown">4 min</strong></div></div>
-    <p class="fitness-session-note">Your selected workout duration includes warm-up and cool-down. Exercise allocation applies to the time left for the main workout.</p>
-    <div class="fitness-time-summary"><strong><span id="fitness-total">0</span> / <span id="fitness-target">20</span> min allocated</strong><span id="fitness-remaining">20 min remaining</span></div>
+    <p class="fitness-session-note" data-fitness-i18n>Your selected workout duration includes warm-up and cool-down. Exercise allocation applies to the time left for the main workout.</p>
+    <div class="fitness-time-summary"><strong><span id="fitness-total">0</span> / <span id="fitness-target">20</span><span data-fitness-i18n> min allocated</span></strong><span id="fitness-remaining">20 min remaining</span></div>
     <div class="fitness-time-track"><span id="fitness-time-fill"></span></div>
-    <div class="fitness-selected-list" id="fitness-selected-list">Choose exercises, then assign minutes to each one.</div>
+    <div class="fitness-selected-list" id="fitness-selected-list" data-fitness-i18n>Choose exercises, then assign minutes to each one.</div>
     <button type="button" class="fitness-clear" id="fitness-clear" data-fitness-i18n>Clear selection</button>
     <button type="button" class="fitness-start" id="fitness-start" disabled data-fitness-i18n>Review and start programme</button>
-    <p class="fitness-feedback" id="fitness-feedback">Select exercises and allocate the full workout duration to build your programme.</p>
+    <p class="fitness-feedback" id="fitness-feedback" data-fitness-i18n>Select exercises and allocate the full workout duration to build your programme.</p>
   </section>
   <div class="fitness-library-heading"><div><p class="fitness-eyebrow" data-fitness-i18n>THE MOVEMENT LIBRARY</p><h2 data-fitness-i18n>Choose your exercises</h2></div><span id="fitness-visible-count"></span></div>
   <div class="fitness-category-filters" id="fitness-categories" aria-label="Filter by exercise category"></div>
-  <div class="fitness-grid" id="fitness-grid"><p>Loading exercise library…</p></div>
+  <div class="fitness-grid" id="fitness-grid"><p data-fitness-i18n>Loading exercise library…</p></div>
   <section class="fitness-note"><strong data-fitness-i18n>Training responsibly</strong><p data-fitness-i18n>Difficulty labels are guidance, not a substitute for assessing your current ability. Start with a manageable variation, use controlled technique and stop if you experience pain. This first catalogue is equipment-free; it does not yet provide a complete pulling-strength solution.</p></section>
 </div>
 <section class="fitness-player" id="fitness-player" hidden aria-live="polite">
   <div class="fitness-player-top"><button type="button" id="fitness-exit">← Programme</button><span id="fitness-player-phase">Ready</span></div>
   <div class="fitness-player-visual"><img src="/images/fitness/universal-character.svg" alt="Exercise demonstration character" id="fitness-player-image"><div class="fitness-player-count" id="fitness-player-count">00:00</div></div>
-  <p class="fitness-eyebrow" id="fitness-player-step">YOUR WORKOUT</p><h2 id="fitness-player-name">Ready to begin?</h2><p id="fitness-player-instruction">Your coach will guide you through each stage.</p>
+  <p class="fitness-eyebrow" id="fitness-player-step">YOUR WORKOUT</p><h2 id="fitness-player-name" data-fitness-i18n>Ready to begin?</h2><p id="fitness-player-instruction" data-fitness-i18n>Your coach will guide you through each stage.</p>
   <div class="fitness-player-progress"><span id="fitness-player-progress"></span></div>
-  <div class="fitness-player-controls"><button type="button" id="fitness-player-pause">Pause</button><button type="button" id="fitness-player-skip">Skip</button></div>
+  <div class="fitness-player-controls"><button type="button" id="fitness-player-pause" data-fitness-i18n>Pause</button><button type="button" id="fitness-player-skip" data-fitness-i18n>Skip</button></div>
   <p class="fitness-player-next" id="fitness-player-next"></p>
 </section>
 <link rel="stylesheet" href="/fitness/selection.css">
