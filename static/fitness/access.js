@@ -23,7 +23,7 @@ onAuthStateChanged(auth, async (user) => {
     });
     if (!response.ok) throw new Error("Account validation failed");
     const data = await response.json();
-    if (data.user?.status !== "active") throw new Error("Account is not active");
+    if (data.authenticated !== true || !data.user?.email) throw new Error("Account is not active");
     document.documentElement.classList.remove("fitness-auth-pending");
   } catch {
     await signOut(auth).catch(() => {});
