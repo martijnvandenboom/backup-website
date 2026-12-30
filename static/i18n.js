@@ -205,7 +205,7 @@ const messages = {
     "reset.email": "E-mailadres",
     "reset.submit": "Herstellink versturen",
     "reset.sending": "Herstellink versturen…",
-    "reset.sent": "Als er een account bestaat voor dit adres, heeft Firebase een link verstuurd om je wachtwoord opnieuw in te stellen.",
+    "reset.sent": "Als er een account bestaat voor dit adres, heeft Firebase het resetverzoek geaccepteerd. Dit bevestigt niet dat de e-mail is bezorgd.",
     "reset.failed": "De herstellink kan momenteel niet worden verstuurd. Probeer het later opnieuw.",
     "reset.unauthorizedDomain": "Wachtwoordherstel is niet geconfigureerd voor dit websiteadres. Neem contact op met support.",
     "reset.providerDisabled": "Wachtwoordherstel is momenteel niet beschikbaar omdat inloggen met e-mail en wachtwoord is uitgeschakeld. Neem contact op met support.",
