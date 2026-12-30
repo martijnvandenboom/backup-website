@@ -1,5 +1,5 @@
 import { json } from "../../lib/auth";
-import { ADMIN_EMAIL, firebaseAdminDeleteUser, requireAdmin, type AdminEnv } from "../../lib/admin";
+import { firebaseAdminDeleteUser, requireAdmin, type AdminEnv } from "../../lib/admin";
 
 type UserRow={id:string;firebase_uid:string|null;email:string;status:string;role:string;first_name:string|null;last_name:string|null;display_name:string|null;email_verified_at:number|null;created_at:number;updated_at:number;last_login_at:number|null};
 
@@ -24,9 +24,9 @@ export const onRequestPatch: PagesFunction<AdminEnv> = async ({request,env}) => 
   let body:Record<string,unknown>;try{body=await request.json() as Record<string,unknown>}catch{return json({error:"Invalid request"},400)}
   const id=typeof body.id==="string"?body.id:"", status=body.status;
   if(!id||!(status==="active"||status==="suspended"))return json({error:"Choose an account and a valid status"},400);
-  const target=await env.DB.prepare("SELECT id,email FROM users WHERE id=? LIMIT 1").bind(id).first<{id:string;email:string}>();
+  const target=await env.DB.prepare("SELECT id,email,role FROM users WHERE id=? LIMIT 1").bind(id).first<{id:string;email:string;role:string}>();
   if(!target)return json({error:"User not found"},404);
-  if(target.email.toLowerCase()===ADMIN_EMAIL)return json({error:"The administrator account cannot be changed here"},403);
+  if(target.role==="admin")return json({error:"Administrator accounts cannot be changed here"},403);
   try{
     if(status==="suspended") await env.DB.batch([
       env.DB.prepare("UPDATE users SET status='suspended',updated_at=? WHERE id=?").bind(Math.floor(Date.now()/1000),id),
@@ -42,9 +42,9 @@ export const onRequestDelete: PagesFunction<AdminEnv> = async ({request,env}) =>
   const access=await requireAdmin(request,env); if(access instanceof Response)return access;
   let body:Record<string,unknown>;try{body=await request.json() as Record<string,unknown>}catch{return json({error:"Invalid request"},400)}
   const id=typeof body.id==="string"?body.id:"";if(!id)return json({error:"Choose a user"},400);
-  const target=await env.DB.prepare("SELECT id,email,firebase_uid FROM users WHERE id=? LIMIT 1").bind(id).first<{id:string;email:string;firebase_uid:string|null}>();
+  const target=await env.DB.prepare("SELECT id,email,firebase_uid,role FROM users WHERE id=? LIMIT 1").bind(id).first<{id:string;email:string;firebase_uid:string|null;role:string}>();
   if(!target)return json({error:"User not found"},404);
-  if(target.email.toLowerCase()===ADMIN_EMAIL || target.firebase_uid===access.identity.uid)return json({error:"The administrator account cannot be deleted here"},403);
+  if(target.role==="admin" || target.firebase_uid===access.identity.uid)return json({error:"The administrator account cannot be deleted here"},403);
   try{
     if(target.firebase_uid) await firebaseAdminDeleteUser(env,target.firebase_uid);
   }catch{return json({error:"Firebase deletion is not configured or failed. Configure Firebase Admin credentials before deleting accounts."},503)}
