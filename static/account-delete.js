@@ -58,6 +58,8 @@ async function deleteAccount(provider) {
   showStatus(t("delete.confirming"));
   let firebaseDeleted = false;
   let deletionFinalized = false;
+  let deletionPrepared = false;
+  let preparedIdToken = "";
 
   try {
     if (provider === "password") {
@@ -73,6 +75,7 @@ async function deleteAccount(provider) {
     }
 
     const idToken = await user.getIdToken(true);
+    preparedIdToken = idToken;
     const prepareResponse = await fetch("/api/auth/account/prepare-delete", {
       method: "POST",
       headers: { "Authorization": "Bearer " + idToken, "Accept": "application/json" },
@@ -88,6 +91,7 @@ async function deleteAccount(provider) {
       showStatus(t("delete.dataFailed"));
       return;
     }
+    deletionPrepared = true;
 
     await deleteUser(user);
     firebaseDeleted = true;
@@ -105,6 +109,7 @@ async function deleteAccount(provider) {
     if (firebaseDeleted) {
       showStatus(t("delete.finalizePending"));
     } else {
+      if (deletionPrepared) await cancelPendingDeletion(preparedIdToken);
       showStatus(friendlyError(error));
     }
   } finally {
@@ -115,6 +120,20 @@ async function deleteAccount(provider) {
       if (deleteButton) deleteButton.disabled = false;
       if (googleButton) googleButton.disabled = false;
     }
+  }
+}
+
+async function cancelPendingDeletion(idToken) {
+  try {
+    const response = await fetch("/api/auth/account/cancel-delete", {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + idToken, "Accept": "application/json" },
+      credentials: "same-origin",
+      cache: "no-store",
+    });
+    return response.ok;
+  } catch {
+    return false;
   }
 }
 
