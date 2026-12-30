@@ -70,3 +70,7 @@ Firebase project `vandenboom-icu` is already configured on Spark, the Web SDK is
 ## Session start checklist
 
 See [NEXT-SESSION-CHECKLIST.md](NEXT-SESSION-CHECKLIST.md).
+
+## Latest security review update — 2026-12-30
+
+Retired the unused legacy D1 authentication routes on `feature/user-accounts-auth`: password login, logout, registration, D1 email-token verification and legacy D1/WebAuthn passkeys. Reviewed the relevant frontend/account/admin/middleware files; updated the remaining legacy verification-page script so it no longer calls the removed endpoint. Firebase email verification and password reset remain handled by Firebase action codes in `static/auth-action.js`. Legacy D1 tables were retained; no data or Production resources were changed. Preview deployment and regression validation remain outstanding.
