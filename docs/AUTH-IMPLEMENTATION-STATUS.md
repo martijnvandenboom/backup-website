@@ -178,4 +178,14 @@ This section supersedes earlier statements in this file that migration 0005 was 
 - The endpoint returns HTTP 409 when finalization is blocked because the target is the last active administrator.
 - Commit: `cf5df7b480a993d5fcf2d83dce091f85c1992ae9`.
 - This is a code-level hardening change only. Preview deployment and non-destructive regression tests are still required; no account deletion was performed as a test.
-- Remaining issue: administrator-initiated deletion of non-admin users still deletes the Firebase identity before D1 cleanup. A D1 cleanup failure can leave an orphaned application profile. This needs a separate recoverable workflow before Production.
+- Administrator-initiated deletion is retryable without a new migration: the Firebase Admin helper treats Firebase `USER_NOT_FOUND` as an idempotent success, and the D1 cleanup batch can be retried while the profile row remains. The admin page now displays the server error instead of hiding it, and the API explicitly tells the administrator to retry Delete for that same user if Firebase deletion succeeded but D1 cleanup failed. No status is changed and no new schema is required. This recovery path still needs controlled failure-injection testing; do not test by deleting a real account.
+
+
+## Administrator deletion retry handling (2026-12-30)
+
+- Reviewed the administrator DELETE endpoint, Firebase Admin helper, and administrator UI.
+- Confirmed the Firebase Admin helper treats `USER_NOT_FOUND` as an idempotent success. If Firebase deletion succeeds but the D1 batch fails, the user profile row remains (the D1 batch is transactional); retrying the same admin Delete request can therefore complete the D1 cleanup without requiring another Firebase user deletion.
+- Updated the API response to explicitly instruct the administrator to retry the same deletion when D1 cleanup fails after Firebase deletion.
+- Updated the admin UI to show the server-provided error instead of replacing it with a generic message, including the retry instruction.
+- No D1 migration, user status change, account deletion, or Production change was performed.
+- Still required: controlled failure-injection test of the retry path and review of audit-event behavior. Do not use a real account deletion as a test.
