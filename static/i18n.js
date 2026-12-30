@@ -251,6 +251,7 @@ const messages = {
     "delete.dataFailed": "Je accountgegevens konden niet worden verwijderd. Je Firebase-inlogaccount is nog intact; probeer het opnieuw.",
     "delete.deleted": "Je account is verwijderd. Je wordt teruggestuurd naar vandenboom.icu…",
     "delete.cleanupFailed": "Je vandenboom.icu-profielgegevens zijn verwijderd, maar Firebase kon het inlogaccount niet verwijderen. Log opnieuw in en probeer het account opnieuw te verwijderen; de opschoning kan veilig worden herhaald.",
+    "delete.finalizePending": "Je Firebase-inloggegevens zijn verwijderd, maar het opruimen van je profiel is nog niet afgerond. Houd deze browsersessie open en probeer de pagina opnieuw zodra de verbinding is hersteld.",
     "delete.unsupported": "Deze inlogmethode kan hier niet worden bevestigd. Log uit en opnieuw in voordat je het weer probeert.",
     "action.title": "Accountverificatie · vandenboom.icu",
     "action.heading": "Je e-mailadres bevestigen",
