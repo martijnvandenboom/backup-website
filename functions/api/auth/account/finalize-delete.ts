@@ -36,18 +36,28 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
     const now = Math.floor(Date.now() / 1000);
     if (intent.expires_at < now) return json({ error: "Deletion intent expired" }, 410);
 
+    // Re-check the last-active-administrator invariant atomically at finalization.
+    // The prepare step is not sufficient because another admin could be deleted
+    // or suspended between preparation and finalization.
     await env.DB.batch([
       env.DB.prepare(
-        "UPDATE account_deletion_intents SET consumed_at=? WHERE id=? AND consumed_at IS NULL AND expires_at>=?"
-      ).bind(now, intent.id, now),
-      env.DB.prepare("DELETE FROM audit_events WHERE user_id=? AND EXISTS (SELECT 1 FROM account_deletion_intents WHERE id=? AND consumed_at IS NOT NULL)").bind(intent.user_id, intent.id),
-      env.DB.prepare("DELETE FROM email_verification_tokens WHERE user_id=? AND EXISTS (SELECT 1 FROM account_deletion_intents WHERE id=? AND consumed_at IS NOT NULL)").bind(intent.user_id, intent.id),
-      env.DB.prepare("DELETE FROM password_reset_tokens WHERE user_id=? AND EXISTS (SELECT 1 FROM account_deletion_intents WHERE id=? AND consumed_at IS NOT NULL)").bind(intent.user_id, intent.id),
-      env.DB.prepare("DELETE FROM sessions WHERE user_id=? AND EXISTS (SELECT 1 FROM account_deletion_intents WHERE id=? AND consumed_at IS NOT NULL)").bind(intent.user_id, intent.id),
-      env.DB.prepare("DELETE FROM passkeys WHERE user_id=? AND EXISTS (SELECT 1 FROM account_deletion_intents WHERE id=? AND consumed_at IS NOT NULL)").bind(intent.user_id, intent.id),
-      env.DB.prepare("DELETE FROM webauthn_challenges WHERE user_id=? AND EXISTS (SELECT 1 FROM account_deletion_intents WHERE id=? AND consumed_at IS NOT NULL)").bind(intent.user_id, intent.id),
-      env.DB.prepare("DELETE FROM users WHERE id=? AND EXISTS (SELECT 1 FROM account_deletion_intents WHERE id=? AND consumed_at IS NOT NULL)").bind(intent.user_id, intent.id),
+        "UPDATE account_deletion_intents SET consumed_at=? WHERE id=? AND consumed_at IS NULL AND expires_at>=? AND EXISTS (SELECT 1 FROM users u WHERE u.id=? AND (u.role<>'admin' OR u.status<>'active' OR EXISTS (SELECT 1 FROM users other WHERE other.role='admin' AND other.status='active' AND other.id<>u.id)))"
+      ).bind(now, intent.id, now, intent.user_id),
+      env.DB.prepare("DELETE FROM audit_events WHERE user_id=? AND EXISTS (SELECT 1 FROM account_deletion_intents WHERE id=? AND consumed_at=?)").bind(intent.user_id, intent.id, now),
+      env.DB.prepare("DELETE FROM email_verification_tokens WHERE user_id=? AND EXISTS (SELECT 1 FROM account_deletion_intents WHERE id=? AND consumed_at=?)").bind(intent.user_id, intent.id, now),
+      env.DB.prepare("DELETE FROM password_reset_tokens WHERE user_id=? AND EXISTS (SELECT 1 FROM account_deletion_intents WHERE id=? AND consumed_at=?)").bind(intent.user_id, intent.id, now),
+      env.DB.prepare("DELETE FROM sessions WHERE user_id=? AND EXISTS (SELECT 1 FROM account_deletion_intents WHERE id=? AND consumed_at=?)").bind(intent.user_id, intent.id, now),
+      env.DB.prepare("DELETE FROM passkeys WHERE user_id=? AND EXISTS (SELECT 1 FROM account_deletion_intents WHERE id=? AND consumed_at=?)").bind(intent.user_id, intent.id, now),
+      env.DB.prepare("DELETE FROM webauthn_challenges WHERE user_id=? AND EXISTS (SELECT 1 FROM account_deletion_intents WHERE id=? AND consumed_at=?)").bind(intent.user_id, intent.id, now),
+      env.DB.prepare("DELETE FROM users WHERE id=? AND EXISTS (SELECT 1 FROM account_deletion_intents WHERE id=? AND consumed_at=?)").bind(intent.user_id, intent.id, now),
     ]);
+
+    const finalState = await env.DB.prepare(
+      "SELECT consumed_at FROM account_deletion_intents WHERE id=? LIMIT 1"
+    ).bind(intent.id).first<{ consumed_at: number | null }>();
+    if (finalState?.consumed_at === null || !finalState) {
+      return json({ error: "Deletion was stopped because this account is the last active administrator. Transfer administrator access first." }, 409);
+    }
     return json({ ok: true });
   } catch {
     return json({ error: "Unable to finalize account deletion" }, 503);
