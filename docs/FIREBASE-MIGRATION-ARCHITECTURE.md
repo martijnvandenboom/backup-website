@@ -217,3 +217,14 @@ The feature branch implements a prepare/delete/finalize flow:
 The former `DELETE /api/auth/account` endpoint is retired (HTTP 410). Migration `0005_account_deletion_intents.sql` is committed but must be applied to Preview before this flow can work. It has not been applied to any database. Do not apply it to Production.
 
 Residual recovery limitation: if Firebase deletion succeeds and the browser session is lost before D1 finalization, the D1 profile can remain orphaned. Same-session retry is implemented, but no scheduled server-side recovery mechanism exists. Preview migration, deployment and end-to-end tests are outstanding.
+
+
+## Implementation checkpoint — 2026-12-30
+
+- Preview-only migration `0005_account_deletion_intents.sql` has been applied successfully to `vandenboom-icu-preview`; the intent table and expiry index were verified. Production D1 remains untouched.
+- The two-phase account deletion implementation is present on `feature/user-accounts-auth` and deployed to Preview. The known residual case remains: browser-session loss after Firebase identity deletion but before D1 finalization can leave an orphaned D1 profile.
+- Password-reset requests use Firebase SDK `sendPasswordResetEmail`. The user observed the UI success message but did not receive the email. That UI response is not proof of delivery because Firebase may suppress account-existence disclosure.
+- Preview D1 has a Firebase-UID-linked profile for the test account with pending application status and no recorded email verification. D1 state cannot establish Firebase Auth user existence or mail delivery.
+- The reset UI now provides safe localized diagnostics for common Firebase errors and logs only error code/name.
+- Next: use the configured Firebase ChatGPT integration from the user's laptop/desktop (reported unavailable on iPad) to inspect Auth user existence/disabled state, Email/Password provider, authorized domains, reset template/action URL and available delivery evidence. Then validate actual email receipt and action-code completion on Preview.
+- Latest branch commit: `e10f71d6b7ee98c51fd6e0b993a479e4a3aae5dd`; latest successful Preview deployment: `https://5af259f6.backup-website.pages.dev`. Production and `main` remain untouched.
