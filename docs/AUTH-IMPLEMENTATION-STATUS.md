@@ -154,3 +154,18 @@ This section supersedes earlier statements in this file that migration 0005 was 
 - The next diagnostic step is to use the configured Firebase ChatGPT integration from the user's laptop/desktop session (the user reports the Firebase integration is desktop-only and is unavailable while working on iPad). Inspect Firebase Authentication user existence/disabled state, Email/Password provider, authorized domains, password-reset email template/action URL, and available delivery/logging evidence. Do not claim these checks have been done yet.
 - Do not ask the user to repeat the Preview reset test before inspecting Firebase. Do not expose or request secrets. No Production or `main` changes have been made.
 - Remaining acceptance work: verify actual password-reset delivery and action-code completion; verify email verification delivery; run non-destructive API auth tests; test two-phase account deletion and its known browser-session-loss limitation; finish security review. No Production release approval has been given.
+
+
+## Email lifecycle diagnostics (2026-12-30)
+
+- Added structured client-side diagnostics for Firebase email verification and password-reset flows.
+- Events are written to the existing Preview/Production-bound D1 `audit_events` table using `event_type='email.lifecycle'`; this implementation does not require a schema migration.
+- Events include a correlation ID, purpose, lifecycle stage, outcome, Firebase error code (when present), elapsed milliseconds, client timestamp, server timestamp, Preview/Production hostname, and source marker.
+- Events deliberately exclude email addresses, passwords, Firebase ID tokens, refresh tokens, action codes, cookies, authorization headers, and request bodies.
+- Browser console also emits `[email-diagnostic]` structured entries for live troubleshooting.
+- New same-origin endpoint: `POST /api/diagnostics/email`; it validates a strict event allow-list and applies an IP-based rate limit.
+- New admin-only reader: `GET /api/admin/email-events?limit=50`; requires a verified active D1 administrator.
+- Instrumented events include request started, Firebase SDK resolved/rejected, verification/reset action opened, action-code applied/rejected, reset code validated/rejected, and password reset completed/failed.
+- **Interpretation:** `firebase_sdk_resolved` means the Firebase Web SDK call resolved/was accepted by the Firebase Auth API. It does NOT prove that an email was queued by the downstream mail system, delivered, accepted by the recipient server, or placed in the inbox. Firebase's client SDK does not expose a delivery receipt. Delivery needs independent Firebase/provider-side evidence or a recipient mailbox check.
+- Password-reset responses intentionally retain anti-enumeration behavior; a successful SDK call may not establish that the address belongs to a Firebase user.
+- Preview deployment and live event validation are required. No Production or `main` changes are authorized.
