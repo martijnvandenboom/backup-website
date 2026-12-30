@@ -86,6 +86,8 @@ const EDITABLE_PROFILE_FIELDS: Record<string, { column: string; maxLength: numbe
   lastName: { column: "last_name", maxLength: 100 },
   phone: { column: "phone", maxLength: 40 },
   country: { column: "country", maxLength: 100 },
+  address: { column: "address", maxLength: 250 },
+  birthDate: { column: "birth_date", maxLength: 10 },
 };
 
 export const onRequestPatch: PagesFunction<AuthEnv> = async ({ request, env }) => {
@@ -126,6 +128,13 @@ export const onRequestPatch: PagesFunction<AuthEnv> = async ({ request, env }) =
     const value = typeof rawValue === "string" ? rawValue.trim() : null;
     if (value !== null && value.length > field.maxLength) {
       return json({ error: "A profile setting is too long" }, 400);
+    }
+    if (key === "birthDate" && value !== null) {
+      if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return json({ error: "Birth date must use YYYY-MM-DD" }, 400);
+      const date = new Date(`${value}T00:00:00Z`);
+      if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value || date.getTime() > Date.now()) {
+        return json({ error: "Birth date is invalid" }, 400);
+      }
     }
     updates.push(field.column + "=?");
     values.push(value || null);
