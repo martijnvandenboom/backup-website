@@ -27,6 +27,8 @@ description = "Choose your level and select five equipment-free exercises for a 
   <section class="fitness-selection" aria-live="polite">
     <div><strong>Your programme</strong><span id="fitness-count">0 exercises selected</span></div>
     <div class="fitness-plan-controls"><label for="fitness-duration">Workout length</label><select id="fitness-duration"><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20" selected>20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select><button type="button" class="fitness-recommend" id="fitness-recommend">Choose WHO-informed starter set</button></div>
+    <div class="fitness-session-breakdown" aria-live="polite"><div><span>Warm-up</span><strong id="fitness-warmup">5 min</strong></div><div><span>Main exercises</span><strong id="fitness-main-time">10 min</strong></div><div><span>Cool-down</span><strong id="fitness-cooldown">5 min</strong></div></div>
+    <p class="fitness-session-note">Your selected workout duration includes warm-up and cool-down. Exercise allocation applies to the time left for the main workout.</p>
     <div class="fitness-time-summary"><strong><span id="fitness-total">0</span> / <span id="fitness-target">20</span> min allocated</strong><span id="fitness-remaining">20 min remaining</span></div>
     <div class="fitness-time-track"><span id="fitness-time-fill"></span></div>
     <div class="fitness-selected-list" id="fitness-selected-list">Choose exercises, then assign minutes to each one.</div>
