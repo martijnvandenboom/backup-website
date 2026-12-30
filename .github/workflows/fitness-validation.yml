@@ -1,0 +1,23 @@
+name: Fitness feature validation
+on:
+  push:
+    branches:
+      - feature/fitness-character
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "content/fitness/**"
+      - "static/fitness/**"
+      - "scripts/validate-fitness.mjs"
+      - ".github/workflows/fitness-validation.yml"
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate fitness catalogue and player
+        run: node scripts/validate-fitness.mjs
