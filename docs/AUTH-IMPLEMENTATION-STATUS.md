@@ -99,3 +99,12 @@ The current SimpleWebAuthn implementation is coupled to custom D1 sessions. Leav
 - [ ] Retire legacy D1 password/session, email-token, and WebAuthn endpoints after confirming no live frontend references and preserving rollback requirements.
 - [ ] Legacy custom auth endpoints and PBKDF2/session code reviewed for safe retirement; do not treat them as part of the Firebase path.
 - [ ] Production release approved explicitly by user.
+
+## Legacy authentication endpoint retirement (2026-12-30)
+
+- Removed the unused D1 password/session endpoints: `/api/auth/login`, `/api/auth/logout`, and `/api/auth/register`.
+- Removed the legacy D1 email-token verification endpoint and legacy D1/WebAuthn passkeys endpoint.
+- Reviewed the frontend authentication, account, admin and middleware files for references. The only remaining call was in `static/verify-email.js`; it now gives a retired-link message and no longer calls the legacy endpoint.
+- Firebase email verification and password reset continue through Firebase action codes handled by `static/auth-action.js` at `/auth/action/`.
+- Legacy D1 tables were intentionally retained for rollback/audit assessment; no database rows or Production resources were changed.
+- Preview deployment and functional regression checks are still required after these commits. Do not mark Production readiness until those checks pass.
