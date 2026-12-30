@@ -62,7 +62,8 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
       throw new Error("Unable to create account deletion intent");
     }
 
-    return json({ ok: true, deletionIntent: rawToken, expiresAt });
+    const cookie = `__Host-vdb_delete_intent=${rawToken}; Path=/; Max-Age=600; HttpOnly; Secure; SameSite=Strict`;
+    return json({ ok: true, expiresAt }, 200, { "Set-Cookie": cookie });
   } catch {
     return json({ error: "Unable to prepare account deletion" }, 503);
   }
