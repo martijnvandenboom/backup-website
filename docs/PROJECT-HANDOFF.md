@@ -94,3 +94,37 @@ The two-phase account deletion code and migration are committed on `feature/user
 ## Password-reset diagnostics update — 2026-12-30
 
 Password-reset handling now maps common Firebase failures to specific safe messages (unauthorized domain, disabled Email/Password provider, too many requests, network failure, invalid email). Unknown errors remain generic. Console diagnostics contain only the Firebase error code and error name; the submitted email and credentials are never logged. This change is committed to `feature/user-accounts-auth`; wait for and verify its Preview deployment before testing. No Production or `main` changes.
+
+
+## Laptop handoff — read this first (2026-12-30)
+
+This section supersedes older status notes above where they say migration 0005 is unapplied or Preview validation is still pending.
+
+### Repository and deployment
+- Repository: `martijnvandenboom/backup-website`
+- Continue only on `feature/user-accounts-auth`.
+- Latest branch commit at handoff: `e10f71d6b7ee98c51fd6e0b993a479e4a3aae5dd`.
+- Latest Preview deployment: `https://5af259f6.backup-website.pages.dev` (build and deploy succeeded).
+- Stable Preview alias: `https://feature-user-accounts-auth.backup-website.pages.dev`.
+- Production branch `main` and Production deployment/resources remain untouched.
+
+### Database and account deletion
+- Migration `0005_account_deletion_intents.sql` has been applied to Preview D1 `vandenboom-icu-preview`; table and expiry index were verified with read-only query.
+- Production D1 has not been migrated or modified.
+- Two-phase deletion code is deployed to Preview. It prepares a short-lived hashed one-time intent, deletes Firebase identity, then finalizes D1 cleanup. Same-browser-session retries are supported. Loss of browser session after Firebase deletion but before finalization can still leave orphaned D1 data; this is a documented residual limitation.
+- Do not perform a real account deletion as a test.
+
+### Password-reset email investigation
+- The user tested the Preview reset form. It displayed the success confirmation, but no email arrived.
+- The reset page uses Firebase SDK `sendPasswordResetEmail`. A resolved SDK call is not proof of delivery; Firebase may also return success to avoid revealing whether an email address has an account.
+- Error diagnostics were added in `static/forgot-password.js`; common Firebase error codes now map to localized safe messages. Console output contains only Firebase error code and error name.
+- Preview D1 contains a matching profile with a Firebase UID, but its application status is `pending` and `email_verified_at` is null. This does not establish whether the Firebase Auth identity exists or whether email delivery succeeded.
+- On the user's laptop/desktop, use the configured Firebase ChatGPT integration (the user reports it is desktop-only and unavailable on iPad). Inspect Firebase Auth user existence and disabled state, Email/Password provider, authorized domains, password-reset email template/action URL, and any available delivery/logging evidence.
+- Do not change D1 status to active or verified as a workaround. Do not ask the user to redo checks already performed. Do not request or reveal secrets.
+
+### Next actions on laptop
+1. Confirm the Firebase plugin is available in the desktop ChatGPT session and inspect the Firebase project `vandenboom-icu`.
+2. Determine why password-reset and possibly verification emails are not arriving; distinguish Firebase user existence, provider/domain configuration, and delivery.
+3. Test password-reset action-code completion on Preview after email delivery is fixed.
+4. Continue remaining non-destructive API/authentication tests and security review.
+5. Keep all work on `feature/user-accounts-auth`; no Production deployment, D1 changes, or `main` changes without explicit approval.
