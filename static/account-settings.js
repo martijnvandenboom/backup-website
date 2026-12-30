@@ -39,7 +39,7 @@ onAuthStateChanged(auth, async (user) => {
   try {
     const data = await requestProfile(user, { method: "GET", url: "/api/auth/me" });
     const profile = data.user?.profile || {};
-    for (const name of ["displayName", "firstName", "lastName", "phone", "country"]) {
+    for (const name of ["displayName", "firstName", "lastName", "phone", "country", "address", "birthDate"]) {
       const field = form?.elements.namedItem(name);
       if (field) field.value = profile[name] || "";
     }
