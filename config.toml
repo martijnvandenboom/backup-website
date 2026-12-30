@@ -18,6 +18,269 @@ enableRobotsTXT         = true
 [permalinks]
   archive = "/archive/"
 
+[security]
+  allowContent = ['^text/html
+  unsafe                = true
+
+[outputs]
+  home                  = ["html", "json", "rss"]
+
+[params]
+  author                = "van den Boom"
+  enableCDN             = false
+  cssFiles              = ["default", "css/account-nav.css"]
+  jsFiles               = ["default"]
+  highlightjs           = true
+  highlightjsTheme      = "dark"
+  highlightjsLang       = ["powershell"]
+  viewMorePostsLink     = "/blog/"
+  readingTime           = true
+  imageStretch          = ""
+  removeBlur            = false
+  socialShare           = ["twitter", "facebook", "reddit", "linkedin", "pinterest", "email"]
+  hideEmptyStats        = false
+  section               = "archive"
+
+  [params.themeUpdate]
+    enabled             = false
+    repo                = "pacollins/hugo-future-imperfect-slim"
+    currentVersion      = "2.0.0"
+    currentDate         = "2020-07-20"
+
+  [params.meta]
+    description         = "A theme by HTML5 UP, ported by Julio Pescador. Slimmed and enhanced by Patrick Collins. Multilingual by StatnMap. Powered by Hugo."
+    author              = "van den Boom"
+    favicon             = true
+    svg                 = true
+    faviconVersion      = "1"
+    msColor             = "#ffffff"
+    iOSColor            = "#ffffff"
+
+  [params.header]
+    navbarTitle         = "Notities"
+    dynamicTitles       = true
+    searchMenu          = true
+    shareMenu           = true
+    languageMenu        = true
+
+  [params.intro]
+    header                = "Notities"
+    paragraph             = "ing. M.A.C.M. (Martijn) van den Boom </br></br> Computer Infrastructure Engineer </br> ingenieur, docent en mentor</br></br>"
+    rssIntro              = true
+    socialIntro           = true
+    hideWhenSingleColumn  = false
+    alwaysOnHomepage      = false
+
+    [params.intro.pic]
+      src                 = "/images/martijn-vandenboom-profile.jpg"
+      shape               = "circle"
+      width               = ""
+      alt                 = "Notities"
+
+  [params.sidebar]
+    about               = "Sponsor me link: </br> <a href='https://ko-fi.com/martijnvandenboom'>ko-fi.com/martijnvandenboom</a> </br> <a href='https://paypal.me/ingmacmvandenboom'>paypal.me/ingmacmvandenboom</a> </br> <a href='https://buymeacoffee.com/ingvdboom'>buymeacoffee.com/ingvdboom</a>"
+    postAmount          = 5
+    categories          = true
+    categoriesByCount   = true
+
+  [params.footer]
+    rssFooter           = true
+    socialFooter        = true
+
+  [params.staticman]
+    enabled             = false
+    api                 = "api.staticman.net"  # No Trailing Slash
+    gitProvider         = "github"
+    username            = "martijnvandenboom"
+    repo                = "backup-website"
+    branch              = "main"
+
+    [params.staticman.recaptcha]
+      siteKey           = "6LeYtQYaAAAAAIRQjBkZTA59iEa3OBI3hxWWMFx_"
+      encryptedKey      = "6LeYtQYaAAAAAK5CSKSbh_UvF5_ngEi5VS14GYqm"
+
+[menu]
+
+  [[menu.main]]
+    name              = "Home"
+    identifier        = "home"
+    url               = "/archive/"
+    pre               = "<i class='fa fa-home'></i>"
+    weight            = 1
+
+  [[menu.main]]
+    name              = "About"
+    identifier        = "about"
+    url               = "/about/"
+    pre               = "<i class='far fa-id-card'></i>"
+    weight            = 2
+
+  [[menu.main]]
+    name              = "Blog"
+    identifier        = "blog"
+    url               = "/blog/"
+    pre               = "<i class='far fa-newspaper'></i>"
+    weight            = 3
+
+  [[menu.main]]
+    name              = "Categories"
+    identifier        = "categories"
+    url               = "/categories/"
+    pre               = "<i class='fas fa-sitemap'></i>"
+    weight            = 4
+  
+  [[menu.main]]
+    name              = "Services"
+    identifier        = "services"
+    url               = "/services/"
+    pre               = "<i class='fas fa-briefcase'></i>"
+    weight            = 5
+
+  [[menu.main]]
+    name              = "Animations"
+    identifier        = "animations"
+    url               = "/animations/"
+    pre               = "<i class='fas fa-film'></i>"
+    weight            = 6
+
+  [[menu.main]]
+    name              = "Archive"
+    identifier        = "archive"
+    url               = "/archive/"
+    pre               = "<i class='fas fa-archive'></i>"
+    weight            = 7
+
+  [[menu.main]]
+    name              = "Contact"
+    identifier        = "contact"
+    url               = "/contact/"
+    pre               = "<i class='fas fa-envelope'></i>"
+    weight            = 8
+
+[Languages]
+
+  [Languages.nl]
+    locale              = "nl"
+    label               = "Nederlands"
+    weight              = 10
+
+    [[Languages.nl.menu.main]]
+      name              = "Home"
+      identifier        = "home"
+      url               = "/archive/"
+      pre               = "<i class='fas fa-home'></i>"
+      weight            = 1
+
+    [[Languages.nl.menu.main]]
+      name              = "Over"
+      identifier        = "about"
+      url               = "/about/"
+      pre               = "<i class='far fa-id-card'></i>"
+      weight            = 2
+
+    [[Languages.nl.menu.main]]
+      name              = "Blog"
+      identifier        = "blog"
+      url               = "/blog/"
+      pre               = "<i class='far fa-newspaper'></i>"
+      weight            = 3
+
+    [[Languages.nl.menu.main]]
+      name              = "Categorieën"
+      identifier        = "categories"
+      url               = "/categories/"
+      pre               = "<i class='fas fa-sitemap'></i>"
+      weight            = 4
+
+    [[Languages.nl.menu.main]]
+      name              = "Services"
+      identifier        = "services"
+      url               = "/services/"
+      pre               = "<i class='fas fa-briefcase'></i>"
+      weight            = 5
+
+    [[Languages.nl.menu.main]]
+      name              = "Animaties"
+      identifier        = "animations"
+      url               = "/animations/"
+      pre               = "<i class='fas fa-film'></i>"
+      weight            = 6
+
+    [[Languages.nl.menu.main]]
+      name              = "Archief"
+      identifier        = "archive"
+      url               = "/archive/"
+      pre               = "<i class='fas fa-archive'></i>"
+      weight            = 7
+
+    [[Languages.nl.menu.main]]
+      name              = "Contact"
+      identifier        = "contact"
+      url               = "/contact/"
+      pre               = "<i class='fas fa-envelope'></i>"
+      weight            = 8
+
+  [Languages.en]
+    locale              = "en"
+    label               = "English"
+    weight              = 1
+
+[params.Social]
+  # Coding Communities
+  github                = "martijnvandenboom"
+  #gitlab                 = ""
+  stackoverflow         = "13417146" # User Number
+  bitbucket             = "martijnvandenboom"
+  #jsfiddle             = ""
+  #codepen              = ""
+  docker		            = "martijnvandenboom"
+  # Visual Art Communities
+  deviantart            = "ingvdboom"
+  #flickr                = "example"
+  #behance               = ""
+  #dribbble              = ""
+  # Publishing Communities
+  #wordpress             = ""
+  #medium                = ""
+  # Professional/Business Oriented Communities
+  linkedin              = "macmvandenboom"
+  #linkedin_company      = "examplebusiness"
+  #foursquare            = ""
+  xing                  = "MACMMartijn_vandenBoom"
+  #slideshare            = ""
+  # Social Networks
+  facebook              = "macmvandenboom"
+  #googleplus            = ""
+  #reddit                = "example"
+  #quora                 = ""
+  youtube               = "channel/UCslXipyVBwsTe6UjhVNOz7A"
+  vimeo                 = "macmvandenboom"
+  #whatsapp              = "" # WhatsApp Number
+  # WeChat and QQ need testing.
+  #wechat                = ""
+  #qq                    = "" # User ID Number
+  instagram             = "ingmacmvandenboom"
+  #tumblr                = ""
+  spotify               = "0d6z61v65xapwjgn7n416pc1j"
+  soundcloud            = "ing-macm-van-den-boom"
+  lastfm				        = "ingvdboom"
+  tiktok				        = "martijn.vandenboom"
+  #strava                = ""
+  skype                 = "mvdboom@live.com"
+  snapchat              = "ingvdboom"
+  pinterest             = "macmvandenboom"
+  telegram              = "ingvdboom"
+  #vine                  = ""
+  #googlescholar         = ""
+  #orcid                 = ""
+  #researchgate          = "example"
+  #keybase               = "example"
+  #mastodon              = "example.com/@example"
+  # Email
+  email                 = "ingmacmvandenboom@gmail.com"
+  twitter               = "ingvdboom"
+]
+
 [markup.goldmark.renderer]
   unsafe                = true
 
