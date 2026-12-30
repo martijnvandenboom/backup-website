@@ -41,6 +41,9 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
       }
     }
 
+    // Remove expired intents so the table does not grow indefinitely.
+    await env.DB.prepare("DELETE FROM account_deletion_intents WHERE expires_at<?").bind(now).run();
+
     const rawToken = randomToken(32);
     const expiresAt = now + 10 * 60;
     await env.DB.prepare(
