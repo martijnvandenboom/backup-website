@@ -19,7 +19,7 @@ enableRobotsTXT         = true
   archive = "/archive/"
 
 [security]
-  allowContent = ['^text/(markdown|html)
+  allowContent = ['^text/markdown$', '^text/html$']
 
 [markup.goldmark.renderer]
   unsafe = true
