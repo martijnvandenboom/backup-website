@@ -195,3 +195,7 @@ Firebase built-in emails avoid needing Brevo for the initial release. If custom 
 ## Next action
 
 Run the Preview registration, email verification, login, account, and password-reset flows, then review the corresponding security checks. The latest Pages build for `feature/user-accounts-auth` succeeded. The Firebase project ID is configured in both Cloudflare Pages environments; the Preview D1 mapping column is applied. Keep Production authentication flows and D1 untouched until Preview is validated.
+
+## Legacy authentication retirement — 2026-12-30
+
+The obsolete D1 password/session login, logout, registration, email-token verification and D1/WebAuthn passkeys API routes were removed from the Firebase migration feature branch after checking the relevant frontend, account, admin and middleware files for references. The old verification-page script no longer calls the D1 verification endpoint. Firebase email verification and password reset remain implemented through Firebase action codes handled by `static/auth-action.js`. D1 legacy tables are intentionally retained during the rollback/audit window; this change does not delete database data or affect Production. Preview deployment and regression tests must pass before any Production consideration.
