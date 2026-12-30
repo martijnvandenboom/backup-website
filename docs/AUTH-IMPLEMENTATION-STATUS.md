@@ -139,3 +139,18 @@ The current deletion flow removes the D1 application profile first and then call
 - The browser console now records only the Firebase error code and error name for diagnosis. It does not log the submitted email, password, ID tokens, or other credentials.
 - Added matching English and Dutch user-facing messages in `static/i18n.js`. Unknown errors retain a generic message to avoid exposing account-existence information.
 - Changes are on `feature/user-accounts-auth`; Preview deployment and browser verification are pending. Production and `main` were not changed.
+
+
+## Laptop handoff — current verified state (2026-12-30)
+
+This section supersedes earlier statements in this file that migration 0005 was pending or that the latest Preview deployment was not yet validated.
+
+- Working branch: `feature/user-accounts-auth`. Latest committed change at handoff: `e10f71d6b7ee98c51fd6e0b993a479e4a3aae5dd` (`Document password reset diagnostics`). Do not work on `main` or Production without explicit approval.
+- Cloudflare Pages Preview deployment for that commit: `https://5af259f6.backup-website.pages.dev`; build and deploy stages were confirmed successful. Stable feature alias: `https://feature-user-accounts-auth.backup-website.pages.dev`.
+- Preview D1 migration `0005_account_deletion_intents.sql` **was applied successfully** to `vandenboom-icu-preview` on 2026-12-30. Read-only verification confirmed table `account_deletion_intents` and index `idx_account_deletion_intents_expiry`. No user rows were changed by the DDL. Production D1 was not touched.
+- Password-reset page now maps common Firebase error codes to safe English/Dutch messages and logs only error code/name (never email, password, tokens or credentials). Latest Preview deployment includes these changes.
+- User tested the reset form on Preview. The page displayed the generic success message, but the reset email did not arrive. Remember: Firebase accepting `sendPasswordResetEmail` does not prove delivery, and anti-enumeration behavior can return success even when no matching Firebase Auth user exists.
+- Read-only Preview D1 lookup found one profile matching the user's test address; it is Firebase-UID-linked but has `status='pending'` and no `email_verified_at`. This is application-profile state only; it does **not** prove whether the Firebase Auth user exists or whether Firebase sent an email. Do not alter the profile status to work around email delivery.
+- The next diagnostic step is to use the configured Firebase ChatGPT integration from the user's laptop/desktop session (the user reports the Firebase integration is desktop-only and is unavailable while working on iPad). Inspect Firebase Authentication user existence/disabled state, Email/Password provider, authorized domains, password-reset email template/action URL, and available delivery/logging evidence. Do not claim these checks have been done yet.
+- Do not ask the user to repeat the Preview reset test before inspecting Firebase. Do not expose or request secrets. No Production or `main` changes have been made.
+- Remaining acceptance work: verify actual password-reset delivery and action-code completion; verify email verification delivery; run non-destructive API auth tests; test two-phase account deletion and its known browser-session-loss limitation; finish security review. No Production release approval has been given.
