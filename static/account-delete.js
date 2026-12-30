@@ -57,6 +57,7 @@ async function deleteAccount(provider) {
   if (googleButton) googleButton.disabled = true;
   showStatus(t("delete.confirming"));
   let firebaseDeleted = false;
+  let deletionFinalized = false;
 
   try {
     if (provider === "password") {
@@ -94,6 +95,7 @@ async function deleteAccount(provider) {
     firebaseDeleted = true;
 
     const finalized = await finalizePendingDeletion();
+    deletionFinalized = finalized;
     if (!finalized) {
       showStatus(t("delete.finalizePending"));
       return;
@@ -109,8 +111,13 @@ async function deleteAccount(provider) {
       showStatus(friendlyError(error));
     }
   } finally {
-    if (deleteButton) deleteButton.disabled = false;
-    if (googleButton) googleButton.disabled = false;
+    // Once Firebase has deleted the identity, keep the controls locked if D1
+    // finalization is still pending. Re-enabling them would imply another
+    // deletion attempt is possible even though the Firebase user is gone.
+    if (!firebaseDeleted || deletionFinalized) {
+      if (deleteButton) deleteButton.disabled = false;
+      if (googleButton) googleButton.disabled = false;
+    }
   }
 }
 
