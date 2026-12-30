@@ -131,3 +131,11 @@ The current deletion flow removes the D1 application profile first and then call
 - Added migration `0005_account_deletion_intents.sql`. **Not yet applied to any D1 database.** Preview schema application requires explicit approval; Production is untouched.
 - Remaining limitation: if Firebase deletion succeeds and the browser session is lost before finalization reaches D1, the intent remains until expiry and D1 profile data may remain orphaned. The current design supports same-session retry, not guaranteed server-side recovery after browser loss. A scheduled or operator recovery mechanism is a separate follow-up.
 - End-to-end tests, migration application, and Preview deployment validation are still pending. Do not mark account deletion or Production readiness complete.
+
+
+## Password-reset diagnostics update (2026-12-30)
+
+- Updated `static/forgot-password.js` to distinguish Firebase errors for unauthorized domains, disabled Email/Password provider, rate limiting, network failures, and invalid email input.
+- The browser console now records only the Firebase error code and error name for diagnosis. It does not log the submitted email, password, ID tokens, or other credentials.
+- Added matching English and Dutch user-facing messages in `static/i18n.js`. Unknown errors retain a generic message to avoid exposing account-existence information.
+- Changes are on `feature/user-accounts-auth`; Preview deployment and browser verification are pending. Production and `main` were not changed.
