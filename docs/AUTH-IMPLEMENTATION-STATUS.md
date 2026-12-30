@@ -189,3 +189,15 @@ This section supersedes earlier statements in this file that migration 0005 was 
 - Updated the admin UI to show the server-provided error instead of replacing it with a generic message, including the retry instruction.
 - No D1 migration, user status change, account deletion, or Production change was performed.
 - Still required: controlled failure-injection test of the retry path and review of audit-event behavior. Do not use a real account deletion as a test.
+
+
+## Exclusive administrator self-deletion reservation (2026-12-30)
+
+- Added migration `0006_admin_deletion_reservation.sql`, adding `admin_lock` to deletion intents and a partial unique index that permits at most one unconsumed administrator self-deletion intent at a time.
+- Updated `prepare-delete` to mark administrator intents and return HTTP 409 when another administrator deletion reservation already exists. Non-administrator deletion intents do not take the global administrator reservation.
+- Updated `finalize-delete` to require the administrator reservation marker as well as the existing active-administrator invariant.
+- Applied the migration to the Preview D1 database only. Read-only schema inspection before migration showed no unconsumed deletion intents. The DDL completed successfully; Production D1 was not touched.
+- Local SQLite constraint simulation confirmed that a second pending administrator reservation is rejected and a new reservation is allowed after the first is consumed. This is a focused database-constraint test, not a full Cloudflare D1/Pages integration test.
+- Commits: migration `b456446a13a78821e2703a40a14e7f4d39cd20e3`; preparation serialization `d29fee6be06c7efe00a63d80aa0128b30740bf06`; error classification `ecb9b924727012454334508e8b4a88edfb39d7ad`; finalization reservation check `f5fccf4e63e66809c9101d9267831f93a7d7ac3f`.
+- Reservation lifetime is bounded by the existing 10-minute intent expiry. Expired intents are removed when a new deletion is prepared. A failed/incomplete admin deletion may therefore block another admin self-deletion until expiry; it does not block ordinary user deletion.
+- No account was deleted, no user status was changed, and no Production or `main` change was made.
