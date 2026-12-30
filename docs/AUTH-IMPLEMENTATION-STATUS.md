@@ -1,8 +1,8 @@
 # Authentication implementation status
 
-**Last updated:** 2026-12-25  
+**Last updated:** 2026-12-30  
 **Branch:** feature/user-accounts-auth  
-**Status:** Firebase login and backend profile integration are implemented on this branch. The latest Cloudflare Preview build succeeded. End-to-end authentication and security checks have not yet been run. Preview only.
+**Status:** Firebase login and backend profile integration are implemented on this branch. Two security/reliability fixes were committed on 2026-12-30. Latest changes are deploying to Cloudflare Preview; end-to-end authentication and security checks remain outstanding. Preview only.
 
 ## Firebase project setup
 
@@ -87,6 +87,9 @@ The current SimpleWebAuthn implementation is coupled to custom D1 sessions. Leav
 - [x] Profile provisioning and status/role enforcement implemented in `/api/auth/profile` and `/api/auth/me`.
 - [x] Frontend registration/login/logout migrated to Firebase SDK; Google sign-in is wired.
 - [x] Firebase verification email sending and password-reset email request are wired. Firebase default action links are used; custom action-code pages are not implemented.
+- [x] Removed hardcoded email-based administrator override; D1 role is the sole application role source.
+- [x] Registration now reports D1 profile provisioning failures instead of silently treating registration as complete.
+- [ ] Latest Preview deployment completed successfully and was smoke-tested.
 - [ ] Preview security and end-to-end acceptance tests passed (not run).
 - [ ] Legacy custom auth retired after rollback review.
 - [ ] Production release approved explicitly by user.
