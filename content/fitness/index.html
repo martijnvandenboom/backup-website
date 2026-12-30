@@ -8,7 +8,7 @@ description = "Choose your level and select five equipment-free exercises for a 
     <div class="fitness-hero-copy">
       <p class="fitness-eyebrow">BODYWEIGHT TRAINING · YOUR PROGRAMME</p>
       <h1>Build your own workout</h1>
-      <p>Choose a level, explore the movement library and select five exercises that fit your goals.</p>
+      <p>Choose your training level, build a balanced routine and set the time you want to spend.</p>
     </div>
     <img class="fitness-hero-character" src="/images/fitness/universal-character.svg" alt="Universal fitness demonstration character">
   </header>
@@ -23,13 +23,17 @@ description = "Choose your level and select five equipment-free exercises for a 
     <input id="fitness-search" type="search" placeholder="Search by name, muscle or category">
     <p class="fitness-level-note" id="fitness-level-note">Foundation movements focused on control, confidence and technique.</p>
   </section>
+  <section class="fitness-guidance"><strong>WHO guidance for adults</strong><p>Aim for 150–300 minutes of moderate aerobic activity per week, or 75–150 minutes of vigorous activity (or an equivalent mix). Add muscle-strengthening activity covering all major muscle groups on at least 2 days each week. Start small and build up gradually. Your bodyweight session contributes to the aerobic target only when its intensity is moderate or vigorous; strength work is tracked separately in this builder.</p><p><a href="https://www.who.int/europe/news-room/fact-sheets/item/physical-activity" target="_blank" rel="noopener">WHO physical activity recommendations</a></p></section>
   <section class="fitness-selection" aria-live="polite">
-    <div><strong>Your programme</strong><span id="fitness-count">0 / 5 selected</span></div>
-    <div class="fitness-selected-list" id="fitness-selected-list">Choose five exercises from the catalogue.</div>
+    <div><strong>Your programme</strong><span id="fitness-count">0 exercises selected</span></div>
+    <div class="fitness-plan-controls"><label for="fitness-duration">Workout length</label><select id="fitness-duration"><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20" selected>20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select><button type="button" class="fitness-recommend" id="fitness-recommend">Choose WHO-informed starter set</button></div>
+    <div class="fitness-time-summary"><strong><span id="fitness-total">0</span> / <span id="fitness-target">20</span> min allocated</strong><span id="fitness-remaining">20 min remaining</span></div>
+    <div class="fitness-time-track"><span id="fitness-time-fill"></span></div>
+    <div class="fitness-selected-list" id="fitness-selected-list">Choose exercises, then assign minutes to each one.</div>
     <button type="button" class="fitness-clear" id="fitness-clear">Clear selection</button>
-    <p class="fitness-feedback" id="fitness-feedback">Select exactly five exercises to build your starting programme.</p>
+    <p class="fitness-feedback" id="fitness-feedback">Select exercises and allocate the full workout duration to build your programme.</p>
   </section>
-  <div class="fitness-library-heading"><div><p class="fitness-eyebrow">THE MOVEMENT LIBRARY</p><h2>Choose your five</h2></div><span id="fitness-visible-count"></span></div>
+  <div class="fitness-library-heading"><div><p class="fitness-eyebrow">THE MOVEMENT LIBRARY</p><h2>Choose your exercises</h2></div><span id="fitness-visible-count"></span></div>
   <div class="fitness-category-filters" id="fitness-categories" aria-label="Filter by exercise category"></div>
   <div class="fitness-grid" id="fitness-grid"><p>Loading exercise library…</p></div>
   <section class="fitness-note"><strong>Training responsibly</strong><p>Difficulty labels are guidance, not a substitute for assessing your current ability. Start with a manageable variation, use controlled technique and stop if you experience pain. This first catalogue is equipment-free; it does not yet provide a complete pulling-strength solution.</p></section>
