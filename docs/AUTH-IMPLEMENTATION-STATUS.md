@@ -169,3 +169,13 @@ This section supersedes earlier statements in this file that migration 0005 was 
 - **Interpretation:** `firebase_sdk_resolved` means the Firebase Web SDK call resolved/was accepted by the Firebase Auth API. It does NOT prove that an email was queued by the downstream mail system, delivered, accepted by the recipient server, or placed in the inbox. Firebase's client SDK does not expose a delivery receipt. Delivery needs independent Firebase/provider-side evidence or a recipient mailbox check.
 - Password-reset responses intentionally retain anti-enumeration behavior; a successful SDK call may not establish that the address belongs to a Firebase user.
 - Preview deployment and live event validation are required. No Production or `main` changes are authorized.
+
+
+## Final-administrator deletion safeguard hardening (2026-12-30)
+
+- Rechecked the active-admin invariant inside `finalize-delete`, not only in `prepare-delete`. This closes the time-of-check/time-of-use gap where another administrator could be removed or suspended after an intent was issued.
+- The D1 batch consumes the deletion intent only if the target is not an active administrator or another active administrator still exists. All dependent cleanup statements require that exact intent-consumption timestamp, so a rejected final-admin deletion does not remove profile data.
+- The endpoint returns HTTP 409 when finalization is blocked because the target is the last active administrator.
+- Commit: `cf5df7b480a993d5fcf2d83dce091f85c1992ae9`.
+- This is a code-level hardening change only. Preview deployment and non-destructive regression tests are still required; no account deletion was performed as a test.
+- Remaining issue: administrator-initiated deletion of non-admin users still deletes the Firebase identity before D1 cleanup. A D1 cleanup failure can leave an orphaned application profile. This needs a separate recoverable workflow before Production.
