@@ -1,5 +1,6 @@
 import { auth } from "/firebase-auth.js";
 import { loginPath, t } from "/i18n.js";
+import { createEmailAttempt } from "/email-diagnostics.js";
 import {
   applyActionCode,
   confirmPasswordReset,
@@ -44,20 +45,28 @@ const fail = (text) => {
   status.textContent = text;
 };
 
+const actionPurpose = mode === "resetPassword" ? "password_reset" : "email_verification";
+const actionAttempt = createEmailAttempt(actionPurpose);
+void actionAttempt("action_link_opened", "action_link_opened");
+
 if (!code) {
   fail(t("action.incomplete"));
+  void actionAttempt(mode === "resetPassword" ? "reset_code_rejected" : "action_code_rejected", "missing_action_code");
 } else if (mode === "verifyEmail" || mode === "verifyAndChangeEmail" || mode === "recoverEmail") {
   try {
     await applyActionCode(auth, code);
+    await actionAttempt("action_code_applied", "firebase_action_code_applied");
     heading.textContent = mode === "verifyEmail" ? t("action.verifiedHeading") : t("action.updatedHeading");
     status.textContent = t("action.verified");
     showSignIn();
-  } catch {
+  } catch (error) {
+    await actionAttempt("action_code_rejected", "firebase_action_code_rejected", error);
     fail(t("action.expiredVerify"));
   }
 } else if (mode === "resetPassword") {
   try {
     await verifyPasswordResetCode(auth, code);
+    await actionAttempt("reset_code_validated", "firebase_reset_code_validated");
     heading.textContent = t("action.choosePassword");
     status.textContent = t("action.enterPassword");
     form.hidden = false;
@@ -69,17 +78,20 @@ if (!code) {
       status.textContent = t("action.updating");
       try {
         await confirmPasswordReset(auth, code, String(password ?? ""));
+        await actionAttempt("password_reset_completed", "firebase_password_reset_completed");
         form.hidden = true;
         heading.textContent = t("action.passwordUpdated");
         status.textContent = t("action.passwordSuccess");
         showSignIn();
-      } catch {
+      } catch (error) {
+        await actionAttempt("password_reset_failed", "firebase_password_reset_failed", error);
         status.textContent = t("action.passwordFailed");
       } finally {
         if (button) button.disabled = false;
       }
     });
-  } catch {
+  } catch (error) {
+    await actionAttempt("reset_code_rejected", "firebase_reset_code_rejected", error);
     fail(t("action.expiredReset"));
   }
 } else {
