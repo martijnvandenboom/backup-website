@@ -11,9 +11,9 @@ description = "Choose your level and select five equipment-free exercises for a 
       <h1 data-fitness-i18n>Build your own workout</h1>
       <p data-fitness-i18n>Choose your training level, build a balanced routine and let your spoken coach guide the session.</p>
     </div>
-    <img class="fitness-hero-character" src="/images/fitness/universal-character.svg" alt="Universal fitness demonstration character">
+    <img class="fitness-hero-character" src="/images/fitness/universal-character.svg" alt="Universal fitness demonstration character" data-fitness-i18n-alt>
   </header>
-  <section class="fitness-controls" aria-label="Exercise filters">
+  <section class="fitness-controls" aria-label="Exercise filters" data-fitness-i18n-aria-label>
     <label for="fitness-level" data-fitness-i18n>Training level</label>
     <select id="fitness-level">
       <option value="beginner" data-fitness-i18n>Beginner</option>
@@ -28,7 +28,7 @@ description = "Choose your level and select five equipment-free exercises for a 
   <section class="fitness-selection" aria-live="polite">
     <div><strong data-fitness-i18n>Your programme</strong><span id="fitness-count">0 exercises selected</span></div>
     <div class="fitness-plan-controls"><label for="fitness-duration" data-fitness-i18n>Workout length</label><select id="fitness-duration"><option value="10" data-fitness-i18n>10 minutes</option><option value="15" data-fitness-i18n>15 minutes</option><option value="20" selected data-fitness-i18n>20 minutes</option><option value="30" data-fitness-i18n>30 minutes</option><option value="45" data-fitness-i18n>45 minutes</option><option value="60" data-fitness-i18n>60 minutes</option></select><button type="button" class="fitness-recommend" id="fitness-recommend" data-fitness-i18n>Choose WHO-informed starter set</button></div>
-    <div class="fitness-session-breakdown" aria-live="polite"><div><label for="fitness-warmup-duration" data-fitness-i18n>Warm-up duration</label><select id="fitness-warmup-duration"><option value="2">2 minutes</option><option value="3">3 minutes</option><option value="4" selected>4 minutes</option><option value="5">5 minutes</option><option value="7">7 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option></select></div><div><span data-fitness-i18n>Warm-up allocated</span><strong id="fitness-warmup">4 min</strong></div><div><span data-fitness-i18n>Main exercises</span><strong id="fitness-main-time">12 min</strong></div><div><span data-fitness-i18n>Cool-down</span><strong id="fitness-cooldown">4 min</strong></div></div>
+    <div class="fitness-session-breakdown" aria-live="polite"><div><label for="fitness-warmup-duration" data-fitness-i18n>Warm-up duration</label><select id="fitness-warmup-duration"><option value="2" data-fitness-i18n>2 minutes</option><option value="3" data-fitness-i18n>3 minutes</option><option value="4" selected data-fitness-i18n>4 minutes</option><option value="5" data-fitness-i18n>5 minutes</option><option value="7" data-fitness-i18n>7 minutes</option><option value="10" data-fitness-i18n>10 minutes</option><option value="15" data-fitness-i18n>15 minutes</option></select></div><div><span data-fitness-i18n>Warm-up allocated</span><strong id="fitness-warmup">4 min</strong></div><div><span data-fitness-i18n>Main exercises</span><strong id="fitness-main-time">12 min</strong></div><div><span data-fitness-i18n>Cool-down</span><strong id="fitness-cooldown">4 min</strong></div></div>
     <p class="fitness-session-note" data-fitness-i18n>Your selected workout duration includes warm-up and cool-down. Exercise allocation applies to the time left for the main workout.</p>
     <div class="fitness-time-summary"><strong><span id="fitness-total">0</span> / <span id="fitness-target">20</span><span data-fitness-i18n> min allocated</span></strong><span id="fitness-remaining">20 min remaining</span></div>
     <div class="fitness-time-track"><span id="fitness-time-fill"></span></div>
@@ -38,13 +38,13 @@ description = "Choose your level and select five equipment-free exercises for a 
     <p class="fitness-feedback" id="fitness-feedback" data-fitness-i18n>Select exercises and allocate the full workout duration to build your programme.</p>
   </section>
   <div class="fitness-library-heading"><div><p class="fitness-eyebrow" data-fitness-i18n>THE MOVEMENT LIBRARY</p><h2 data-fitness-i18n>Choose your exercises</h2></div><span id="fitness-visible-count"></span></div>
-  <div class="fitness-category-filters" id="fitness-categories" aria-label="Filter by exercise category"></div>
+  <div class="fitness-category-filters" id="fitness-categories" aria-label="Filter by exercise category" data-fitness-i18n-aria-label></div>
   <div class="fitness-grid" id="fitness-grid"><p data-fitness-i18n>Loading exercise library…</p></div>
   <section class="fitness-note"><strong data-fitness-i18n>Training responsibly</strong><p data-fitness-i18n>Difficulty labels are guidance, not a substitute for assessing your current ability. Start with a manageable variation, use controlled technique and stop if you experience pain. This first catalogue is equipment-free; it does not yet provide a complete pulling-strength solution.</p></section>
 </div>
 <section class="fitness-player" id="fitness-player" hidden aria-live="polite">
-  <div class="fitness-player-top"><button type="button" id="fitness-exit">← Programme</button><span id="fitness-player-phase">Ready</span></div>
-  <div class="fitness-player-visual"><img src="/images/fitness/universal-character.svg" alt="Exercise demonstration character" id="fitness-player-image"><div class="fitness-player-count" id="fitness-player-count">00:00</div></div>
+  <div class="fitness-player-top"><button type="button" id="fitness-exit" data-fitness-i18n>← Programme</button><span id="fitness-player-phase">Ready</span></div>
+  <div class="fitness-player-visual"><img src="/images/fitness/universal-character.svg" alt="Exercise demonstration character" data-fitness-i18n-alt id="fitness-player-image"><div class="fitness-player-count" id="fitness-player-count">00:00</div></div>
   <p class="fitness-eyebrow" id="fitness-player-step">YOUR WORKOUT</p><h2 id="fitness-player-name" data-fitness-i18n>Ready to begin?</h2><p id="fitness-player-instruction" data-fitness-i18n>Your coach will guide you through each stage.</p>
   <div class="fitness-player-progress"><span id="fitness-player-progress"></span></div>
   <div class="fitness-player-controls"><button type="button" id="fitness-player-pause" data-fitness-i18n>Pause</button><button type="button" id="fitness-player-skip" data-fitness-i18n>Skip</button></div>
