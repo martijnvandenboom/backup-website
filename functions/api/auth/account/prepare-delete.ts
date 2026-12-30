@@ -46,9 +46,16 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
 
     const rawToken = randomToken(32);
     const expiresAt = now + 10 * 60;
-    await env.DB.prepare(
-      "INSERT INTO account_deletion_intents (id,user_id,firebase_uid,token_hash,expires_at,created_at) VALUES (?,?,?,?,?,?)"
-    ).bind(crypto.randomUUID(), profile.id, identity.uid, await sha256(rawToken), expiresAt, now).run();
+    try {
+      await env.DB.prepare(
+        "INSERT INTO account_deletion_intents (id,user_id,firebase_uid,token_hash,expires_at,created_at,admin_lock) VALUES (?,?,?,?,?,?,?)"
+      ).bind(crypto.randomUUID(), profile.id, identity.uid, await sha256(rawToken), expiresAt, now, profile.role === "admin" ? 1 : 0).run();
+    } catch {
+      if (profile.role === "admin") {
+        return json({ error: "Another administrator deletion is already in progress. Try again after it completes or its intent expires." }, 409);
+      }
+      throw new Error("Unable to create account deletion intent");
+    }
 
     return json({ ok: true, deletionIntent: rawToken, expiresAt });
   } catch {
