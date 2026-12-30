@@ -3,11 +3,11 @@
  const $=id=>document.getElementById(id);
  let exercises=[],selected=new Set(),category='All',durations={};
  const labels={beginner:'Foundation movements focused on control, confidence and technique.',advanced:'More demanding strength, stability and endurance variations.',professional:'High-skill and high-demand movements. Build prerequisites before attempting these.'};
- const level=$('fitness-level'),search=$('fitness-search'),grid=$('fitness-grid'),cats=$('fitness-categories'),duration=$('fitness-duration');
+ const level=$('fitness-level'),search=$('fitness-search'),grid=$('fitness-grid'),cats=$('fitness-categories'),duration=$('fitness-duration'),warmupDuration=$('fitness-warmup-duration');
  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const total=()=>[...selected].reduce((n,id)=>n+(durations[id]||0),0);
  const target=()=>Number(duration.value);
- const warmup=()=>target()<=15?3:5;
+ const warmup=()=>Number(warmupDuration.value);
  const cooldown=()=>target()<=15?3:5;
  const mainTarget=()=>Math.max(0,target()-warmup()-cooldown());
  function distribute(){const ids=[...selected];if(!ids.length)return;const base=Math.floor(mainTarget()/ids.length),extra=mainTarget()%ids.length;ids.forEach((id,i)=>durations[id]=base+(i<extra?1:0));}
@@ -34,7 +34,7 @@
  function renderCats(){const values=['All',...new Set(exercises.filter(e=>e.level===level.value).map(e=>e.category))].sort((a,b)=>a==='All'?-1:b==='All'?1:a.localeCompare(b));if(!values.includes(category))category='All';cats.innerHTML=values.map(c=>'<button type="button" data-category="'+esc(c)+'" aria-pressed="'+(category===c)+'">'+esc(c)+'</button>').join('');cats.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.category;renderCats();render();}));}
  function recommended(){const pool=exercises.filter(e=>e.level===level.value),priorities=['Push','Squat','Hip','Core','Cardio'],chosen=[];priorities.forEach(m=>{const found=pool.find(e=>e.movement===m&&!chosen.includes(e));if(found)chosen.push(found);});if(chosen.length<5)pool.forEach(e=>{if(chosen.length<5&&!chosen.includes(e))chosen.push(e);});selected=new Set(chosen.map(e=>e.id));distribute();render();}
  level.addEventListener('change',()=>{category='All';renderCats();render();});search.addEventListener('input',render);
- duration.addEventListener('change',()=>{distribute();renderPlan();});
+ duration.addEventListener('change',()=>{distribute();renderPlan();});warmupDuration.addEventListener('change',()=>{distribute();renderPlan();});
  $('fitness-recommend').addEventListener('click',recommended);$('fitness-clear').addEventListener('click',()=>{selected.clear();durations={};render();});
  fetch('/fitness/exercises.json').then(r=>{if(!r.ok)throw Error('Catalogue unavailable');return r.json();}).then(data=>{exercises=data.exercises;renderCats();render();}).catch(()=>{grid.innerHTML='<p class="fitness-empty">The exercise catalogue could not be loaded. Please refresh the page.</p>';});
 })();
