@@ -13,14 +13,14 @@
    ids.forEach((id,i)=>durations[id]=base+(i<extra?1:0));
  }
  function renderPlan(){
-   const chosen=exercises.filter(e=>selected.has(e.id)),sum=total(),left=target()-sum;
+   const chosen=exercises.filter(e=>selected.has(e.id)),sum=total(),left=mainTarget()-sum;\n   $('fitness-warmup').textContent=warmup()+' min';$('fitness-main-time').textContent=sum+' / '+mainTarget()+' min';$('fitness-cooldown').textContent=cooldown()+' min';
    $('fitness-count').textContent=chosen.length+' exercises selected';
    $('fitness-selected-list').innerHTML=chosen.length?chosen.map(e=>'<div class="fitness-selected-row"><span>'+esc(e.name)+'</span><label>Minutes <select data-time="'+e.id+'" aria-label="Minutes for '+esc(e.name)+'">'+Array.from({length:61},(_,i)=>i).filter(n=>n>0).map(n=>'<option value="'+n+'" '+((durations[e.id]||1)===n?'selected':'')+'>'+n+'</option>').join('')+'</select></label><button type="button" data-remove="'+e.id+'" aria-label="Remove '+esc(e.name)+'">Remove</button></div>').join(''):'Choose exercises, then assign minutes to each one.';
    $('fitness-total').textContent=sum;$('fitness-target').textContent=target();
-   $('fitness-remaining').textContent=left>0?left+' min remaining':left<0?Math.abs(left)+' min over target':'Target reached';
+   $('fitness-remaining').textContent=left>0?left+' min remaining for main exercises':left<0?Math.abs(left)+' min over main-workout target':'Main workout allocated';
    $('fitness-time-fill').style.width=Math.min(100,sum/target()*100)+'%';
    $('fitness-time-fill').classList.toggle('is-over',left<0);
-   $('fitness-feedback').textContent=chosen.length===0?'Choose exercises from the library or use the WHO-informed starter set.':left===0?'Your exercise durations add up to the full workout.':left>0?'Allocate '+left+' more minute'+(left===1?'':'s')+' to complete your workout.':'Reduce exercise time by '+Math.abs(left)+' minutes to match your target.';
+   $('fitness-feedback').textContent=chosen.length===0?'Choose exercises from the library or use the WHO-informed starter set.':left===0?'Your exercise durations add up to the full workout.':left>0?'Allocate '+left+' more minute'+(left===1?'':'s')+' to complete the main workout.':'Reduce exercise time by '+Math.abs(left)+' minutes to match the main-workout allocation.';
    $('fitness-selected-list').querySelectorAll('[data-time]').forEach(s=>s.addEventListener('change',()=>{durations[s.dataset.time]=Number(s.value);renderPlan();}));
    $('fitness-selected-list').querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{selected.delete(b.dataset.remove);delete durations[b.dataset.remove];render();}));
  }
