@@ -25,6 +25,10 @@ for (const feature of ["function makeSteps()","function demoMarkup(e)","function
   assert.ok(js.includes(feature),`missing player feature: ${feature}`);
 }
 assert.ok(css.includes("@media(max-width:560px)"),"mobile layout media query missing");
+assert.ok(js.includes('["Easy march"')&&js.includes('["Hip hinges"'),"guided warm-up movements missing");
+assert.ok(js.includes('["Standing quadriceps stretch"')&&js.includes('["Calf stretch"'),"guided cool-down movements missing");
+assert.ok(js.includes("split(warmup(),4)")&&js.includes("split(cooldown(),4)"),"warm-up and cool-down must allocate time across all four movements");
+assert.ok(html.includes('id="fitness-warmup">4 min')&&html.includes('id="fitness-main-time">12 min')&&html.includes('id="fitness-cooldown">4 min'),"initial 20-minute breakdown must match the default 4/12/4 allocation");
 assert.ok(css.includes("prefers-reduced-motion"),"reduced-motion support missing");
 const syntax=spawnSync(process.execPath,["--check","static/fitness/selection.js"],{encoding:"utf8"});
 assert.equal(syntax.status,0,syntax.stderr||"JavaScript syntax check failed");
