@@ -1,10 +1,10 @@
 # vandenboom.icu — project handoff
 
-**Last updated:** 2026-12-25  
+**Last updated:** 2026-12-30  
 **Repository:** martijnvandenboom/backup-website  
 **Working branch:** feature/user-accounts-auth  
 **Production branch:** main  
-**Status:** Firebase migration selected; implementation not started. Preview-only.  
+**Status:** Firebase Authentication implementation is present on the feature branch. Security fixes committed 2026-12-30; Preview validation remains. Preview-only.  
 **Architecture source of truth:** [FIREBASE-MIGRATION-ARCHITECTURE.md](FIREBASE-MIGRATION-ARCHITECTURE.md)
 
 ## Objective
@@ -63,9 +63,9 @@ Read the architecture document for exact claims, flows, schema approach, securit
 8. User is often working from an iPad; prefer connected GitHub/Cloudflare integrations and dashboard steps over terminal commands.
 9. Do not claim production readiness until security and end-to-end acceptance checks pass.
 
-## Next action
+## Current state and next action
 
-Create Firebase project `vandenboom-icu-auth` on Spark, register a Web app, enable Email/Password, configure email templates, and add `vandenboom.icu` plus a stable Preview hostname as authorized domains. Do not add a changing hashed Pages deployment URL as the only Preview domain. After setup, confirm the non-secret Firebase project ID and public Web app configuration, then start implementation from the architecture plan.
+Firebase project `vandenboom-icu` is already configured on Spark, the Web SDK is integrated, Email/Password and Google providers are enabled, and Firebase token verification plus D1 profile mapping are implemented. The stable Preview alias is configured. On 2026-12-30, the D1 role was made the sole source of application roles and registration was changed to report profile-provisioning failures. These commits triggered a Preview deployment. Next: confirm the latest Preview build succeeds, smoke-test public pages and unauthenticated API behavior, then run end-to-end registration, email verification, login, password reset, profile, and account deletion tests. Keep all testing on Preview. Do not change Production D1, Production auth settings, or main.
 
 ## Session start checklist
 
