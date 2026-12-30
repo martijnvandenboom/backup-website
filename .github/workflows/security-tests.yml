@@ -2,10 +2,13 @@ name: Security regression tests
 on:
   push:
     branches:
+      - main
       - feature/user-accounts-auth
   pull_request:
     branches:
+      - main
       - feature/user-accounts-auth
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
