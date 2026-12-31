@@ -40,7 +40,8 @@ These exercise movements have already been generated in this conversation. Their
 - `BW001` — Wall push-up
 - `BW002` — Incline push-up
 - `BW003` — Knee push-up
-- `BW004` — Scapular push-up (8-frame GIF generated; saved locally as `fitness-animations/BW004-scapular-push-up.gif`; binary not yet committed to the repository)
+- `BW004` — Scapular push-up (8-frame GIF generated; binary not yet committed to the repository)
+- `BW005` — Prone W raise (8-frame GIF generated; binary not yet committed to the repository)
 - `BW010` — Bodyweight squat (pre-existing repository animation)
 - `BW015` — Glute bridge
 
