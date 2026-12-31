@@ -26,3 +26,32 @@ Use the supplied Fitness Coach reference as the visual source of truth: an athle
 
 - Review the visuals in the `dev/fitness-prototype` Cloudflare Pages preview.
 - No changes are made to `main` or Production.
+
+## Animation generation ledger
+
+**Generation rule:** Never generate an exercise whose ID appears in the Generated list below. Before every generation, check this ledger and select the next ID marked Not generated. Generate one distinct exercise per image-generation call. Do not reuse a previous exercise's movement prompt.
+
+**Approved generation background:** `#f1f3f6`. Use this exact solid background for every new animation and the regenerated coach portrait. The older asset background values documented above are legacy values and are not the approved new standard.
+
+### Generated exercises — do not regenerate
+
+These exercise movements have already been generated in this conversation. Their generated image outputs have not yet been verified as committed to this repository.
+
+- `BW001` — Wall push-up
+- `BW002` — Incline push-up
+- `BW003` — Knee push-up
+- `BW010` — Bodyweight squat (pre-existing repository animation)
+- `BW015` — Glute bridge
+
+### Not yet generated
+
+All catalogue exercises other than the IDs listed above. The next exercise to generate is:
+
+- `BW004` — Scapular push-up
+
+### File and commit tracking
+
+- Target animation directory: `static/fitness/animations/`
+- Record each completed exercise here immediately after its animation file is successfully saved to the branch.
+- Do not mark an animation as committed unless the file is confirmed on `dev/fitness-prototype`.
+- Keep all work on `dev/fitness-prototype`; never modify `main` or Production without explicit approval.
