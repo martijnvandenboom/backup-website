@@ -47,6 +47,7 @@ These exercise movements have already been generated in this conversation. Their
 - `BW008` — Arm circles (8-frame GIF generated; binary not yet committed to the repository)
 - `BW009` — Standing chest opener (8-frame GIF generated; binary not yet committed to the repository)
 - `BW010` — Bodyweight squat (pre-existing repository animation)
+- `BW011` — Chair-assisted sit-to-stand (8-frame GIF generated; binary not yet committed to the repository)
 - `BW015` — Glute bridge
 
 ### Not yet generated
