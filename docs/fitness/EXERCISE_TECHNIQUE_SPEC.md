@@ -2,7 +2,7 @@
 
 **Source of truth:** `static/fitness/exercises.json`
 
-**Catalogue:** 104 exercises
+**Catalogue:** 103 exercises
 **Purpose:** one concrete visual execution for each exercise, before animation production.
 
 These are editorial technique baselines, not individualized coaching or medical clearance. Use stable supports, appropriate prerequisites and supervision for advanced skills; stop for pain, dizziness or loss of control. The specified progression is one exact demonstration stage, not a prescription that everyone should perform it. Mirror unilateral movements where specified.
@@ -35,7 +35,6 @@ The table is a snapshot of the catalogue's `motion` fields. The English and Dutc
 | BW022 | Bird dog | Start on hands and knees, spine neutral. | Reach opposite arm and leg long; return and alternate sides. | Quadruped contralateral arm-leg extension. |
 | BW023 | Knee plank | Place forearms and knees on the floor, elbows under shoulders and hips aligned with the torso. | Brace the abdomen and hold the line from head to knees while breathing. | Static forearm plank supported by the knees. |
 | BW024 | Wall plank | Face a wall, place both forearms on it and step feet back. | Brace the abdomen and hold a straight inclined line from head to heels while breathing. | Static inclined forearm plank against a wall. |
-| BW107 | Supine pelvic tilt | Lie on the back with knees bent and feet flat. | Slowly tilt the pelvis to bring the lower back toward the floor, then release to neutral. | A small pelvic rocking motion with both feet grounded. |
 | BW026 | Bent-knee fallout | Lie on back, knees bent, feet down, knees together. | Allow one knee to open outward while pelvis stays level; return and alternate. | Bent knee rotates outward like a controlled hinge. |
 | BW027 | Heel slides | Lie on back, knees bent, feet on floor. | Slide one heel away to straighten leg, then draw it back; alternate. | Heel remains in contact with floor during leg extension. |
 | BW028 | Cat-cow | Start on hands and knees, neutral spine. | Round back and tuck chin; then gently arch spine and lift chest/head. | Alternating spinal flexion and extension. |

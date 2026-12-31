@@ -25,7 +25,7 @@ Use the supplied Fitness Coach reference as the visual source of truth: an athle
 ## Remaining work
 
 - Review the visuals in the `dev/fitness-prototype` Cloudflare Pages preview.
-- The catalogue audit now specifies 104 distinct visual executions; see `EXERCISE_CATALOGUE_AUDIT.md` and `EXERCISE_TECHNIQUE_SPEC.md`. The page uses exercise-specific English and Dutch descriptions. Retired IDs BW025, BW044 and BW053 were replaced with BW107, BW105 and BW106 respectively.
+- The catalogue audit now specifies 103 distinct visual executions; see `EXERCISE_CATALOGUE_AUDIT.md` and `EXERCISE_TECHNIQUE_SPEC.md`. The page uses exercise-specific English and Dutch descriptions. Retired IDs BW044 and BW053 were replaced with BW105 and BW106. BW025's replacement, BW107, was removed because it did not produce a clear visual demonstration.
 - Existing generated outputs must still be checked against the final specifications before use; this review did not generate or verify any additional animation files.
 - No changes are made to `main` or Production.
 
@@ -37,22 +37,25 @@ Use the supplied Fitness Coach reference as the visual source of truth: an athle
 
 **Mandatory background compliance — do not skip:** Every generated animation must use a uniform, solid background whose exact hex value is `#f1f3f6`. This is a hard acceptance criterion, not a visual approximation. Every image-generation prompt must explicitly state `solid background exactly #f1f3f6` (not merely “light grey” or “neutral grey”). Before accepting an output, inspect/verify the background color; if the exact color cannot be verified or is visibly different, reject the output and regenerate it. Never mark a non-compliant output complete, never save it as an approved animation, and never move to the next exercise until the current output meets this requirement. Keep the approved Fitness Coach appearance consistent as well.
 
+The current animation containers still use the legacy `#eef1f5`, while portrait containers use `#eff2f6`. When integrating assets on the approved background, match their individual containers without breaking the existing assets. Verify output pixels and visual continuity; an image-generation prompt alone does not guarantee an exact color.
+
 ### Generated exercises — do not regenerate
 
-These exercise movements have already been generated in this conversation. Their generated image outputs have not yet been verified as committed to this repository.
+These exercise movements have already been generated in this conversation. GIFs for BW001–BW011 and BW015 are present in this checkout; BW012's GIF is not. Their visual correctness against the final specifications has not yet been verified.
 
 - `BW001` — Wall push-up
 - `BW002` — Incline push-up
 - `BW003` — Knee push-up
-- `BW004` — Scapular push-up (8-frame GIF generated; binary not yet committed to the repository)
-- `BW005` — Prone W raise (8-frame GIF generated; binary not yet committed to the repository)
-- `BW006` — Prone Y raise (8-frame GIF generated; binary not yet committed to the repository)
-- `BW007` — Wall slide (8-frame GIF generated; binary not yet committed to the repository)
-- `BW008` — Arm circles (8-frame GIF generated; binary not yet committed to the repository)
-- `BW009` — Standing chest opener (8-frame GIF generated; binary not yet committed to the repository)
+- `BW004` — Scapular push-up
+- `BW005` — Prone W raise
+- `BW006` — Prone Y raise
+- `BW007` — Wall slide
+- `BW008` — Arm circles
+- `BW009` — Standing chest opener
 - `BW010` — Bodyweight squat (pre-existing repository animation)
-- `BW011` — Chair-assisted sit-to-stand (8-frame GIF generated; binary not yet committed to the repository)
+- `BW011` — Chair-assisted sit-to-stand
 - `BW012` — Shallow squat (8-frame GIF generated; binary not yet committed to the repository)
+- `BW013` — Supported reverse lunge (test sprite sheet generated in chat; the assembled draft was rejected because the movement appeared physically implausible and the framing and chair shifted. It was not added to the site.)
 - `BW015` — Glute bridge
 
 ### Not yet generated

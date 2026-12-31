@@ -9,7 +9,7 @@ const translations = await readFile(new URL("../static/fitness/i18n.js", import.
 const byId = new Map(catalogue.exercises.map(exercise => [exercise.id, exercise]));
 
 test("every exercise has its own complete, bilingual visual definition", () => {
-  assert.equal(catalogue.total, 104);
+  assert.equal(catalogue.total, 103);
   assert.equal(byId.size, catalogue.total);
   for (const field of ["description", "description_nl"]) {
     const descriptions = catalogue.exercises.map(exercise => exercise[field]);
@@ -27,9 +27,9 @@ test("every exercise has its own complete, bilingual visual definition", () => {
   assert.equal(executions.size, catalogue.total, "identical written executions need editorial review");
 });
 
-test("replaced exercises have new IDs and the catalogue retains every difficulty level", () => {
-  for (const id of ["BW025", "BW044", "BW053"]) assert.ok(!byId.has(id), id);
-  for (const [id, level] of [["BW107", "beginner"], ["BW105", "advanced"], ["BW106", "advanced"]]) {
+test("retired exercises stay removed and the catalogue retains every difficulty level", () => {
+  for (const id of ["BW025", "BW044", "BW053", "BW107"]) assert.ok(!byId.has(id), id);
+  for (const [id, level] of [["BW105", "advanced"], ["BW106", "advanced"]]) {
     assert.equal(byId.get(id)?.level, level);
   }
   assert.deepEqual(new Set(catalogue.exercises.map(exercise => exercise.level)), new Set(["beginner", "advanced", "professional"]));
@@ -68,7 +68,7 @@ test("new and renamed exercises have Dutch names in the actual language module",
     CustomEvent: class {},
   });
   assert.equal(window.FitnessI18n.language, "nl");
-  for (const id of ["BW105", "BW106", "BW107", "BW099", "BW104"]) {
+  for (const id of ["BW105", "BW106", "BW099", "BW104"]) {
     assert.notEqual(window.FitnessI18n.name(byId.get(id)), byId.get(id).name, id);
   }
 });

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "total": 104,
+  "total": 103,
   "notes": [
     "Difficulty labels are editorial starting points, not medical clearance or a guarantee of ability.",
     "Some movements use a wall, stable chair or stable bench but require no dedicated fitness equipment.",
@@ -390,22 +390,6 @@
         "setup": "Face a wall, place both forearms on it and step feet back.",
         "sequence": "Brace the abdomen and hold a straight inclined line from head to heels while breathing.",
         "visual": "Static inclined forearm plank against a wall."
-      }
-    },
-    {
-      "id": "BW107",
-      "level": "beginner",
-      "name": "Supine pelvic tilt",
-      "category": "Core",
-      "muscles": "Deep abdominals",
-      "movement": "Core",
-      "equipment": "No dedicated equipment",
-      "description": "Lie on the back with knees bent and feet flat. Slowly tilt the pelvis to bring the lower back toward the floor, then release to neutral. A small pelvic rocking motion with both feet grounded.",
-      "description_nl": "Lig op de rug met gebogen knieën en de voeten plat. Kantel het bekken rustig zodat de onderrug naar de vloer beweegt en keer terug naar neutraal; de voeten blijven op de vloer.",
-      "motion": {
-        "setup": "Lie on the back with knees bent and feet flat.",
-        "sequence": "Slowly tilt the pelvis to bring the lower back toward the floor, then release to neutral.",
-        "visual": "A small pelvic rocking motion with both feet grounded."
       }
     },
     {

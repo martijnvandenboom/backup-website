@@ -18,7 +18,7 @@ assert.ok(css.includes(".fitness-demo-media{background:#eef1f5}")&&css.includes(
 assert.ok(css.includes("height:190px;background:#eff2f6;overflow:hidden")&&css.includes("margin:1rem 0;background:#eff2f6;border-radius:16px"),"coach portrait boxes must match the portrait background #eff2f6");
 assert.ok(css.includes(".fitness-demo-media")&&css.includes(".fitness-card-play"),"exercise media and play control styles missing from fitness stylesheet");
 
-assert.equal(catalogue.exercises.length,104,"expected 104 catalogue entries");
+assert.equal(catalogue.exercises.length,103,"expected 103 catalogue entries");
 for (const level of ["beginner","advanced","professional"]) {
   assert.ok(catalogue.exercises.some(e=>e.level===level),`missing level: ${level}`);
 }
@@ -46,4 +46,4 @@ assert.ok(html.includes('id="fitness-warmup">4 min')&&html.includes('id="fitness
 assert.ok(css.includes("prefers-reduced-motion"),"reduced-motion support missing");
 const syntax=spawnSync(process.execPath,["--check","static/fitness/selection.js"],{encoding:"utf8"});
 assert.equal(syntax.status,0,syntax.stderr||"JavaScript syntax check failed");
-console.log("Fitness validation passed: 104 exercises, unique IDs, required player elements, player features, mobile CSS and JavaScript syntax.");
+console.log("Fitness validation passed: 103 exercises, unique IDs, required player elements, player features, mobile CSS and JavaScript syntax.");
