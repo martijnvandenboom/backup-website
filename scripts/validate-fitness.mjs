@@ -7,6 +7,13 @@ const html=fs.readFileSync("content/fitness/index.html","utf8");
 const js=fs.readFileSync("static/fitness/selection.js","utf8");
 const css=fs.readFileSync("static/fitness/selection.css","utf8");
 
+for (const file of ["static/fitness/images/fitness-coach.png","static/fitness/animations/bodyweight-squat.gif","static/fitness/animations/bodyweight-squat-poster.png"]) {
+  assert.ok(fs.existsSync(file)&&fs.statSync(file).size>0,`missing fitness visual asset: ${file}`);
+}
+assert.ok(html.includes('src="/fitness/images/fitness-coach.png"'),"fitness coach portrait must be referenced on the fitness page");
+assert.ok(js.includes("const exerciseMedia={BW010:")&&js.includes('"/fitness/animations/bodyweight-squat.gif"')&&js.includes('"/fitness/animations/bodyweight-squat-poster.png"'),"bodyweight squat animation and poster must be wired to exercise BW010");
+assert.ok(css.includes(".fitness-demo-media"),"exercise media styles missing from fitness stylesheet");
+
 assert.equal(catalogue.exercises.length,104,"expected 104 catalogue entries");
 for (const level of ["beginner","advanced","professional"]) {
   assert.ok(catalogue.exercises.some(e=>e.level===level),`missing level: ${level}`);
