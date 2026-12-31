@@ -68,7 +68,7 @@ for (const e of catalogue.exercises) {
     assert.ok(typeof e.motion?.[key]==="string"&&e.motion[key].trim(),`${e.id}: missing motion.${key}`);
   }
 }
-for (const id of ["fitness-player","fitness-player-image","fitness-player-count","fitness-player-name","fitness-player-instruction","fitness-player-progress","fitness-player-pause","fitness-player-skip","fitness-exit"]) {
+for (const id of ["fitness-banner-count","fitness-banner-remaining","fitness-player","fitness-player-image","fitness-player-count","fitness-player-name","fitness-player-instruction","fitness-player-progress","fitness-player-pause","fitness-player-skip","fitness-exit"]) {
   assert.ok(html.includes(`id="${id}"`),`missing player element ${id}`);
 }
 for (const feature of ["function makeSteps()","function demoMarkup(e)","function cueFor(e)","function tick()","function finish()","transition=true;beginTimer(5)","navigator.wakeLock","SpeechSynthesisUtterance"]) {
