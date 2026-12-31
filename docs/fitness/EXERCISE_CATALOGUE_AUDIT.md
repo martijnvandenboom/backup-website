@@ -64,3 +64,17 @@ The following are not duplicates merely because they share a broad classificatio
 - Preserve useful level/progression information and coaching distinctions.
 - No production/main changes.
 - No further animation generation until the consolidation mapping is approved.
+
+## Approved product rule — unique visual demonstrations only
+
+**User-approved decision:** Only make exercises available in the app when they have a unique visual demonstration. Do not merge visually different variations merely because they share a broad movement label or exercise family.
+
+Consequences:
+- If two exercises require visibly different body positions, range of motion, limb paths, support, or movement sequence, they remain separate exercises and need separate demonstrations.
+- If two catalogue entries would show the same execution and differ only in non-visual metadata, they may share one demonstration; assess this case individually.
+- A progression that visibly changes the movement must have its own demonstration (or a clear sequence that accurately demonstrates the progression).
+- Do not delete, merge, or hide entries based only on the preliminary candidate list above.
+- Before any future generation, verify the exercise's visual execution and confirm its ID is not already in `PROGRESS.md`.
+- Do not generate more animations until the catalogue has been reviewed against this rule and the final set of unique demonstrations is established.
+
+The goal is not to minimize the animation count. The goal is to ensure every available exercise is accurately and distinctly demonstrated.
