@@ -12,7 +12,9 @@ for (const file of ["static/fitness/images/fitness-coach.png","static/fitness/an
 }
 assert.ok(html.includes('src="/fitness/images/fitness-coach.png"'),"fitness coach portrait must be referenced on the fitness page");
 assert.ok(js.includes("const exerciseMedia={BW010:")&&js.includes('"/fitness/animations/bodyweight-squat.gif"')&&js.includes('"/fitness/animations/bodyweight-squat-poster.png"'),"bodyweight squat animation and poster must be wired to exercise BW010");
-assert.ok(css.includes(".fitness-demo-media"),"exercise media styles missing from fitness stylesheet");
+assert.ok(js.includes('const coachImage="/fitness/images/fitness-coach.png"')&&js.includes("fitness-card-coach")&&js.includes("fitness-card-play")&&js.includes("data-play="),"exercise cards must show the coach portrait with an animation play control");
+assert.ok(!js.includes("demo-figure")&&!css.includes("demo-figure")&&!css.includes("fitness-breathe"),"generic movement characters and idle card motion must not be rendered");
+assert.ok(css.includes(".fitness-demo-media")&&css.includes(".fitness-card-play"),"exercise media and play control styles missing from fitness stylesheet");
 
 assert.equal(catalogue.exercises.length,104,"expected 104 catalogue entries");
 for (const level of ["beginner","advanced","professional"]) {
