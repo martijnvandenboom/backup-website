@@ -45,6 +45,7 @@ These exercise movements have already been generated in this conversation. Their
 - `BW006` — Prone Y raise (8-frame GIF generated; binary not yet committed to the repository)
 - `BW007` — Wall slide (8-frame GIF generated; binary not yet committed to the repository)
 - `BW008` — Arm circles (8-frame GIF generated; binary not yet committed to the repository)
+- `BW009` — Standing chest opener (8-frame GIF generated; binary not yet committed to the repository)
 - `BW010` — Bodyweight squat (pre-existing repository animation)
 - `BW015` — Glute bridge
 
