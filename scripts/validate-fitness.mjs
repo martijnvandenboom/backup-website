@@ -14,6 +14,7 @@ assert.ok(html.includes('src="/fitness/images/fitness-coach.png"'),"fitness coac
 assert.ok(js.includes("const exerciseMedia={BW010:")&&js.includes('"/fitness/animations/bodyweight-squat.gif"')&&js.includes('"/fitness/animations/bodyweight-squat-poster.png"'),"bodyweight squat animation and poster must be wired to exercise BW010");
 assert.ok(js.includes('const coachImage="/fitness/images/fitness-coach.png"')&&js.includes("fitness-card-coach")&&js.includes("fitness-card-play")&&js.includes("data-play="),"exercise cards must show the coach portrait with an animation play control");
 assert.ok(!js.includes("demo-figure")&&!css.includes("demo-figure")&&!css.includes("fitness-breathe"),"generic movement characters and idle card motion must not be rendered");
+assert.ok(css.includes(".fitness-demo-media{background:#eef1f5}")&&css.includes(".fitness-card-visual.is-playing{background:#eef1f5}")&&css.includes(".fitness-card-animation{object-position:center;padding:6px 8px 10px;background:#eef1f5}"),"squat media boxes must match the animation background #eef1f5");
 assert.ok(css.includes(".fitness-demo-media")&&css.includes(".fitness-card-play"),"exercise media and play control styles missing from fitness stylesheet");
 
 assert.equal(catalogue.exercises.length,104,"expected 104 catalogue entries");
