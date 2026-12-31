@@ -1,138 +1,117 @@
 # Fitness exercise technique and visual specification
 
-**Branch:** `dev/fitness-prototype`  
-**Source catalogue:** `static/fitness/exercises.json` (104 entries)  
-**Purpose:** establish a consistent, visually testable execution definition before assigning or generating exercise demonstrations.
+**Source of truth:** `static/fitness/exercises.json`
 
-## Interpretation and safety
+**Catalogue:** 104 exercises
+**Purpose:** one concrete visual execution for each exercise, before animation production.
 
-- These are standard technique baselines inferred from exercise names; they are not individualized coaching or medical clearance.
-- Use a stable, non-slip surface and appropriate support for balance or inversion skills. Stop for pain, dizziness, or loss of control.
-- Progression entries intentionally describe a range of stages. Before producing a final demonstration, select and document one exact stage or show a clearly ordered progression.
-- Left/right sides should be mirrored in a loop where applicable. A demonstration must make the defining setup and movement path visible.
-- An exercise must not be made available with a generic placeholder animation. Its visual must accurately show the technique below.
+These are editorial technique baselines, not individualized coaching or medical clearance. Use stable supports, appropriate prerequisites and supervision for advanced skills; stop for pain, dizziness or loss of control. The specified progression is one exact demonstration stage, not a prescription that everyone should perform it. Mirror unilateral movements where specified.
 
-## Exercise-by-exercise technique specification
+The table is a snapshot of the catalogue's `motion` fields. The English and Dutch descriptions used by the page are stored with each exercise. A distinct written specification is not proof that an animation has been generated or is technically correct.
 
 | ID | Exercise | Starting position / setup | Movement sequence | Defining visual signature |
 |---|---|---|---|---|
-| BW001 | BW001 | Face wall, palms at chest height, feet back. | Bend elbows to bring chest toward wall; press back. | Upright diagonal body line; hands on wall. |
-| BW002 | BW002 | Hands on a stable elevated surface, body straight. | Lower chest to edge; press away without sagging. | Inclined straight-body plank with hands elevated. |
-| BW003 | BW003 | Hands and knees on floor, knees behind hips, body aligned head-to-knees. | Bend elbows to lower chest; press up while knees stay grounded. | Knee-supported push-up; lower legs remain on floor. |
-| BW004 | BW004 | High plank on hands and toes, elbows straight. | Let chest sink slightly between shoulders, then push floor away by protracting shoulder blades; elbows stay locked. | Small scapular glide only; no elbow bend. |
-| BW005 | BW005 | Lie face down, arms bent with elbows out, forming W. | Lift hands and elbows slightly, squeeze shoulder blades, lower with control. | Bent-elbow W arm shape. |
-| BW006 | BW006 | Lie face down, arms extended diagonally overhead in Y. | Raise arms into a small controlled lift, then lower. | Straight arms form a Y, not W or T. |
-| BW007 | BW007 | Stand facing wall, forearms or hands against it, elbows bent. | Slide arms upward while maintaining comfortable wall contact, then return. | Wall-facing vertical arm slide. |
-| BW008 | BW008 | Stand tall, arms out to sides. | Make controlled small-to-large circles forward, then reverse direction. | Straight arms trace circular paths. |
-| BW009 | BW009 | Stand tall, clasp hands behind back or place arms wide behind torso. | Gently draw shoulders back and open chest; release. | Static chest-opening shoulder extension, no repeated arm circles. |
-| BW010 | BW010 | Stand feet about shoulder-width, toes slightly out. | Send hips back and bend knees to comfortable full squat depth; stand tall. | Bilateral squat to a deeper range than shallow squat. |
-| BW011 | BW011 | Sit near front of stable chair, feet planted; hands may assist on chair or thighs. | Lean torso forward, stand; reach hips back and sit with control. | Clear chair contact and sit-to-stand transition. |
-| BW012 | BW012 | Stand with feet about shoulder-width. | Bend hips and knees only through a deliberately shallow range, then stand. | Short squat depth is the defining visible feature. |
-| BW013 | BW013 | Stand beside a stable support and hold it lightly. | Step one foot back, lower into split stance, push through front foot to return. | Reverse step with one hand visibly supported. |
-| BW014 | BW014 | Stand in a fixed split stance, feet remain planted. | Lower rear knee toward floor, then rise without changing foot positions. | Static split stance; no step between repetitions. |
-| BW015 | BW015 | Lie on back, knees bent, feet flat hip-width. | Drive through feet to lift hips; lower to floor. | Two-foot dynamic hip bridge. |
-| BW016 | BW016 | Lie on back, knees bent, feet flat. | Lift hips and hold a straight shoulder-hip-knee line without repeated lifting. | Static top bridge position. |
-| BW017 | BW017 | Stand upright, feet parallel. | Rise onto both forefeet, pause, lower heels. | Bilateral standing heel raise. |
-| BW018 | BW018 | Sit upright, knees bent, feet flat. | Raise heels while forefeet stay grounded; lower heels. | Seated calf raise with knees bent. |
-| BW019 | BW019 | Stand tall, hold support if needed, feet parallel. | Move one straight or softly bent leg laterally away from midline; return without leaning. | Leg moves sideways away from body. |
-| BW020 | BW020 | Stand tall holding support, torso steady. | Move one leg backward from hip without arching lower back; return. | Leg travels backward, not sideways. |
-| BW021 | BW021 | Lie on back, hips and knees raised, arms upward. | Brace trunk; lower one heel to tap floor and return, alternate sides. | Supine tabletop dead-bug heel tap. |
-| BW022 | BW022 | Start on hands and knees, spine neutral. | Reach opposite arm and leg long; return and alternate sides. | Quadruped contralateral arm-leg extension. |
-| BW023 | BW023 | Forearms or hands on floor, knees grounded, body aligned head-to-knees. | Hold trunk braced without sagging. | Knee-supported plank line. |
-| BW024 | BW024 | Face wall and place forearms or hands on wall; step feet back. | Hold a straight inclined plank line against wall. | Upright wall-supported plank, not floor plank. |
-| BW025 | BW025 | Lie on back, knees bent, feet grounded. | Gently brace abdomen as if preparing for a cough while breathing; keep pelvis still. | Static supine brace with no limb movement. |
-| BW026 | BW026 | Lie on back, knees bent, feet down, knees together. | Allow one knee to open outward while pelvis stays level; return and alternate. | Bent knee rotates outward like a controlled hinge. |
-| BW027 | BW027 | Lie on back, knees bent, feet on floor. | Slide one heel away to straighten leg, then draw it back; alternate. | Heel remains in contact with floor during leg extension. |
-| BW028 | BW028 | Start on hands and knees, neutral spine. | Round back and tuck chin; then gently arch spine and lift chest/head. | Alternating spinal flexion and extension. |
-| BW029 | BW029 | Kneel, sit hips toward heels, arms reaching forward. | Lower chest toward thighs and hold relaxed stretch. | Folded kneeling resting pose. |
-| BW030 | BW030 | Lie on back with legs extended or one knee bent. | Draw one knee toward chest with hands; release and alternate if desired. | Supine single-knee hug. |
-| BW031 | BW031 | Stand tall, feet hip-width. | Lift one knee then the other in alternating controlled steps. | Marching in place; no lateral travel or jump. |
-| BW032 | BW032 | Stand with feet together, knees soft. | Step sideways and bring trailing foot in; repeat in the opposite direction. | Side-to-side step-touch, no jump. |
-| BW033 | BW033 | Stand upright, arms by sides. | Step one foot out while arms sweep overhead; step in and lower arms; alternate lead side. | Low-impact jack with one foot grounded at all times. |
-| BW034 | BW034 | Stand tall, feet hip-width. | Reach one heel forward to tap floor, return; alternate legs with small arm swing. | Alternating forward heel taps, not knee lift. |
-| BW035 | BW035 | Stand tall, feet grounded, one arm overhead. | Bend torso gently sideways away from raised arm; return and switch. | Side-bending trunk arc; hips stay mostly level. |
-| BW036 | BW036 | High plank, hands under shoulders, body straight. | Lower chest between hands; press to full arm extension. | Standard full-body push-up. |
-| BW037 | BW037 | High plank with hands wider than shoulder width. | Lower chest between hands and press up. | Wide hand placement visibly broadens base. |
-| BW038 | BW038 | High plank with hands closer than shoulder width. | Lower chest while elbows track close; press up. | Narrow hand placement and tucked elbows. |
-| BW039 | BW039 | High plank with hands close, thumbs and index fingers forming diamond. | Lower chest toward hand diamond; press up. | Diamond-shaped hand position. |
-| BW040 | BW040 | High plank with feet elevated on stable platform, hands on floor. | Lower chest and press up while body remains straight. | Decline angle with feet higher than hands. |
-| BW041 | BW041 | Hands on floor, hips high in inverted-V/pike position. | Bend elbows to lower head toward floor between hands; press away. | Inverted-V body shape; head moves toward floor. |
-| BW042 | BW042 | High plank with hands wide; one arm bends while opposite arm stays straighter. | Shift chest toward bent arm, then return and switch sides; use manageable range. | Side-to-side archer shift with one arm relatively straight. |
-| BW043 | BW043 | High plank, hands near hips or lower ribs, shoulders leaning forward beyond wrists. | Bend elbows and press while maintaining forward shoulder lean. | Pronounced forward lean over hands. |
-| BW044 | BW044 | Lie face down, arms extended overhead, legs long. | Sweep arms outward and down toward hips, then return overhead in controlled arc. | Prone coordinated swimming arm sweep. |
-| BW045 | BW045 | Lie face down, arms near hips, palms down. | Sweep straight arms out to sides and overhead, then reverse to hips. | Reverse snow-angel arc close to floor. |
-| BW046 | BW046 | Lie face down, arms extended sideways at shoulder height. | Lift arms slightly, squeeze shoulder blades, lower. | Straight-arm T shape. |
-| BW047 | BW047 | Start in downward-dog-like inverted V, hands and feet grounded. | Bend elbows and sweep chest forward low, then extend arms and lift chest into upward-dog-like finish; reverse. | Continuous dive-bomber arc from hips-high to chest-forward. |
-| BW048 | BW048 | Stand tall, feet hip-width. | Step one foot backward, lower both knees, push through front foot to return. | Unassisted reverse lunge; hands free. |
-| BW049 | BW049 | Stand tall, feet hip-width. | Step one foot forward, lower hips between legs, push back to start. | Forward step and return; not alternating travel. |
-| BW050 | BW050 | Stand tall with space ahead. | Step forward into lunge, bring rear foot through and continue alternating steps. | Traveling sequence with each step advancing. |
-| BW051 | BW051 | Stand wide, toes forward or slightly out. | Shift hips toward one bent knee while opposite leg stays long; push back to center and switch. | Lateral weight shift with one leg extended. |
-| BW052 | BW052 | Stand feet hip-width. | Step one foot diagonally behind and across other leg; bend knees, rise and switch. | Cross-behind diagonal step. |
-| BW053 | BW053 | Stand in fixed split stance, feet remain planted. | Lower rear knee and rise, keeping stance unchanged. | Repeated vertical split-squat motion without stepping. |
-| BW054 | BW054 | Lie on back, one foot planted, other leg raised. | Lift hips using planted leg; lower under control; switch sides. | Single-leg bridge with one leg held off floor. |
-| BW055 | BW055 | Stand on one foot, other foot lifted. | Rise onto standing forefoot and lower heel; maintain balance. | Single-leg standing heel raise. |
-| BW056 | BW056 | Stand on one leg, soft knee, other leg reaches back. | Hinge hips, lower torso as rear leg rises; return upright. | Single-leg Romanian hinge with long rear-leg counterbalance. |
-| BW057 | BW057 | Stand with back against wall, feet forward. | Slide down until knees bent, hold seated-chair position; slide up. | Static wall-supported seated hold. |
-| BW058 | BW058 | Stand in squat stance and lower to partial squat. | Perform small repeated up-down pulses within the partial range. | Short-range repeated pulses, not full squat repetitions. |
-| BW059 | BW059 | Stand in wide stance. | Shift hips toward one side, bend that knee deeply while opposite leg lengthens; return through center and alternate. | Side-to-side Cossack transfer at moderate depth. |
-| BW060 | BW060 | Forearms and toes on floor, elbows under shoulders. | Hold straight line from head through heels with abdomen braced. | Forearm floor plank. |
-| BW061 | BW061 | Lie on side, forearm under shoulder, legs extended and stacked. | Lift hips to form straight side line; hold, then lower. | Side-facing straight-body support on one forearm and foot edges. |
-| BW062 | BW062 | Lie on back, hips and knees bent toward tabletop. | Curl pelvis and tailbone off floor toward ribs; lower slowly. | Pelvic curl with knees drawing inward; no bicycle pedaling. |
-| BW063 | BW063 | Lie on back, shoulders curled up, hands lightly behind head. | Rotate torso to bring one shoulder toward opposite bent knee as other leg extends; alternate. | Alternating cross-body bicycle action. |
-| BW064 | BW064 | Lie on back, arms overhead, legs extended; brace core. | Lift shoulders and legs into a compact hollow-body shape and hold lower back controlled against floor. | Static curved hollow hold. |
-| BW065 | BW065 | Start in high plank, shoulders over wrists. | Drive one knee toward chest, switch legs rhythmically while maintaining plank. | Alternating knee drives with hands planted; controlled non-airborne pattern. |
-| BW066 | BW066 | Stand tall, hinge and place hands on floor, step one foot back then the other to plank; step feet forward and stand. | Repeat with step-back and step-in; no push-up or jump. | Burpee sequence uses walking/stepping transitions, no jump finish. |
-| BW067 | BW067 | Stand feet together, arms by sides. | Jump feet apart as arms arc overhead; jump feet together as arms lower. | Both feet leave floor during jack. |
-| BW068 | BW068 | Stand tall, elbows bent. | Run or bounce in place, lifting knees rapidly toward hip height with opposite arm drive. | Alternating high knee lift with running bounce. |
-| BW069 | BW069 | Stand on one leg, other foot lightly behind or beside. | Bound or step laterally, land on opposite leg and let free leg sweep behind; alternate. | Side-to-side skating transfer with single-leg landings. |
-| BW070 | BW070 | Place hands on floor near wall and walk feet up wall into vertical handstand. | Hold stacked inverted line with feet supported by wall. | Inverted vertical hold with wall contact, no shoulder taps. |
-| BW071 | BW071 | Face away from wall, hands on floor and feet supported overhead against wall. | Bend elbows to lower head toward floor, press back to straight arms. | Wall-supported inverted push-up with vertical torso. |
-| BW072 | BW072 | Kick or press into freestanding handstand with hands on floor. | Balance in vertical stacked position without wall contact. | Freestanding inversion; no wall support. |
-| BW073 | BW073 | High plank, hands under shoulders. | Lower into push-up, explosively press so hands leave floor and clap, land softly and absorb. | Airborne hand clap between push-up phases. |
-| BW074 | BW074 | High plank with wide hands. | Shift chest toward one hand, bending that elbow while opposite arm extends; alternate sides through full controlled archer reps. | Full archer push-up with pronounced lateral shift. |
-| BW075 | BW075 | Begin one-arm push-up progression in wide stance, working hand under shoulder and assisting hand lightly on floor or elevated support as needed. | Lower and press using one primary arm; reduce assistance progressively while keeping trunk aligned. | Visible assistance and staged reduction of support define progression. |
-| BW076 | BW076 | One-arm plank stance, feet wide, one hand centered under chest; free arm behind back or at side. | Lower chest with one working arm and press to top without assisting hand. | Unassisted single-arm push-up. |
-| BW077 | BW077 | High plank with hands on floor, shoulders deliberately forward of wrists. | Lean shoulders farther forward while body stays rigid; return to stacked position. | Static or small-range forward lean with straight arms. |
-| BW078 | BW078 | Hands on floor, shoulders forward, knees tucked toward chest. | Lift feet into tucked planche balance or practice controlled assisted tuck; return safely. | Compact tucked-knee planche body shape. |
-| BW079 | BW079 | Hands on floor, shoulders forward, legs open in straddle. | Lift into planche with legs separated laterally, hold or lower with control. | Straight or near-straight straddled legs, wide V shape. |
-| BW080 | BW080 | Hands on floor, shoulders far forward, legs together and straight. | Lift body into horizontal planche line and hold or lower with control. | Full straight-body horizontal planche, legs together. |
-| BW081 | BW081 | Sit on floor, hands beside hips, knees bent as needed. | Press through hands to lift hips; progressively extend knees or legs as ability allows. | Assisted/tucked floor L-sit progression; knees may remain bent. |
-| BW082 | BW082 | Sit with legs straight together, hands beside hips. | Press down through hands to lift hips and straight legs; hold. | Full straight-leg L shape, legs together. |
-| BW083 | BW083 | Support body on hands with legs together in front. | Lift hips and legs higher toward V shape, using bent-knee or partial range as progression requires. | Progression toward high V-sit; leg angle changes visibly. |
-| BW084 | BW084 | Lie supine, grip stable overhead anchor, body straight with hips controlled. | Raise legs and pelvis through a partial lever range, then lower slowly without losing trunk control. | Progression shows shortened/partial lever or assisted range. |
-| BW085 | BW085 | Lie supine, grip stable overhead anchor, body straight. | Lift entire straight body by curling through hips, then lower slowly as one controlled lever. | Full dragon flag with straight shoulder-to-ankle line. |
-| BW086 | BW086 | Stand on one leg in front of a stable target/box behind or beneath hips. | Extend free leg forward, squat until hips lightly touch target, then stand. | Single-leg squat visibly terminates at target height. |
-| BW087 | BW087 | Stand on one leg, free leg extended forward. | Lower into deepest controlled single-leg squat, then stand without target contact. | Full-depth pistol squat with free leg forward. |
-| BW088 | BW088 | Stand on one leg, bend free knee behind; hold foot if using shrimp variation. | Lower rear knee toward floor through partial or assisted range, then rise. | Shrimp pattern: free leg folded behind, not extended forward. |
-| BW089 | BW089 | Stand on one leg, hold free foot behind if required by shrimp form. | Lower rear knee close to floor while working knee bends, then rise fully. | Full shrimp squat depth with rear foot held. |
-| BW090 | BW090 | Stand on one leg, free leg extended forward or slightly behind for balance. | Bend working knee and lower free knee toward floor behind, then rise. | Single-leg squat with free leg trailing, distinct from pistol's forward leg. |
-| BW091 | BW091 | Start in split stance. | Jump vertically and switch legs in air; land softly in opposite split stance and repeat. | Alternating airborne leg switch. |
-| BW092 | BW092 | Stand with feet hip-width, knees soft. | Dip and jump vertically, pulling both knees toward chest in flight; land softly. | Both knees tuck upward during jump. |
-| BW093 | BW093 | Stand with feet hip-width, arms back. | Countermove arms and hips, jump forward for distance, land on both feet and stabilize. | Horizontal forward displacement and two-foot landing. |
-| BW094 | BW094 | Stand on one leg, free leg lifted. | Dip on working leg, jump upward from one foot and land under control on same leg. | Single-leg takeoff and same-leg landing. |
-| BW095 | BW095 | Stand, squat and place hands down; jump or step to plank, perform push-up, return feet forward and jump vertically. | Complete full burpee with push-up and vertical jump finish. | Includes push-up on floor and vertical jump, no broad-jump travel. |
-| BW096 | BW096 | Stand, squat and place hands down; move to plank, return feet forward. | Explode forward into a broad jump, land and reset for next repetition. | Burpee ends in forward horizontal broad jump. |
-| BW097 | BW097 | Start in high plank, shoulders over wrists. | Rapidly switch knees toward chest with explosive alternating leg drive; maintain hands planted and hips controlled. | Fast explosive knee exchange; distinguish from controlled mountain climber by speed and sharper leg drive. |
-| BW098 | BW098 | Side plank on one forearm and foot edge, body straight. | Raise top arm and top leg into star shape; hold, lower and repeat. | Side plank plus elevated top arm and leg forming a star. |
-| BW099 | BW099 | Lie on back, arms overhead and legs extended in hollow shape. | Rock smoothly from hollow position through a controlled arch shape and back without breaking body line. | Continuous rocking transition between hollow and arch. |
-| BW100 | BW100 | Sit or lie into reverse-plank support, hands behind hips, chest lifted. | Lift one straight leg while maintaining hips elevated; lower and alternate. | Reverse plank with alternating leg lift. |
-| BW101 | BW101 | Lie on back, one foot planted and other leg raised; hips lifted. | Keeping hips elevated, walk planted foot away in small heel steps, then walk it back. | Single-leg bridge held while support foot walks outward and inward. |
-| BW102 | BW102 | Stand in very wide stance. | Shift deeply into one bent knee, lowering hips close to that side while opposite leg stays long; return and alternate. | Deep Cossack squat with visibly greater depth than BW059. |
-| BW103 | BW103 | Kick into wall-supported handstand, hands shoulder-width. | Shift weight to one arm, briefly tap opposite shoulder with free hand, replace hand; alternate. | Wall-supported inversion with alternating shoulder taps. |
-| BW104 | BW104 | Start in a controlled handstand shoulder-tap progression using wall, spotter, or progressively reduced support as appropriate. | Shift weight to one hand, tap opposite shoulder, replace hand and alternate; progress toward freestanding balance. | Progression explicitly shows support level changing; distinct from fixed wall-supported BW103. |
-
-## Visual equivalence rules
-
-Two IDs may share an animation only when all visible execution attributes match: starting position, support/contact points, limb placement, movement path, range, and end position. Tempo-only differences may share a clip if the movement path remains identical and the app can communicate tempo separately. Differences in depth, support, unilateral/bilateral loading, hand/foot placement, or sequence require separate demonstrations when they are visible.
-
-## Items requiring final editorial confirmation
-
-- **BW014 / BW053:** both are specified here as fixed split squats. Confirm whether the intended distinction is stance width, depth, or simply level. If execution is identical, these are candidates to share a demonstration.
-- **BW065 / BW097:** confirm whether BW097 is intended as a faster standard mountain climber or a distinct explosive switch. If only tempo differs, one visual may suffice.
-- **BW042 / BW074, BW075 / BW076, BW078–BW080, BW081–BW083, BW084 / BW085, BW088 / BW089, BW103 / BW104:** progression entries need an exact demonstration stage or a clearly sequenced progression. The labels alone are insufficient to lock final animation choreography.
-- **BW011:** confirm whether hands push from the chair, thighs, or remain free; the support method materially affects the visual.
-- **BW013:** specify which side the support is on and whether the support is a wall, chair, or rail; use a generic stable support only if the product intends to permit all.
-
-## Implementation status
-
-This document is a technique specification only. It does not alter the exercise catalogue, animation mappings, generated-asset ledger, application availability, or production branch. The current rule remains: do not regenerate any ID already listed in `docs/fitness/PROGRESS.md`, and do not generate new clips until the remaining technique ambiguities are resolved.
+| BW001 | Wall push-up | Face wall, palms at chest height, feet back. | Bend elbows to bring chest toward wall; press back. | Upright diagonal body line; hands on wall. |
+| BW002 | Incline push-up | Hands on a stable elevated surface, body straight. | Lower chest to edge; press away without sagging. | Inclined straight-body plank with hands elevated. |
+| BW003 | Knee push-up | Hands and knees on floor, knees behind hips, body aligned head-to-knees. | Bend elbows to lower chest; press up while knees stay grounded. | Knee-supported push-up; lower legs remain on floor. |
+| BW004 | Scapular push-up | High plank on hands and toes, elbows straight. | Let chest sink slightly between shoulders, then push floor away by protracting shoulder blades; elbows stay locked. | Small scapular glide only; no elbow bend. |
+| BW005 | Prone W raise | Lie face down, arms bent with elbows out, forming W. | Lift hands and elbows slightly, squeeze shoulder blades, lower with control. | Bent-elbow W arm shape. |
+| BW006 | Prone Y raise | Lie face down, arms extended diagonally overhead in Y. | Raise arms into a small controlled lift, then lower. | Straight arms form a Y, not W or T. |
+| BW007 | Wall slide | Face a wall with both forearms against it and elbows bent. | Slide both forearms upward along the wall, then lower to the starting position. | Wall-facing slide with forearms in contact. |
+| BW008 | Arm circles | Stand tall, arms out to sides. | Make controlled small-to-large circles forward, then reverse direction. | Straight arms trace circular paths. |
+| BW009 | Standing chest opener | Stand tall with hands clasped behind the hips. | Gently straighten the arms behind the body to open the chest, pause, then release. | Hands joined behind the body; a small chest-opening motion. |
+| BW010 | Bodyweight squat | Stand feet about shoulder-width, toes slightly out. | Send hips back and bend knees to comfortable full squat depth; stand tall. | Bilateral squat to a deeper range than shallow squat. |
+| BW011 | Chair-assisted sit-to-stand | Sit near the front of a stable chair with feet planted and hands on the thighs. | Lean forward, press lightly on the thighs and stand; reach back and sit down slowly. | The body rises from and returns to a chair with hand assistance on the thighs. |
+| BW012 | Shallow squat | Stand with feet about shoulder-width. | Bend hips and knees only through a deliberately shallow range, then stand. | Short squat depth is the defining visible feature. |
+| BW013 | Supported reverse lunge | Stand beside a stable chair with the left hand resting on its back. | Step the right foot back, bend both knees, then return to standing; repeat on the other side with support. | A backward step with one hand visibly on a chair. |
+| BW014 | Static split squat | Stand in a fixed split stance, feet remain planted. | Lower rear knee toward floor, then rise without changing foot positions. | Static split stance; no step between repetitions. |
+| BW015 | Glute bridge | Lie on back, knees bent, feet flat hip-width. | Drive through feet to lift hips; lower to floor. | Two-foot dynamic hip bridge. |
+| BW016 | Glute bridge hold | Lie on back, knees bent, feet flat. | Lift hips and hold a straight shoulder-hip-knee line without repeated lifting. | Static top bridge position. |
+| BW017 | Standing calf raise | Stand upright, feet parallel. | Rise onto both forefeet, pause, lower heels. | Bilateral standing heel raise. |
+| BW018 | Seated calf raise | Sit upright, knees bent, feet flat. | Raise heels while forefeet stay grounded; lower heels. | Seated calf raise with knees bent. |
+| BW019 | Standing hip abduction | Stand upright with one hand on a stable chair and both feet forward. | Lift the outside leg sideways with the knee straight, lower it, then turn around and switch legs. | A straight leg moves sideways while the trunk stays upright. |
+| BW020 | Standing hip extension | Stand tall holding support, torso steady. | Move one leg backward from hip without arching lower back; return. | Leg travels backward, not sideways. |
+| BW021 | Dead bug heel tap | Lie on back, hips and knees raised, arms upward. | Brace trunk; lower one heel to tap floor and return, alternate sides. | Supine tabletop dead-bug heel tap. |
+| BW022 | Bird dog | Start on hands and knees, spine neutral. | Reach opposite arm and leg long; return and alternate sides. | Quadruped contralateral arm-leg extension. |
+| BW023 | Knee plank | Place forearms and knees on the floor, elbows under shoulders and hips aligned with the torso. | Brace the abdomen and hold the line from head to knees while breathing. | Static forearm plank supported by the knees. |
+| BW024 | Wall plank | Face a wall, place both forearms on it and step feet back. | Brace the abdomen and hold a straight inclined line from head to heels while breathing. | Static inclined forearm plank against a wall. |
+| BW107 | Supine pelvic tilt | Lie on the back with knees bent and feet flat. | Slowly tilt the pelvis to bring the lower back toward the floor, then release to neutral. | A small pelvic rocking motion with both feet grounded. |
+| BW026 | Bent-knee fallout | Lie on back, knees bent, feet down, knees together. | Allow one knee to open outward while pelvis stays level; return and alternate. | Bent knee rotates outward like a controlled hinge. |
+| BW027 | Heel slides | Lie on back, knees bent, feet on floor. | Slide one heel away to straighten leg, then draw it back; alternate. | Heel remains in contact with floor during leg extension. |
+| BW028 | Cat-cow | Start on hands and knees, neutral spine. | Round back and tuck chin; then gently arch spine and lift chest/head. | Alternating spinal flexion and extension. |
+| BW029 | Child's pose | Kneel, sit hips toward heels, arms reaching forward. | Lower chest toward thighs and hold relaxed stretch. | Folded kneeling resting pose. |
+| BW030 | Supine knee-to-chest | Lie on the back with both knees bent and feet on the floor. | Pull one knee gently toward the chest with both hands, release it and switch sides. | Supine alternating single-knee hug. |
+| BW031 | Standing march | Stand tall, feet hip-width. | Lift one knee then the other in alternating controlled steps. | Marching in place; no lateral travel or jump. |
+| BW032 | Step-touch | Stand with feet together, knees soft. | Step sideways and bring trailing foot in; repeat in the opposite direction. | Side-to-side step-touch, no jump. |
+| BW033 | Low-impact jumping jack | Stand upright, arms by sides. | Step one foot out while arms sweep overhead; step in and lower arms; alternate lead side. | Low-impact jack with one foot grounded at all times. |
+| BW034 | Heel digs | Stand tall, feet hip-width. | Reach one heel forward to tap floor, return; alternate legs with small arm swing. | Alternating forward heel taps, not knee lift. |
+| BW035 | Standing side bend | Stand tall, feet grounded, one arm overhead. | Bend torso gently sideways away from raised arm; return and switch. | Side-bending trunk arc; hips stay mostly level. |
+| BW036 | Standard push-up | High plank, hands under shoulders, body straight. | Lower chest between hands; press to full arm extension. | Standard full-body push-up. |
+| BW037 | Wide-grip push-up | High plank with hands wider than shoulder width. | Lower chest between hands and press up. | Wide hand placement visibly broadens base. |
+| BW038 | Close-grip push-up | Start in a high plank with hands narrower than shoulder width but separated, fingers pointing forward. | Lower the chest with elbows close to the body, then press up. | Parallel hands stay apart, unlike the touching fingers of the diamond push-up. |
+| BW039 | Diamond push-up | High plank with hands close, thumbs and index fingers forming diamond. | Lower chest toward hand diamond; press up. | Diamond-shaped hand position. |
+| BW040 | Decline push-up | High plank with feet elevated on stable platform, hands on floor. | Lower chest and press up while body remains straight. | Decline angle with feet higher than hands. |
+| BW041 | Pike push-up | Hands on floor, hips high in inverted-V/pike position. | Bend elbows to lower head toward floor between hands; press away. | Inverted-V body shape; head moves toward floor. |
+| BW042 | Archer push-up progression | Kneel in a wide-hand push-up position with the body aligned from head to knees. | Shift the chest toward one hand and bend that elbow while the other arm stays straighter; press back and switch sides. | Knee-supported archer push-up with a visible lateral shift. |
+| BW043 | Pseudo-planche push-up | Start in a high plank with hands beside the lower ribs and shoulders forward of the wrists. | Lower by bending the elbows, then press up while keeping the shoulders forward and body straight. | Push-up with a pronounced forward shoulder lean. |
+| BW105 | Prone alternating swimmer | Lie face down with arms reaching overhead and legs straight. | Lift the left arm and right leg slightly, lower them, then lift the right arm and left leg; alternate. | Alternating opposite arm and leg lifts while lying prone. |
+| BW045 | Prone reverse snow angel | Lie face down, arms near hips, palms down. | Sweep straight arms out to sides and overhead, then reverse to hips. | Reverse snow-angel arc close to floor. |
+| BW046 | Prone T raise | Lie face down, arms extended sideways at shoulder height. | Lift arms slightly, squeeze shoulder blades, lower. | Straight-arm T shape. |
+| BW047 | Hindu push-up | Start with hands and feet grounded and hips high in an inverted V. | Bend the elbows and sweep the chest forward close to the floor, then straighten the arms and lift the chest; push the hips back to the starting position. | Forward diving arc followed by a straight-arm return to hips-high position. |
+| BW048 | Reverse lunge | Stand tall, feet hip-width. | Step one foot backward, lower both knees, push through front foot to return. | Unassisted reverse lunge; hands free. |
+| BW049 | Forward lunge | Stand tall, feet hip-width. | Step one foot forward, lower hips between legs, push back to start. | Forward step and return; not alternating travel. |
+| BW050 | Walking lunge | Stand tall with space ahead. | Step forward into lunge, bring rear foot through and continue alternating steps. | Traveling sequence with each step advancing. |
+| BW051 | Lateral lunge | Stand with feet together and toes forward. | Step one foot sideways, bend that knee and send the hips back while the other leg remains straight; push back to standing and switch sides. | A lateral step out and return, unlike the fixed wide Cossack stance. |
+| BW052 | Curtsy lunge | Stand feet hip-width. | Step one foot diagonally behind and across other leg; bend knees, rise and switch. | Cross-behind diagonal step. |
+| BW106 | Reverse tabletop hold | Sit on the floor with knees bent, feet flat and hands behind the hips. | Press through hands and feet to lift the hips until the torso is roughly horizontal; hold, then lower. | Static tabletop hold on both hands and both feet with knees bent. |
+| BW054 | Single-leg glute bridge | Lie on back, one foot planted, other leg raised. | Lift hips using planted leg; lower under control; switch sides. | Single-leg bridge with one leg held off floor. |
+| BW055 | Single-leg calf raise | Stand on one foot, other foot lifted. | Rise onto standing forefoot and lower heel; maintain balance. | Single-leg standing heel raise. |
+| BW056 | Single-leg Romanian hinge | Stand on one leg, soft knee, other leg reaches back. | Hinge hips, lower torso as rear leg rises; return upright. | Single-leg Romanian hinge with long rear-leg counterbalance. |
+| BW057 | Wall sit | Stand with back against wall, feet forward. | Slide down until knees bent, hold seated-chair position; slide up. | Static wall-supported seated hold. |
+| BW058 | Squat pulse | Stand in squat stance and lower to partial squat. | Perform small repeated up-down pulses within the partial range. | Short-range repeated pulses, not full squat repetitions. |
+| BW059 | Cossack squat | Stand in a wide stance with both heels planted and toes angled slightly outward. | Shift into a moderate-depth squat over one bent leg while keeping the other leg straight and its foot flat; return to centre and alternate. | Fixed wide stance, moderate depth and both feet flat. |
+| BW060 | Forearm plank | Forearms and toes on floor, elbows under shoulders. | Hold straight line from head through heels with abdomen braced. | Forearm floor plank. |
+| BW061 | Side plank | Lie on side, forearm under shoulder, legs extended and stacked. | Lift hips to form straight side line; hold, then lower. | Side-facing straight-body support on one forearm and foot edges. |
+| BW062 | Reverse crunch | Lie on back, hips and knees bent toward tabletop. | Curl pelvis and tailbone off floor toward ribs; lower slowly. | Pelvic curl with knees drawing inward; no bicycle pedaling. |
+| BW063 | Bicycle crunch | Lie on back, shoulders curled up, hands lightly behind head. | Rotate torso to bring one shoulder toward opposite bent knee as other leg extends; alternate. | Alternating cross-body bicycle action. |
+| BW064 | Hollow body hold | Lie on back, arms overhead, legs extended; brace core. | Lift shoulders and legs into a compact hollow-body shape and hold lower back controlled against floor. | Static curved hollow hold. |
+| BW065 | Mountain climber | Start in a high plank with hands below shoulders and both toes on the floor. | Slowly draw one knee toward the chest, return that foot to the floor, then repeat with the other leg. | Controlled alternating knee drives without an airborne foot switch. |
+| BW066 | Burpee step-back | Stand with feet hip-width apart. | Squat and place both hands on the floor; step each foot back to plank, step each foot forward and stand. | Stepped transitions with no push-up and no jump. |
+| BW067 | Jumping jack | Stand feet together, arms by sides. | Jump feet apart as arms arc overhead; jump feet together as arms lower. | Both feet leave floor during jack. |
+| BW068 | High knees | Stand tall with elbows bent. | Run in place, alternating knees toward hip height and pumping the opposite arms. | Alternating high knees with a running bounce. |
+| BW069 | Skater step | Stand on the left leg with the right foot lifted. | Bound to the right, land on the right leg and sweep the left leg behind; bound back and alternate. | Side-to-side single-leg bounds with the free leg sweeping behind. |
+| BW070 | Wall-supported handstand hold | Begin on hands and feet with the feet beside a wall. | Walk the feet up the wall and the hands toward it until the chest faces the wall; hold, then walk down under control. | Static handstand with visible wall contact. |
+| BW071 | Wall-supported handstand push-up | Face away from a wall and kick up with the heels supported against it and hands on the floor. | Bend the elbows to lower the head toward the floor, then press back to straight arms. | Wall-supported inverted push-up with visible elbow bending. |
+| BW072 | Freestanding handstand hold | Place hands on the floor and kick up into a handstand in a clear space. | Balance in a straight vertical line without touching a wall, then exit under control. | Freestanding inverted hold with no wall contact. |
+| BW073 | Clap push-up | High plank, hands under shoulders. | Lower into push-up, explosively press so hands leave floor and clap, land softly and absorb. | Airborne hand clap between push-up phases. |
+| BW074 | Archer push-up | High plank with wide hands. | Shift chest toward one hand, bending that elbow while opposite arm extends; alternate sides through full controlled archer reps. | Full archer push-up with pronounced lateral shift. |
+| BW075 | One-arm push-up progression | Set a wide-foot plank with the working hand on the floor and the assisting hand on a low stable support beside it. | Lower the chest and press back up, using light assistance from the elevated hand; switch sides. | One primary arm works while the other hand visibly assists on a raised support. |
+| BW076 | One-arm push-up | Set a wide-foot plank with one hand under the chest and the free hand behind the back. | Lower the chest and press up with the working arm without rotating the trunk; switch sides. | Unassisted one-arm push-up with the free hand behind the back. |
+| BW077 | Planche lean | Start in a straight-arm high plank with hands on the floor. | Lean the shoulders forward beyond the wrists while the toes stay grounded, then return. | Straight arms and grounded toes during the forward lean. |
+| BW078 | Tuck planche progression | Place hands on the floor, lean shoulders forward and tuck both knees toward the chest. | Lift both feet and hold the tucked balance briefly, then lower them. | Unsupported planche balance with both knees tucked. |
+| BW079 | Straddle planche progression | Place hands on the floor, lean shoulders forward and extend both legs apart. | Lift into a horizontal straddle planche, hold briefly, then lower with control. | Horizontal planche with straight legs separated in a wide V. |
+| BW080 | Full planche progression | Place hands on the floor with shoulders forward and both legs straight together. | Lift into a horizontal full planche, hold briefly, then lower with control. | Horizontal straight-body planche with legs together. |
+| BW081 | L-sit floor progression | Sit on the floor with hands beside the hips and both knees bent toward the chest. | Press down through the hands, lift hips and feet into a tucked support, hold, then lower. | Floor-supported tuck with both knees bent, not a straight-leg L-sit. |
+| BW082 | L-sit hold | Sit with legs straight together, hands beside hips. | Press down through hands to lift hips and straight legs; hold. | Full straight-leg L shape, legs together. |
+| BW083 | V-sit progression | Support the body on straight arms with hands beside the hips and legs straight together in front. | Raise both straight legs above horizontal toward a V shape, hold briefly, then lower. | Straight legs lifted above horizontal rather than held at L-sit height. |
+| BW084 | Dragon flag progression | Lie on a bench and grip its stable edge beside the head with both hands; bend both knees toward the chest. | Lift the hips into a tucked shoulder-supported lever, lower the tucked body as one unit and return. | Dragon-flag lever with both knees tucked and a visible bench anchor. |
+| BW085 | Dragon flag | Lie on a bench and grip its stable edge beside the head with both hands; extend both legs together. | Raise the straight body onto the upper back, then lower the shoulder-to-ankle line slowly as one lever and return. | Full straight-body dragon flag anchored to a bench. |
+| BW086 | Pistol squat to target | Stand on the left leg in front of a stable chair, with the right leg extended forward. | Lower on the standing leg until the hips lightly touch the chair, then stand; switch sides. | Pistol squat with the free leg forward and a visible chair target. |
+| BW087 | Full pistol squat | Stand on one leg, free leg extended forward. | Lower into deepest controlled single-leg squat, then stand without target contact. | Full-depth pistol squat with free leg forward. |
+| BW088 | Shrimp squat progression | Stand on the left leg beside a stable support, holding it with the left hand; bend the right knee behind. | Lower partway toward the floor with the free leg folded behind, then rise; switch sides. | Supported partial shrimp squat with the free foot unheld. |
+| BW089 | Full shrimp squat | Stand on the left leg and hold the bent right foot behind the body with the right hand. | Lower the rear knee close to the floor, then stand up and switch sides. | Full-depth shrimp squat with the rear foot held. |
+| BW090 | Skater squat | Stand on the left leg with the right knee bent and the right foot lifted behind, without holding the foot. | Hinge slightly forward and lower the trailing right knee toward the floor, then stand and switch sides. | Single-leg squat with the unheld rear foot trailing behind. |
+| BW091 | Jump lunge | Start in split stance. | Jump vertically and switch legs in air; land softly in opposite split stance and repeat. | Alternating airborne leg switch. |
+| BW092 | Tuck jump | Stand with feet hip-width, knees soft. | Dip and jump vertically, pulling both knees toward chest in flight; land softly. | Both knees tuck upward during jump. |
+| BW093 | Broad jump | Stand with feet hip-width, arms back. | Countermove arms and hips, jump forward for distance, land on both feet and stabilize. | Horizontal forward displacement and two-foot landing. |
+| BW094 | Single-leg squat jump | Stand on one leg, free leg lifted. | Dip on working leg, jump upward from one foot and land under control on same leg. | Single-leg takeoff and same-leg landing. |
+| BW095 | Burpee with push-up and jump | Stand with feet hip-width apart. | Squat down, put hands on the floor and jump both feet back; perform a push-up, jump feet forward and jump vertically. | Burpee with a push-up and vertical jump. |
+| BW096 | Burpee broad jump | Stand with room to move forward. | Squat down, place hands on the floor, jump both feet back to plank and forward again, then broad jump forward and land on both feet. | Burpee without a push-up ending in a forward broad jump. |
+| BW097 | Explosive mountain climber | Start in a high plank with one knee drawn forward and the other leg extended. | Jump both feet briefly off the floor to exchange the forward and rear legs, then repeat the airborne switch. | Explosive alternating knee drives with both feet airborne during each switch. |
+| BW098 | Side plank with star | Side plank on one forearm and foot edge, body straight. | Raise top arm and top leg into star shape; hold, lower and repeat. | Side plank plus elevated top arm and leg forming a star. |
+| BW099 | Hollow-to-arch roll | Lie on the back in a hollow hold with arms overhead and legs straight, lifted just off the floor. | Roll sideways onto the front without hands or feet touching down, lift into an arch, then roll back to the hollow position. | A full sideways roll between supine hollow and prone arch shapes. |
+| BW100 | Reverse plank leg lift | Sit with legs straight, hands behind the hips and fingers pointing toward the feet. | Lift the hips into a reverse plank, lift one straight leg, lower it and alternate while keeping the hips raised. | Reverse plank with alternating straight-leg lifts. |
+| BW101 | Single-leg bridge walkout | Lie on the back with one heel on the floor, the other leg lifted and hips raised in a bridge. | Slide the supporting heel away in small increments, then pull it back toward the body while keeping hips lifted; switch sides. | Single-leg bridge with the supporting heel sliding outward and back. |
+| BW102 | Deep-range Cossack squat | Stand in a very wide stance. | Sink deeply toward one bent leg while keeping its heel down; straighten the other leg and lift its toes, then return and switch sides. | Deep fixed-stance Cossack squat with the straight-leg toes lifted. |
+| BW103 | Wall handstand shoulder tap | Kick into a handstand with heels supported by a stable wall and hands on the floor. | Shift weight onto one hand, tap the opposite shoulder with the free hand and replace it; alternate. | Wall-supported inverted shoulder taps. |
+| BW104 | Feet-elevated pike shoulder tap | Place hands on the floor and feet on a stable chair with hips high in a pike. | Shift weight onto one hand, tap the opposite shoulder with the free hand and replace it; alternate. | Feet-elevated pike shoulder taps, with hips bent rather than a vertical handstand. |

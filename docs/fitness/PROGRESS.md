@@ -25,6 +25,8 @@ Use the supplied Fitness Coach reference as the visual source of truth: an athle
 ## Remaining work
 
 - Review the visuals in the `dev/fitness-prototype` Cloudflare Pages preview.
+- The catalogue audit now specifies 104 distinct visual executions; see `EXERCISE_CATALOGUE_AUDIT.md` and `EXERCISE_TECHNIQUE_SPEC.md`. The page uses exercise-specific English and Dutch descriptions. Retired IDs BW025, BW044 and BW053 were replaced with BW107, BW105 and BW106 respectively.
+- Existing generated outputs must still be checked against the final specifications before use; this review did not generate or verify any additional animation files.
 - No changes are made to `main` or Production.
 
 ## Animation generation ledger

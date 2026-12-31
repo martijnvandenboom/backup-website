@@ -25,47 +25,7 @@ $("fitness-selected-list").querySelectorAll("[data-time]").forEach(s=>s.addEvent
 $("fitness-selected-list").querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>{selected.delete(b.dataset.remove);delete durations[b.dataset.remove];distribute();render()}));
 }
 
-const movementCue={
-BW001:"Face a wall with hands at chest height. Bend elbows to bring your chest toward the wall, then press away.",
-BW002:"Place hands on a stable raised surface. Keep your body straight, lower your chest, then press away.",
-BW003:"Keep knees grounded and body aligned from knees to head. Lower your chest with control, then press away.",
-BW010:"Stand with feet about shoulder-width apart. Send hips back, bend knees, then drive through your feet to stand.",
-BW011:"Sit on a stable chair with feet planted. Lean forward and stand; lower slowly to sit.",
-BW013:"Stand near stable support. Step one foot back, bend both knees, then return to standing.",
-BW015:"Lie on your back with knees bent and feet flat. Squeeze glutes and lift hips; lower with control.",
-BW021:"Lie on your back with arms up and knees bent. Brace abdomen; lower the opposite heel gently, then return.",
-BW022:"Start on hands and knees with a neutral spine. Reach opposite arm and leg long; return and switch.",
-BW023:"Support yourself on forearms and knees. Keep shoulders over elbows and brace without sagging.",
-BW028:"Start on hands and knees. Round your spine gently, then extend into a comfortable arch.",
-BW029:"Kneel and sit hips toward heels; reach arms forward. Breathe calmly and relax shoulders.",
-BW031:"Stand tall. Alternate lifting knees while swinging opposite arms.",
-BW032:"Stand with feet hip-width apart. Step sideways and bring the other foot in; alternate.",
-BW036:"Hands just wider than shoulders, body in one line. Lower chest between hands; press back up.",
-BW041:"Start in an inverted V with hips high. Bend elbows to lower head toward floor; press away.",
-BW048:"Stand tall with feet hip-width apart. Step back, lower both knees, then push back to stand.",
-BW049:"Stand tall and step forward. Lower until both knees bend, then push back to start.",
-BW051:"Stand wide and shift hips over one bent leg. Keep the other leg long, then push back to centre.",
-BW057:"Back against wall, feet forward. Slide down until thighs are comfortable; hold position.",
-BW060:"Set forearms on floor with elbows under shoulders. Keep body straight and abdomen braced.",
-BW061:"Lie on one side, elbow under shoulder. Lift hips and keep shoulders, hips and feet aligned.",
-BW065:"Start in a strong high plank. Drive one knee toward chest, then alternate smoothly.",
-BW066:"Stand tall, squat and place hands down. Step feet back one at a time, then step forward and stand.",
-BW067:"Stand with arms by sides. Jump feet apart as arms rise; return together.",
-BW070:"Use a wall-supported handstand only if competent. Keep body stacked and hold with control; use a spotter.",
-BW071:"Only attempt if competent with handstands. Bend elbows carefully, lower head under control, then press up.",
-BW073:"Set up in a strong push-up position. Lower under control, press explosively and land softly.",
-BW076:"Use a wide stable stance and one hand under chest. Keep trunk square; lower and press without twisting.",
-BW082:"Sit tall with hands beside hips. Press hands down, lift hips and legs, and hold.",
-BW086:"Stand on one leg near a stable target. Reach free leg forward and lower toward target; stand smoothly.",
-BW087:"Balance on one leg with free leg extended forward. Bend standing knee and hip, then drive back up.",
-BW091:"Start in a split stance with knees soft. Jump and switch legs in the air; land softly.",
-BW092:"Stand with feet hip-width apart. Dip at hips and knees, jump, tuck knees, and land softly.",
-BW093:"Stand with feet hip-width apart and swing arms back. Drive forward powerfully, land on both feet and absorb impact.",
-BW095:"Squat down and place hands on floor. Step or jump back, perform push-up, return feet and jump.",
-BW098:"Set up in a side plank. Lift top leg and reach top arm upward; keep hips lifted.",
-BW103:"Use wall support in a stable handstand only if trained. Shift weight carefully and tap opposite shoulder; avoid twisting."
-};
-function cueFor(e){if(I.language==="nl"&&I.cue)return I.cue(e);if(movementCue[e.id])return movementCue[e.id];const n=e.name.toLowerCase();if(/planche/.test(n))return "Advanced wrist- and shoulder-loading skill. Begin with a short planche lean, keep elbows locked and shoulders protracted, and stop if wrist or shoulder discomfort occurs. Progress only after building prerequisite strength.";if(/freestanding handstand/.test(n))return "Only practise after mastering a wall-supported handstand. Use a clear space and a spotter where possible. Keep fingers active, shoulders elevated and exit safely; do not practise to fatigue.";if(/one-arm push-up/.test(n))return "Use a wide stance and a stable, non-slipping surface. Keep shoulders and hips facing the floor, brace your trunk and lower only through a range you can control. Regress to an incline or assisted variation if alignment is lost.";if(/dragon flag/.test(n))return "This is a high-demand trunk exercise. Anchor securely, keep your body braced and lower only as far as you can control without arching your lower back. Start with a tuck progression; stop if control is lost.";if(/pistol squat|shrimp squat|single-leg squat jump/.test(n))return "Use a stable support or target while learning the movement. Keep the standing knee tracking with the toes, control the descent and avoid forcing depth. For jump versions, land softly and use a lower-impact progression if needed.";if(/broad jump|burpee broad jump|tuck jump|jump lunge|clap push-up/.test(n))return "Explosive movement: clear the landing area, use a controlled number of repetitions and land softly with knees tracking over toes. Stop when landing quality deteriorates; step or use a lower-impact alternative if needed.";if(/wall-supported handstand|handstand shoulder tap/.test(n))return "Only attempt with suitable shoulder strength and handstand experience. Use a stable wall and clear space, keep shoulders active and avoid twisting. Have a spotter if possible and stop before fatigue affects control.";if(/push-up|push up/.test(n))return "Set hands in the variation shown by the exercise name. Brace your trunk, lower under control, then press away without letting hips sag.";if(/squat/.test(n))return "Keep your feet planted and chest controlled. Bend at hips and knees, track knees in line with toes, then stand with control.";if(/lunge/.test(n))return "Keep your torso tall and take the step specified by the exercise. Bend both knees comfortably, then push through the front foot to return.";if(/plank|planche/.test(n))return "Brace your abdomen and keep shoulders stable. Maintain a strong straight body line and breathe steadily; stop before form breaks.";if(/handstand/.test(n))return "Only practise this skill with suitable prerequisites and a clear safe space. Keep shoulders active, brace your trunk and use wall support or a spotter as appropriate.";if(/bridge/.test(n))return "Brace your abdomen and squeeze glutes. Lift hips without arching the lower back, pause, then lower with control.";if(/calf raise/.test(n))return "Hold stable support if needed. Rise smoothly onto the balls of your feet, pause, then lower slowly.";if(/jump|explosive|burpee/.test(n))return "Use a controlled preparation and land softly with knees tracking over feet. Reduce impact or step through the movement if needed.";if(/crunch|hollow|dragon flag|v-sit|l-sit/.test(n))return "Brace your trunk and move slowly without pulling on your neck. Keep the range controlled and stop if your lower back loses position.";if(/mobility|stretch|cat-cow|child|slide|circle|opener|bend/.test(n))return "Move slowly through a comfortable range, keep breathing naturally and never force the stretch.";if(/march|jack|step|knee/.test(n))return "Move at a steady, comfortable pace with soft knees and relaxed shoulders. Keep breathing and reduce the range if needed.";if(/hinge|dead bug|bird dog|hip/.test(n))return "Keep your trunk steady and move deliberately from the intended joints. Avoid twisting or rushing; return to the start with control.";return "Use a stable starting position, move smoothly through a comfortable range and return under control. Keep breathing and stop if you feel pain."}
+function cueFor(e){const instruction=I.language==="nl"?e.description_nl:e.description;if(e.level!=="professional")return instruction;return instruction+(I.language==="nl"?" Deze vaardigheid vereist voldoende voorbereiding, vrije ruimte en zo nodig een begeleider. Stop bij pijn, duizeligheid of verlies van controle.":" This skill requires appropriate preparation, clear space and a spotter where needed. Stop for pain, dizziness or loss of control.")}
 function cardVisual(e){
  const media=exerciseMedia[e.id];
  const coach='<img class="fitness-card-coach" src="'+coachImage+'" alt="" loading="lazy" decoding="async">';

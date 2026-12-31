@@ -25,8 +25,11 @@ for (const level of ["beginner","advanced","professional"]) {
 const ids=catalogue.exercises.map(e=>e.id);
 assert.equal(new Set(ids).size,ids.length,"exercise IDs must be unique");
 for (const e of catalogue.exercises) {
-  for (const key of ["id","name","level","category","muscles","movement","description"]) {
+  for (const key of ["id","name","level","category","muscles","movement","description","description_nl"]) {
     assert.ok(typeof e[key]==="string"&&e[key].trim(),`${e.id}: missing ${key}`);
+  }
+  for (const key of ["setup","sequence","visual"]) {
+    assert.ok(typeof e.motion?.[key]==="string"&&e.motion[key].trim(),`${e.id}: missing motion.${key}`);
   }
 }
 for (const id of ["fitness-player","fitness-player-image","fitness-player-count","fitness-player-name","fitness-player-instruction","fitness-player-progress","fitness-player-pause","fitness-player-skip","fitness-exit"]) {

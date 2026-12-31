@@ -3,7 +3,7 @@
   "total": 104,
   "notes": [
     "Difficulty labels are editorial starting points, not medical clearance or a guarantee of ability.",
-    "Some movements use a wall or stable household surface but require no dedicated fitness equipment.",
+    "Some movements use a wall, stable chair or stable bench but require no dedicated fitness equipment.",
     "Pulling strength is difficult to train comprehensively with no equipment; prone upper-back movements are not equivalent to pull-ups or rows.",
     "Professional-level skills require staged progressions, appropriate space and, for inversions, suitable supervision."
   ],
@@ -16,7 +16,13 @@
       "muscles": "Chest, shoulders, triceps",
       "movement": "Push",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Face wall, palms at chest height, feet back. Bend elbows to bring chest toward wall; press back. Upright diagonal body line; hands on wall.",
+      "description_nl": "Sta met de handen op borsthoogte tegen een muur en de voeten naar achteren. Buig de ellebogen, breng de borst naar de muur en duw terug; houd het lichaam recht.",
+      "motion": {
+        "setup": "Face wall, palms at chest height, feet back.",
+        "sequence": "Bend elbows to bring chest toward wall; press back.",
+        "visual": "Upright diagonal body line; hands on wall."
+      }
     },
     {
       "id": "BW002",
@@ -26,7 +32,13 @@
       "muscles": "Chest, shoulders, triceps",
       "movement": "Push",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Hands on a stable elevated surface, body straight. Lower chest to edge; press away without sagging. Inclined straight-body plank with hands elevated.",
+      "description_nl": "Plaats de handen op een stevige verhoging en strek het lichaam. Laat de borst naar de rand zakken en duw terug; de handen blijven hoger dan de voeten.",
+      "motion": {
+        "setup": "Hands on a stable elevated surface, body straight.",
+        "sequence": "Lower chest to edge; press away without sagging.",
+        "visual": "Inclined straight-body plank with hands elevated."
+      }
     },
     {
       "id": "BW003",
@@ -36,7 +48,13 @@
       "muscles": "Chest, shoulders, triceps",
       "movement": "Push",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Hands and knees on floor, knees behind hips, body aligned head-to-knees. Bend elbows to lower chest; press up while knees stay grounded. Knee-supported push-up; lower legs remain on floor.",
+      "description_nl": "Plaats handen en knieën op de vloer, met een rechte lijn van hoofd tot knieën. Laat de borst zakken door de ellebogen te buigen en duw terug; de knieën blijven op de vloer.",
+      "motion": {
+        "setup": "Hands and knees on floor, knees behind hips, body aligned head-to-knees.",
+        "sequence": "Bend elbows to lower chest; press up while knees stay grounded.",
+        "visual": "Knee-supported push-up; lower legs remain on floor."
+      }
     },
     {
       "id": "BW004",
@@ -46,7 +64,13 @@
       "muscles": "Serratus, shoulders",
       "movement": "Push",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "High plank on hands and toes, elbows straight. Let chest sink slightly between shoulders, then push floor away by protracting shoulder blades; elbows stay locked. Small scapular glide only; no elbow bend.",
+      "description_nl": "Begin in een hoge plank op handen en tenen. Laat de borst tussen de schouders zakken en duw de vloer weg door de schouderbladen te bewegen; houd de ellebogen gestrekt.",
+      "motion": {
+        "setup": "High plank on hands and toes, elbows straight.",
+        "sequence": "Let chest sink slightly between shoulders, then push floor away by protracting shoulder blades; elbows stay locked.",
+        "visual": "Small scapular glide only; no elbow bend."
+      }
     },
     {
       "id": "BW005",
@@ -56,7 +80,13 @@
       "muscles": "Upper back, rear shoulders",
       "movement": "Pull-support",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight pull-support movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Lie face down, arms bent with elbows out, forming W. Lift hands and elbows slightly, squeeze shoulder blades, lower with control. Bent-elbow W arm shape.",
+      "description_nl": "Ga op de buik liggen met gebogen armen in een W. Til handen en ellebogen een klein stukje op, trek de schouderbladen samen en laat rustig zakken.",
+      "motion": {
+        "setup": "Lie face down, arms bent with elbows out, forming W.",
+        "sequence": "Lift hands and elbows slightly, squeeze shoulder blades, lower with control.",
+        "visual": "Bent-elbow W arm shape."
+      }
     },
     {
       "id": "BW006",
@@ -66,7 +96,13 @@
       "muscles": "Upper back, shoulders",
       "movement": "Pull-support",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight pull-support movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Lie face down, arms extended diagonally overhead in Y. Raise arms into a small controlled lift, then lower. Straight arms form a Y, not W or T.",
+      "description_nl": "Ga op de buik liggen met gestrekte armen schuin boven het hoofd in een Y. Til de armen een klein stukje op en laat ze gecontroleerd zakken.",
+      "motion": {
+        "setup": "Lie face down, arms extended diagonally overhead in Y.",
+        "sequence": "Raise arms into a small controlled lift, then lower.",
+        "visual": "Straight arms form a Y, not W or T."
+      }
     },
     {
       "id": "BW007",
@@ -76,7 +112,13 @@
       "muscles": "Shoulders, upper back",
       "movement": "Mobility",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight mobility movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Face a wall with both forearms against it and elbows bent. Slide both forearms upward along the wall, then lower to the starting position. Wall-facing slide with forearms in contact.",
+      "description_nl": "Sta met beide onderarmen en gebogen ellebogen tegen de muur. Schuif de onderarmen langs de muur omhoog en weer omlaag.",
+      "motion": {
+        "setup": "Face a wall with both forearms against it and elbows bent.",
+        "sequence": "Slide both forearms upward along the wall, then lower to the starting position.",
+        "visual": "Wall-facing slide with forearms in contact."
+      }
     },
     {
       "id": "BW008",
@@ -86,7 +128,13 @@
       "muscles": "Shoulders",
       "movement": "Mobility",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight mobility movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand tall, arms out to sides. Make controlled small-to-large circles forward, then reverse direction. Straight arms trace circular paths.",
+      "description_nl": "Sta rechtop met de armen zijwaarts gestrekt. Maak eerst kleine en dan grotere cirkels met beide armen en draai daarna de andere kant op.",
+      "motion": {
+        "setup": "Stand tall, arms out to sides.",
+        "sequence": "Make controlled small-to-large circles forward, then reverse direction.",
+        "visual": "Straight arms trace circular paths."
+      }
     },
     {
       "id": "BW009",
@@ -96,7 +144,13 @@
       "muscles": "Chest, shoulders",
       "movement": "Mobility",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight mobility movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand tall with hands clasped behind the hips. Gently straighten the arms behind the body to open the chest, pause, then release. Hands joined behind the body; a small chest-opening motion.",
+      "description_nl": "Sta rechtop met de handen achter de heupen in elkaar. Strek de armen voorzichtig naar achteren om de borst te openen, houd even vast en ontspan.",
+      "motion": {
+        "setup": "Stand tall with hands clasped behind the hips.",
+        "sequence": "Gently straighten the arms behind the body to open the chest, pause, then release.",
+        "visual": "Hands joined behind the body; a small chest-opening motion."
+      }
     },
     {
       "id": "BW010",
@@ -106,7 +160,13 @@
       "muscles": "Quadriceps, glutes",
       "movement": "Squat",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight squat movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand feet about shoulder-width, toes slightly out. Send hips back and bend knees to comfortable full squat depth; stand tall. Bilateral squat to a deeper range than shallow squat.",
+      "description_nl": "Sta met de voeten ongeveer op schouderbreedte. Beweeg de heupen naar achteren, buig de knieën tot een comfortabele diepe squat en kom weer staan.",
+      "motion": {
+        "setup": "Stand feet about shoulder-width, toes slightly out.",
+        "sequence": "Send hips back and bend knees to comfortable full squat depth; stand tall.",
+        "visual": "Bilateral squat to a deeper range than shallow squat."
+      }
     },
     {
       "id": "BW011",
@@ -116,7 +176,13 @@
       "muscles": "Quadriceps, glutes",
       "movement": "Squat",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight squat movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Sit near the front of a stable chair with feet planted and hands on the thighs. Lean forward, press lightly on the thighs and stand; reach back and sit down slowly. The body rises from and returns to a chair with hand assistance on the thighs.",
+      "description_nl": "Zit vooraan op een stevige stoel met de voeten plat en de handen op de bovenbenen. Leun voorover, duw licht op de benen en sta op; zak gecontroleerd terug op de stoel.",
+      "motion": {
+        "setup": "Sit near the front of a stable chair with feet planted and hands on the thighs.",
+        "sequence": "Lean forward, press lightly on the thighs and stand; reach back and sit down slowly.",
+        "visual": "The body rises from and returns to a chair with hand assistance on the thighs."
+      }
     },
     {
       "id": "BW012",
@@ -126,7 +192,13 @@
       "muscles": "Quadriceps, glutes",
       "movement": "Squat",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight squat movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand with feet about shoulder-width. Bend hips and knees only through a deliberately shallow range, then stand. Short squat depth is the defining visible feature.",
+      "description_nl": "Sta met de voeten ongeveer op schouderbreedte. Buig heupen en knieën slechts een klein stukje en kom weer staan; de ondiepe beweging is bewust beperkt.",
+      "motion": {
+        "setup": "Stand with feet about shoulder-width.",
+        "sequence": "Bend hips and knees only through a deliberately shallow range, then stand.",
+        "visual": "Short squat depth is the defining visible feature."
+      }
     },
     {
       "id": "BW013",
@@ -136,7 +208,13 @@
       "muscles": "Quadriceps, glutes",
       "movement": "Lunge",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight lunge movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand beside a stable chair with the left hand resting on its back. Step the right foot back, bend both knees, then return to standing; repeat on the other side with support. A backward step with one hand visibly on a chair.",
+      "description_nl": "Sta naast een stevige stoel met de linkerhand op de rugleuning. Stap met de rechtervoet naar achteren, buig beide knieën en kom terug; wissel daarna van kant met steun.",
+      "motion": {
+        "setup": "Stand beside a stable chair with the left hand resting on its back.",
+        "sequence": "Step the right foot back, bend both knees, then return to standing; repeat on the other side with support.",
+        "visual": "A backward step with one hand visibly on a chair."
+      }
     },
     {
       "id": "BW014",
@@ -146,7 +224,13 @@
       "muscles": "Quadriceps, glutes",
       "movement": "Lunge",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight lunge movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand in a fixed split stance, feet remain planted. Lower rear knee toward floor, then rise without changing foot positions. Static split stance; no step between repetitions.",
+      "description_nl": "Zet één voet voor en één voet achter en houd beide voeten op hun plaats. Laat de achterste knie naar de vloer zakken en kom weer omhoog zonder te stappen.",
+      "motion": {
+        "setup": "Stand in a fixed split stance, feet remain planted.",
+        "sequence": "Lower rear knee toward floor, then rise without changing foot positions.",
+        "visual": "Static split stance; no step between repetitions."
+      }
     },
     {
       "id": "BW015",
@@ -156,7 +240,13 @@
       "muscles": "Glutes, hamstrings",
       "movement": "Hip",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight hip movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Lie on back, knees bent, feet flat hip-width. Drive through feet to lift hips; lower to floor. Two-foot dynamic hip bridge.",
+      "description_nl": "Lig op de rug met gebogen knieën en beide voeten plat. Duw door de voeten, til de heupen op en laat ze gecontroleerd zakken.",
+      "motion": {
+        "setup": "Lie on back, knees bent, feet flat hip-width.",
+        "sequence": "Drive through feet to lift hips; lower to floor.",
+        "visual": "Two-foot dynamic hip bridge."
+      }
     },
     {
       "id": "BW016",
@@ -166,7 +256,13 @@
       "muscles": "Glutes, hamstrings",
       "movement": "Isometric",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight isometric movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Lie on back, knees bent, feet flat. Lift hips and hold a straight shoulder-hip-knee line without repeated lifting. Static top bridge position.",
+      "description_nl": "Lig op de rug met gebogen knieën en beide voeten plat. Til de heupen op en houd de rechte lijn van schouders naar knieën vast zonder herhaaldelijk te zakken.",
+      "motion": {
+        "setup": "Lie on back, knees bent, feet flat.",
+        "sequence": "Lift hips and hold a straight shoulder-hip-knee line without repeated lifting.",
+        "visual": "Static top bridge position."
+      }
     },
     {
       "id": "BW017",
@@ -176,7 +272,13 @@
       "muscles": "Calves",
       "movement": "Calf",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight calf movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand upright, feet parallel. Rise onto both forefeet, pause, lower heels. Bilateral standing heel raise.",
+      "description_nl": "Sta rechtop op beide voeten. Kom op beide voorvoeten omhoog, pauzeer en laat de hielen rustig zakken.",
+      "motion": {
+        "setup": "Stand upright, feet parallel.",
+        "sequence": "Rise onto both forefeet, pause, lower heels.",
+        "visual": "Bilateral standing heel raise."
+      }
     },
     {
       "id": "BW018",
@@ -186,7 +288,13 @@
       "muscles": "Calves",
       "movement": "Calf",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight calf movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Sit upright, knees bent, feet flat. Raise heels while forefeet stay grounded; lower heels. Seated calf raise with knees bent.",
+      "description_nl": "Zit rechtop met gebogen knieën en de voeten plat. Til beide hielen op terwijl de voorvoeten op de vloer blijven en laat de hielen zakken.",
+      "motion": {
+        "setup": "Sit upright, knees bent, feet flat.",
+        "sequence": "Raise heels while forefeet stay grounded; lower heels.",
+        "visual": "Seated calf raise with knees bent."
+      }
     },
     {
       "id": "BW019",
@@ -196,7 +304,13 @@
       "muscles": "Hip abductors, glute medius",
       "movement": "Hip",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight hip movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand upright with one hand on a stable chair and both feet forward. Lift the outside leg sideways with the knee straight, lower it, then turn around and switch legs. A straight leg moves sideways while the trunk stays upright.",
+      "description_nl": "Sta rechtop met één hand op een stevige stoel. Til het buitenste been gestrekt zijwaarts zonder de romp te kantelen, laat zakken en wissel van kant.",
+      "motion": {
+        "setup": "Stand upright with one hand on a stable chair and both feet forward.",
+        "sequence": "Lift the outside leg sideways with the knee straight, lower it, then turn around and switch legs.",
+        "visual": "A straight leg moves sideways while the trunk stays upright."
+      }
     },
     {
       "id": "BW020",
@@ -206,7 +320,13 @@
       "muscles": "Glutes, hamstrings",
       "movement": "Hip",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight hip movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand tall holding support, torso steady. Move one leg backward from hip without arching lower back; return. Leg travels backward, not sideways.",
+      "description_nl": "Sta rechtop met steun aan een stevige stoel. Beweeg één been vanuit de heup naar achteren zonder de onderrug hol te trekken, breng terug en wissel van been.",
+      "motion": {
+        "setup": "Stand tall holding support, torso steady.",
+        "sequence": "Move one leg backward from hip without arching lower back; return.",
+        "visual": "Leg travels backward, not sideways."
+      }
     },
     {
       "id": "BW021",
@@ -216,7 +336,13 @@
       "muscles": "Deep abdominals",
       "movement": "Core",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Lie on back, hips and knees raised, arms upward. Brace trunk; lower one heel to tap floor and return, alternate sides. Supine tabletop dead-bug heel tap.",
+      "description_nl": "Lig op de rug met opgetilde knieën en de armen omhoog. Houd de romp stil, tik met één hiel de vloer aan en breng het been terug; wissel van kant.",
+      "motion": {
+        "setup": "Lie on back, hips and knees raised, arms upward.",
+        "sequence": "Brace trunk; lower one heel to tap floor and return, alternate sides.",
+        "visual": "Supine tabletop dead-bug heel tap."
+      }
     },
     {
       "id": "BW022",
@@ -226,7 +352,13 @@
       "muscles": "Core, back, glutes",
       "movement": "Core",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Start on hands and knees, spine neutral. Reach opposite arm and leg long; return and alternate sides. Quadruped contralateral arm-leg extension.",
+      "description_nl": "Begin op handen en knieën met een neutrale rug. Strek een arm en het tegenovergestelde been uit, breng ze terug en wissel.",
+      "motion": {
+        "setup": "Start on hands and knees, spine neutral.",
+        "sequence": "Reach opposite arm and leg long; return and alternate sides.",
+        "visual": "Quadruped contralateral arm-leg extension."
+      }
     },
     {
       "id": "BW023",
@@ -236,7 +368,13 @@
       "muscles": "Abdominals, shoulders",
       "movement": "Core",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Place forearms and knees on the floor, elbows under shoulders and hips aligned with the torso. Brace the abdomen and hold the line from head to knees while breathing. Static forearm plank supported by the knees.",
+      "description_nl": "Steun op de onderarmen en knieën, met de ellebogen onder de schouders. Span de buik aan en houd de lijn van hoofd tot knieën vast terwijl je ademt.",
+      "motion": {
+        "setup": "Place forearms and knees on the floor, elbows under shoulders and hips aligned with the torso.",
+        "sequence": "Brace the abdomen and hold the line from head to knees while breathing.",
+        "visual": "Static forearm plank supported by the knees."
+      }
     },
     {
       "id": "BW024",
@@ -246,17 +384,29 @@
       "muscles": "Abdominals, shoulders",
       "movement": "Core",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Face a wall, place both forearms on it and step feet back. Brace the abdomen and hold a straight inclined line from head to heels while breathing. Static inclined forearm plank against a wall.",
+      "description_nl": "Sta tegenover een muur met beide onderarmen ertegen en de voeten naar achteren. Span de buik aan en houd een rechte schuine lijn van hoofd tot hielen vast.",
+      "motion": {
+        "setup": "Face a wall, place both forearms on it and step feet back.",
+        "sequence": "Brace the abdomen and hold a straight inclined line from head to heels while breathing.",
+        "visual": "Static inclined forearm plank against a wall."
+      }
     },
     {
-      "id": "BW025",
+      "id": "BW107",
       "level": "beginner",
-      "name": "Supine abdominal brace",
+      "name": "Supine pelvic tilt",
       "category": "Core",
       "muscles": "Deep abdominals",
       "movement": "Core",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Lie on the back with knees bent and feet flat. Slowly tilt the pelvis to bring the lower back toward the floor, then release to neutral. A small pelvic rocking motion with both feet grounded.",
+      "description_nl": "Lig op de rug met gebogen knieën en de voeten plat. Kantel het bekken rustig zodat de onderrug naar de vloer beweegt en keer terug naar neutraal; de voeten blijven op de vloer.",
+      "motion": {
+        "setup": "Lie on the back with knees bent and feet flat.",
+        "sequence": "Slowly tilt the pelvis to bring the lower back toward the floor, then release to neutral.",
+        "visual": "A small pelvic rocking motion with both feet grounded."
+      }
     },
     {
       "id": "BW026",
@@ -266,7 +416,13 @@
       "muscles": "Deep abdominals, hips",
       "movement": "Core",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Lie on back, knees bent, feet down, knees together. Allow one knee to open outward while pelvis stays level; return and alternate. Bent knee rotates outward like a controlled hinge.",
+      "description_nl": "Lig op de rug met gebogen knieën en de voeten op de vloer. Laat één knie zijwaarts openvallen zonder het bekken te draaien, breng terug en wissel.",
+      "motion": {
+        "setup": "Lie on back, knees bent, feet down, knees together.",
+        "sequence": "Allow one knee to open outward while pelvis stays level; return and alternate.",
+        "visual": "Bent knee rotates outward like a controlled hinge."
+      }
     },
     {
       "id": "BW027",
@@ -276,7 +432,13 @@
       "muscles": "Deep abdominals",
       "movement": "Core",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Lie on back, knees bent, feet on floor. Slide one heel away to straighten leg, then draw it back; alternate. Heel remains in contact with floor during leg extension.",
+      "description_nl": "Lig op de rug met gebogen knieën en de voeten op de vloer. Schuif één hiel over de vloer van je af tot het been gestrekt is, trek terug en wissel.",
+      "motion": {
+        "setup": "Lie on back, knees bent, feet on floor.",
+        "sequence": "Slide one heel away to straighten leg, then draw it back; alternate.",
+        "visual": "Heel remains in contact with floor during leg extension."
+      }
     },
     {
       "id": "BW028",
@@ -286,7 +448,13 @@
       "muscles": "Spine, trunk",
       "movement": "Mobility",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight mobility movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Start on hands and knees, neutral spine. Round back and tuck chin; then gently arch spine and lift chest/head. Alternating spinal flexion and extension.",
+      "description_nl": "Begin op handen en knieën. Maak de rug langzaam bol en kantel het hoofd naar beneden; maak daarna een comfortabele holle rug en til de borst op.",
+      "motion": {
+        "setup": "Start on hands and knees, neutral spine.",
+        "sequence": "Round back and tuck chin; then gently arch spine and lift chest/head.",
+        "visual": "Alternating spinal flexion and extension."
+      }
     },
     {
       "id": "BW029",
@@ -296,7 +464,13 @@
       "muscles": "Hips, back, shoulders",
       "movement": "Mobility",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight mobility movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Kneel, sit hips toward heels, arms reaching forward. Lower chest toward thighs and hold relaxed stretch. Folded kneeling resting pose.",
+      "description_nl": "Kniel en breng de heupen richting de hielen terwijl de armen naar voren reiken. Laat de borst richting de bovenbenen zakken en houd deze rusthouding vast.",
+      "motion": {
+        "setup": "Kneel, sit hips toward heels, arms reaching forward.",
+        "sequence": "Lower chest toward thighs and hold relaxed stretch.",
+        "visual": "Folded kneeling resting pose."
+      }
     },
     {
       "id": "BW030",
@@ -306,7 +480,13 @@
       "muscles": "Hips, lower back",
       "movement": "Mobility",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight mobility movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Lie on the back with both knees bent and feet on the floor. Pull one knee gently toward the chest with both hands, release it and switch sides. Supine alternating single-knee hug.",
+      "description_nl": "Lig op de rug met gebogen knieën en de voeten op de vloer. Trek één knie met beide handen rustig naar de borst, laat los en wissel.",
+      "motion": {
+        "setup": "Lie on the back with both knees bent and feet on the floor.",
+        "sequence": "Pull one knee gently toward the chest with both hands, release it and switch sides.",
+        "visual": "Supine alternating single-knee hug."
+      }
     },
     {
       "id": "BW031",
@@ -316,7 +496,13 @@
       "muscles": "Cardiovascular, hip flexors",
       "movement": "Cardio",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight cardio movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand tall, feet hip-width. Lift one knee then the other in alternating controlled steps. Marching in place; no lateral travel or jump.",
+      "description_nl": "Sta rechtop en til afwisselend de ene en de andere knie op. Marcheer op de plaats zonder te springen.",
+      "motion": {
+        "setup": "Stand tall, feet hip-width.",
+        "sequence": "Lift one knee then the other in alternating controlled steps.",
+        "visual": "Marching in place; no lateral travel or jump."
+      }
     },
     {
       "id": "BW032",
@@ -326,7 +512,13 @@
       "muscles": "Cardiovascular, legs",
       "movement": "Cardio",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight cardio movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand with feet together, knees soft. Step sideways and bring trailing foot in; repeat in the opposite direction. Side-to-side step-touch, no jump.",
+      "description_nl": "Sta rechtop. Stap zijwaarts, sluit de andere voet aan en herhaal naar de andere kant zonder te springen.",
+      "motion": {
+        "setup": "Stand with feet together, knees soft.",
+        "sequence": "Step sideways and bring trailing foot in; repeat in the opposite direction.",
+        "visual": "Side-to-side step-touch, no jump."
+      }
     },
     {
       "id": "BW033",
@@ -336,7 +528,13 @@
       "muscles": "Cardiovascular, legs",
       "movement": "Cardio",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight cardio movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand upright, arms by sides. Step one foot out while arms sweep overhead; step in and lower arms; alternate lead side. Low-impact jack with one foot grounded at all times.",
+      "description_nl": "Sta met de armen langs het lichaam. Stap één voet zijwaarts terwijl beide armen omhoog zwaaien, stap terug en laat de armen zakken; wissel van voet.",
+      "motion": {
+        "setup": "Stand upright, arms by sides.",
+        "sequence": "Step one foot out while arms sweep overhead; step in and lower arms; alternate lead side.",
+        "visual": "Low-impact jack with one foot grounded at all times."
+      }
     },
     {
       "id": "BW034",
@@ -346,7 +544,13 @@
       "muscles": "Cardiovascular, legs",
       "movement": "Cardio",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight cardio movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand tall, feet hip-width. Reach one heel forward to tap floor, return; alternate legs with small arm swing. Alternating forward heel taps, not knee lift.",
+      "description_nl": "Sta rechtop. Tik afwisselend met een hiel voor het lichaam op de vloer en breng de voet terug; zwaai de armen licht mee.",
+      "motion": {
+        "setup": "Stand tall, feet hip-width.",
+        "sequence": "Reach one heel forward to tap floor, return; alternate legs with small arm swing.",
+        "visual": "Alternating forward heel taps, not knee lift."
+      }
     },
     {
       "id": "BW035",
@@ -356,7 +560,13 @@
       "muscles": "Trunk, side body",
       "movement": "Mobility",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight mobility movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand tall, feet grounded, one arm overhead. Bend torso gently sideways away from raised arm; return and switch. Side-bending trunk arc; hips stay mostly level.",
+      "description_nl": "Sta met beide voeten op de vloer en één arm boven het hoofd. Buig de romp opzij, kom terug en wissel van arm en richting.",
+      "motion": {
+        "setup": "Stand tall, feet grounded, one arm overhead.",
+        "sequence": "Bend torso gently sideways away from raised arm; return and switch.",
+        "visual": "Side-bending trunk arc; hips stay mostly level."
+      }
     },
     {
       "id": "BW036",
@@ -366,7 +576,13 @@
       "muscles": "Chest, shoulders, triceps",
       "movement": "Push",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "High plank, hands under shoulders, body straight. Lower chest between hands; press to full arm extension. Standard full-body push-up.",
+      "description_nl": "Begin in een hoge plank met de handen onder de schouders en het lichaam recht. Laat de borst tussen de handen zakken en duw terug omhoog.",
+      "motion": {
+        "setup": "High plank, hands under shoulders, body straight.",
+        "sequence": "Lower chest between hands; press to full arm extension.",
+        "visual": "Standard full-body push-up."
+      }
     },
     {
       "id": "BW037",
@@ -376,7 +592,13 @@
       "muscles": "Chest, shoulders",
       "movement": "Push",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "High plank with hands wider than shoulder width. Lower chest between hands and press up. Wide hand placement visibly broadens base.",
+      "description_nl": "Begin in een hoge plank met de handen duidelijk breder dan de schouders. Laat de borst tussen de handen zakken en duw terug omhoog.",
+      "motion": {
+        "setup": "High plank with hands wider than shoulder width.",
+        "sequence": "Lower chest between hands and press up.",
+        "visual": "Wide hand placement visibly broadens base."
+      }
     },
     {
       "id": "BW038",
@@ -386,7 +608,13 @@
       "muscles": "Triceps, chest",
       "movement": "Push",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Start in a high plank with hands narrower than shoulder width but separated, fingers pointing forward. Lower the chest with elbows close to the body, then press up. Parallel hands stay apart, unlike the touching fingers of the diamond push-up.",
+      "description_nl": "Begin in een hoge plank met de handen smaller dan schouderbreedte maar los van elkaar en de vingers naar voren. Laat de borst zakken met de ellebogen dicht langs het lichaam en duw terug.",
+      "motion": {
+        "setup": "Start in a high plank with hands narrower than shoulder width but separated, fingers pointing forward.",
+        "sequence": "Lower the chest with elbows close to the body, then press up.",
+        "visual": "Parallel hands stay apart, unlike the touching fingers of the diamond push-up."
+      }
     },
     {
       "id": "BW039",
@@ -396,7 +624,13 @@
       "muscles": "Triceps, chest",
       "movement": "Push",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "High plank with hands close, thumbs and index fingers forming diamond. Lower chest toward hand diamond; press up. Diamond-shaped hand position.",
+      "description_nl": "Begin in een hoge plank met duimen en wijsvingers samen in een diamant. Laat de borst naar de handen zakken en duw terug.",
+      "motion": {
+        "setup": "High plank with hands close, thumbs and index fingers forming diamond.",
+        "sequence": "Lower chest toward hand diamond; press up.",
+        "visual": "Diamond-shaped hand position."
+      }
     },
     {
       "id": "BW040",
@@ -406,7 +640,13 @@
       "muscles": "Chest, shoulders, triceps",
       "movement": "Push",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "High plank with feet elevated on stable platform, hands on floor. Lower chest and press up while body remains straight. Decline angle with feet higher than hands.",
+      "description_nl": "Plaats de voeten op een stevige verhoging en de handen op de vloer. Houd het lichaam recht, laat de borst zakken en duw terug omhoog.",
+      "motion": {
+        "setup": "High plank with feet elevated on stable platform, hands on floor.",
+        "sequence": "Lower chest and press up while body remains straight.",
+        "visual": "Decline angle with feet higher than hands."
+      }
     },
     {
       "id": "BW041",
@@ -416,7 +656,13 @@
       "muscles": "Shoulders, triceps",
       "movement": "Push",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Hands on floor, hips high in inverted-V/pike position. Bend elbows to lower head toward floor between hands; press away. Inverted-V body shape; head moves toward floor.",
+      "description_nl": "Plaats handen en voeten op de vloer en breng de heupen hoog in een omgekeerde V. Buig de ellebogen, laat het hoofd naar de vloer zakken en duw terug.",
+      "motion": {
+        "setup": "Hands on floor, hips high in inverted-V/pike position.",
+        "sequence": "Bend elbows to lower head toward floor between hands; press away.",
+        "visual": "Inverted-V body shape; head moves toward floor."
+      }
     },
     {
       "id": "BW042",
@@ -426,7 +672,13 @@
       "muscles": "Chest, triceps",
       "movement": "Push",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Kneel in a wide-hand push-up position with the body aligned from head to knees. Shift the chest toward one hand and bend that elbow while the other arm stays straighter; press back and switch sides. Knee-supported archer push-up with a visible lateral shift.",
+      "description_nl": "Steun op de knieën met de handen breed op de vloer. Verplaats de borst naar één hand en buig die elleboog terwijl de andere arm langer blijft; duw terug en wissel.",
+      "motion": {
+        "setup": "Kneel in a wide-hand push-up position with the body aligned from head to knees.",
+        "sequence": "Shift the chest toward one hand and bend that elbow while the other arm stays straighter; press back and switch sides.",
+        "visual": "Knee-supported archer push-up with a visible lateral shift."
+      }
     },
     {
       "id": "BW043",
@@ -436,17 +688,29 @@
       "muscles": "Chest, shoulders, wrists",
       "movement": "Push",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Start in a high plank with hands beside the lower ribs and shoulders forward of the wrists. Lower by bending the elbows, then press up while keeping the shoulders forward and body straight. Push-up with a pronounced forward shoulder lean.",
+      "description_nl": "Begin in een hoge plank met de handen bij de onderste ribben en de schouders vóór de polsen. Buig de ellebogen en duw weer omhoog terwijl het lichaam recht blijft.",
+      "motion": {
+        "setup": "Start in a high plank with hands beside the lower ribs and shoulders forward of the wrists.",
+        "sequence": "Lower by bending the elbows, then press up while keeping the shoulders forward and body straight.",
+        "visual": "Push-up with a pronounced forward shoulder lean."
+      }
     },
     {
-      "id": "BW044",
+      "id": "BW105",
       "level": "advanced",
-      "name": "Prone swimmer",
+      "name": "Prone alternating swimmer",
       "category": "Upper back",
-      "muscles": "Back, rear shoulders",
+      "muscles": "Upper back, glutes",
       "movement": "Pull-support",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight pull-support movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Lie face down with arms reaching overhead and legs straight. Lift the left arm and right leg slightly, lower them, then lift the right arm and left leg; alternate. Alternating opposite arm and leg lifts while lying prone.",
+      "description_nl": "Lig op de buik met de armen boven het hoofd en de benen gestrekt. Til de linkerarm en het rechterbeen iets op, laat zakken en til daarna de rechterarm en het linkerbeen op.",
+      "motion": {
+        "setup": "Lie face down with arms reaching overhead and legs straight.",
+        "sequence": "Lift the left arm and right leg slightly, lower them, then lift the right arm and left leg; alternate.",
+        "visual": "Alternating opposite arm and leg lifts while lying prone."
+      }
     },
     {
       "id": "BW045",
@@ -456,7 +720,13 @@
       "muscles": "Back, rear shoulders",
       "movement": "Pull-support",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight pull-support movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Lie face down, arms near hips, palms down. Sweep straight arms out to sides and overhead, then reverse to hips. Reverse snow-angel arc close to floor.",
+      "description_nl": "Lig op de buik met de gestrekte armen naast de heupen. Zwaai beide armen via de zijkant boven het hoofd en keer dezelfde boog terug naar de heupen.",
+      "motion": {
+        "setup": "Lie face down, arms near hips, palms down.",
+        "sequence": "Sweep straight arms out to sides and overhead, then reverse to hips.",
+        "visual": "Reverse snow-angel arc close to floor."
+      }
     },
     {
       "id": "BW046",
@@ -466,7 +736,13 @@
       "muscles": "Upper back, rear shoulders",
       "movement": "Pull-support",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight pull-support movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Lie face down, arms extended sideways at shoulder height. Lift arms slightly, squeeze shoulder blades, lower. Straight-arm T shape.",
+      "description_nl": "Lig op de buik met de armen zijwaarts gestrekt in een T. Til de armen een klein stukje op, trek de schouderbladen samen en laat rustig zakken.",
+      "motion": {
+        "setup": "Lie face down, arms extended sideways at shoulder height.",
+        "sequence": "Lift arms slightly, squeeze shoulder blades, lower.",
+        "visual": "Straight-arm T shape."
+      }
     },
     {
       "id": "BW047",
@@ -476,7 +752,13 @@
       "muscles": "Shoulders, chest, triceps",
       "movement": "Push",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Start with hands and feet grounded and hips high in an inverted V. Bend the elbows and sweep the chest forward close to the floor, then straighten the arms and lift the chest; push the hips back to the starting position. Forward diving arc followed by a straight-arm return to hips-high position.",
+      "description_nl": "Begin op handen en voeten met de heupen hoog. Buig de ellebogen en duik met de borst laag naar voren; strek de armen en til de borst op, duw daarna de heupen terug omhoog.",
+      "motion": {
+        "setup": "Start with hands and feet grounded and hips high in an inverted V.",
+        "sequence": "Bend the elbows and sweep the chest forward close to the floor, then straighten the arms and lift the chest; push the hips back to the starting position.",
+        "visual": "Forward diving arc followed by a straight-arm return to hips-high position."
+      }
     },
     {
       "id": "BW048",
@@ -486,7 +768,13 @@
       "muscles": "Quadriceps, glutes",
       "movement": "Lunge",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight lunge movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand tall, feet hip-width. Step one foot backward, lower both knees, push through front foot to return. Unassisted reverse lunge; hands free.",
+      "description_nl": "Sta rechtop. Stap één voet naar achteren, buig beide knieën en duw via de voorste voet terug naar stand; wissel van been.",
+      "motion": {
+        "setup": "Stand tall, feet hip-width.",
+        "sequence": "Step one foot backward, lower both knees, push through front foot to return.",
+        "visual": "Unassisted reverse lunge; hands free."
+      }
     },
     {
       "id": "BW049",
@@ -496,7 +784,13 @@
       "muscles": "Quadriceps, glutes",
       "movement": "Lunge",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight lunge movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand tall, feet hip-width. Step one foot forward, lower hips between legs, push back to start. Forward step and return; not alternating travel.",
+      "description_nl": "Sta rechtop. Stap één voet naar voren, zak tussen de benen en duw terug naar de beginpositie; wissel van been.",
+      "motion": {
+        "setup": "Stand tall, feet hip-width.",
+        "sequence": "Step one foot forward, lower hips between legs, push back to start.",
+        "visual": "Forward step and return; not alternating travel."
+      }
     },
     {
       "id": "BW050",
@@ -506,7 +800,13 @@
       "muscles": "Quadriceps, glutes",
       "movement": "Lunge",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight lunge movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand tall with space ahead. Step forward into lunge, bring rear foot through and continue alternating steps. Traveling sequence with each step advancing.",
+      "description_nl": "Sta rechtop met ruimte voor je. Stap naar voren in een uitvalspas, breng de achterste voet voorbij de voorste en loop met afwisselende uitvalspassen verder.",
+      "motion": {
+        "setup": "Stand tall with space ahead.",
+        "sequence": "Step forward into lunge, bring rear foot through and continue alternating steps.",
+        "visual": "Traveling sequence with each step advancing."
+      }
     },
     {
       "id": "BW051",
@@ -516,7 +816,13 @@
       "muscles": "Adductors, glutes, quadriceps",
       "movement": "Lunge",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight lunge movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand with feet together and toes forward. Step one foot sideways, bend that knee and send the hips back while the other leg remains straight; push back to standing and switch sides. A lateral step out and return, unlike the fixed wide Cossack stance.",
+      "description_nl": "Sta met de voeten bij elkaar. Stap zijwaarts, buig de knie van het stapbeen en houd het andere been gestrekt; duw terug naar stand en wissel.",
+      "motion": {
+        "setup": "Stand with feet together and toes forward.",
+        "sequence": "Step one foot sideways, bend that knee and send the hips back while the other leg remains straight; push back to standing and switch sides.",
+        "visual": "A lateral step out and return, unlike the fixed wide Cossack stance."
+      }
     },
     {
       "id": "BW052",
@@ -526,17 +832,29 @@
       "muscles": "Glutes, quadriceps",
       "movement": "Lunge",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight lunge movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand feet hip-width. Step one foot diagonally behind and across other leg; bend knees, rise and switch. Cross-behind diagonal step.",
+      "description_nl": "Sta rechtop. Stap één voet schuin achter en voorbij het andere been, buig de knieën en kom terug; wissel van kant.",
+      "motion": {
+        "setup": "Stand feet hip-width.",
+        "sequence": "Step one foot diagonally behind and across other leg; bend knees, rise and switch.",
+        "visual": "Cross-behind diagonal step."
+      }
     },
     {
-      "id": "BW053",
+      "id": "BW106",
       "level": "advanced",
-      "name": "Split squat",
-      "category": "Legs",
-      "muscles": "Quadriceps, glutes",
-      "movement": "Lunge",
+      "name": "Reverse tabletop hold",
+      "category": "Core",
+      "muscles": "Glutes, shoulders, core",
+      "movement": "Isometric",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight lunge movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Sit on the floor with knees bent, feet flat and hands behind the hips. Press through hands and feet to lift the hips until the torso is roughly horizontal; hold, then lower. Static tabletop hold on both hands and both feet with knees bent.",
+      "description_nl": "Zit op de vloer met gebogen knieën, de voeten plat en de handen achter de heupen. Duw op handen en voeten, til de heupen tot de romp ongeveer horizontaal is, houd vast en zak.",
+      "motion": {
+        "setup": "Sit on the floor with knees bent, feet flat and hands behind the hips.",
+        "sequence": "Press through hands and feet to lift the hips until the torso is roughly horizontal; hold, then lower.",
+        "visual": "Static tabletop hold on both hands and both feet with knees bent."
+      }
     },
     {
       "id": "BW054",
@@ -546,7 +864,13 @@
       "muscles": "Glutes, hamstrings",
       "movement": "Hip",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight hip movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Lie on back, one foot planted, other leg raised. Lift hips using planted leg; lower under control; switch sides. Single-leg bridge with one leg held off floor.",
+      "description_nl": "Lig op de rug met één voet plat en het andere been opgetild. Til de heupen op met het steunbeen, laat rustig zakken en wissel van kant.",
+      "motion": {
+        "setup": "Lie on back, one foot planted, other leg raised.",
+        "sequence": "Lift hips using planted leg; lower under control; switch sides.",
+        "visual": "Single-leg bridge with one leg held off floor."
+      }
     },
     {
       "id": "BW055",
@@ -556,7 +880,13 @@
       "muscles": "Calves",
       "movement": "Calf",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight calf movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand on one foot, other foot lifted. Rise onto standing forefoot and lower heel; maintain balance. Single-leg standing heel raise.",
+      "description_nl": "Sta op één voet met de andere voet opgetild. Kom omhoog op de voorvoet van het steunbeen, laat de hiel zakken en wissel van been.",
+      "motion": {
+        "setup": "Stand on one foot, other foot lifted.",
+        "sequence": "Rise onto standing forefoot and lower heel; maintain balance.",
+        "visual": "Single-leg standing heel raise."
+      }
     },
     {
       "id": "BW056",
@@ -566,7 +896,13 @@
       "muscles": "Hamstrings, glutes",
       "movement": "Hinge",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight hinge movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand on one leg, soft knee, other leg reaches back. Hinge hips, lower torso as rear leg rises; return upright. Single-leg Romanian hinge with long rear-leg counterbalance.",
+      "description_nl": "Sta op één been met een licht gebogen knie. Kantel vanuit de heup voorover terwijl het andere been achteruit omhoog gaat; kom terug en wissel.",
+      "motion": {
+        "setup": "Stand on one leg, soft knee, other leg reaches back.",
+        "sequence": "Hinge hips, lower torso as rear leg rises; return upright.",
+        "visual": "Single-leg Romanian hinge with long rear-leg counterbalance."
+      }
     },
     {
       "id": "BW057",
@@ -576,7 +912,13 @@
       "muscles": "Quadriceps, glutes",
       "movement": "Isometric",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight isometric movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand with back against wall, feet forward. Slide down until knees bent, hold seated-chair position; slide up. Static wall-supported seated hold.",
+      "description_nl": "Sta met de rug tegen een muur en de voeten naar voren. Zak tot een comfortabele zithouding, houd vast en schuif weer omhoog.",
+      "motion": {
+        "setup": "Stand with back against wall, feet forward.",
+        "sequence": "Slide down until knees bent, hold seated-chair position; slide up.",
+        "visual": "Static wall-supported seated hold."
+      }
     },
     {
       "id": "BW058",
@@ -586,7 +928,13 @@
       "muscles": "Quadriceps, glutes",
       "movement": "Squat",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight squat movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand in squat stance and lower to partial squat. Perform small repeated up-down pulses within the partial range. Short-range repeated pulses, not full squat repetitions.",
+      "description_nl": "Zak in een gedeeltelijke squat. Beweeg herhaaldelijk kleine stukjes omhoog en omlaag zonder helemaal rechtop te komen.",
+      "motion": {
+        "setup": "Stand in squat stance and lower to partial squat.",
+        "sequence": "Perform small repeated up-down pulses within the partial range.",
+        "visual": "Short-range repeated pulses, not full squat repetitions."
+      }
     },
     {
       "id": "BW059",
@@ -596,7 +944,13 @@
       "muscles": "Adductors, glutes, quadriceps",
       "movement": "Squat",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight squat movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand in a wide stance with both heels planted and toes angled slightly outward. Shift into a moderate-depth squat over one bent leg while keeping the other leg straight and its foot flat; return to centre and alternate. Fixed wide stance, moderate depth and both feet flat.",
+      "description_nl": "Sta breed met beide hielen op de vloer en de tenen iets naar buiten. Zak matig diep naar één gebogen been terwijl het andere gestrekt en de voet plat blijft; kom terug en wissel.",
+      "motion": {
+        "setup": "Stand in a wide stance with both heels planted and toes angled slightly outward.",
+        "sequence": "Shift into a moderate-depth squat over one bent leg while keeping the other leg straight and its foot flat; return to centre and alternate.",
+        "visual": "Fixed wide stance, moderate depth and both feet flat."
+      }
     },
     {
       "id": "BW060",
@@ -606,7 +960,13 @@
       "muscles": "Abdominals, shoulders",
       "movement": "Core",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Forearms and toes on floor, elbows under shoulders. Hold straight line from head through heels with abdomen braced. Forearm floor plank.",
+      "description_nl": "Steun op de onderarmen en tenen met de ellebogen onder de schouders. Houd het lichaam recht en de buik aangespannen terwijl je ademt.",
+      "motion": {
+        "setup": "Forearms and toes on floor, elbows under shoulders.",
+        "sequence": "Hold straight line from head through heels with abdomen braced.",
+        "visual": "Forearm floor plank."
+      }
     },
     {
       "id": "BW061",
@@ -616,7 +976,13 @@
       "muscles": "Obliques, shoulders",
       "movement": "Core",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Lie on side, forearm under shoulder, legs extended and stacked. Lift hips to form straight side line; hold, then lower. Side-facing straight-body support on one forearm and foot edges.",
+      "description_nl": "Steun zijwaarts op één onderarm en de zijkanten van de gestapelde voeten. Til de heupen op, houd het lichaam recht en laat weer zakken; wissel van kant.",
+      "motion": {
+        "setup": "Lie on side, forearm under shoulder, legs extended and stacked.",
+        "sequence": "Lift hips to form straight side line; hold, then lower.",
+        "visual": "Side-facing straight-body support on one forearm and foot edges."
+      }
     },
     {
       "id": "BW062",
@@ -626,7 +992,13 @@
       "muscles": "Abdominals",
       "movement": "Core",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Lie on back, hips and knees bent toward tabletop. Curl pelvis and tailbone off floor toward ribs; lower slowly. Pelvic curl with knees drawing inward; no bicycle pedaling.",
+      "description_nl": "Lig op de rug met de heupen en knieën gebogen en opgetild. Krul het bekken en stuitje van de vloer naar de ribben en laat langzaam zakken.",
+      "motion": {
+        "setup": "Lie on back, hips and knees bent toward tabletop.",
+        "sequence": "Curl pelvis and tailbone off floor toward ribs; lower slowly.",
+        "visual": "Pelvic curl with knees drawing inward; no bicycle pedaling."
+      }
     },
     {
       "id": "BW063",
@@ -636,7 +1008,13 @@
       "muscles": "Abdominals, obliques",
       "movement": "Core",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Lie on back, shoulders curled up, hands lightly behind head. Rotate torso to bring one shoulder toward opposite bent knee as other leg extends; alternate. Alternating cross-body bicycle action.",
+      "description_nl": "Lig op de rug met de schouders iets opgetild en de handen losjes achter het hoofd. Draai één schouder naar de tegenovergestelde knie terwijl het andere been strekt; wissel.",
+      "motion": {
+        "setup": "Lie on back, shoulders curled up, hands lightly behind head.",
+        "sequence": "Rotate torso to bring one shoulder toward opposite bent knee as other leg extends; alternate.",
+        "visual": "Alternating cross-body bicycle action."
+      }
     },
     {
       "id": "BW064",
@@ -646,7 +1024,13 @@
       "muscles": "Abdominals",
       "movement": "Core",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Lie on back, arms overhead, legs extended; brace core. Lift shoulders and legs into a compact hollow-body shape and hold lower back controlled against floor. Static curved hollow hold.",
+      "description_nl": "Lig op de rug met gestrekte armen boven het hoofd en de benen gestrekt. Til schouders en benen op en houd de holle romphouding vast met de onderrug gecontroleerd op de vloer.",
+      "motion": {
+        "setup": "Lie on back, arms overhead, legs extended; brace core.",
+        "sequence": "Lift shoulders and legs into a compact hollow-body shape and hold lower back controlled against floor.",
+        "visual": "Static curved hollow hold."
+      }
     },
     {
       "id": "BW065",
@@ -656,7 +1040,13 @@
       "muscles": "Core, shoulders, hip flexors",
       "movement": "Cardio",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight cardio movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Start in a high plank with hands below shoulders and both toes on the floor. Slowly draw one knee toward the chest, return that foot to the floor, then repeat with the other leg. Controlled alternating knee drives without an airborne foot switch.",
+      "description_nl": "Begin in een hoge plank met de handen onder de schouders. Trek langzaam één knie naar de borst, zet die voet terug en herhaal met het andere been zonder sprongwissel.",
+      "motion": {
+        "setup": "Start in a high plank with hands below shoulders and both toes on the floor.",
+        "sequence": "Slowly draw one knee toward the chest, return that foot to the floor, then repeat with the other leg.",
+        "visual": "Controlled alternating knee drives without an airborne foot switch."
+      }
     },
     {
       "id": "BW066",
@@ -666,7 +1056,13 @@
       "muscles": "Full body, cardiovascular",
       "movement": "Cardio",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight cardio movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand with feet hip-width apart. Squat and place both hands on the floor; step each foot back to plank, step each foot forward and stand. Stepped transitions with no push-up and no jump.",
+      "description_nl": "Sta rechtop. Zak naar de vloer en plaats beide handen neer; stap één voor één terug naar plank, stap één voor één naar voren en kom staan zonder push-up of sprong.",
+      "motion": {
+        "setup": "Stand with feet hip-width apart.",
+        "sequence": "Squat and place both hands on the floor; step each foot back to plank, step each foot forward and stand.",
+        "visual": "Stepped transitions with no push-up and no jump."
+      }
     },
     {
       "id": "BW067",
@@ -676,7 +1072,13 @@
       "muscles": "Cardiovascular, legs",
       "movement": "Cardio",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight cardio movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand feet together, arms by sides. Jump feet apart as arms arc overhead; jump feet together as arms lower. Both feet leave floor during jack.",
+      "description_nl": "Sta met de voeten bij elkaar en armen langs het lichaam. Spring met de voeten uiteen terwijl de armen boven het hoofd zwaaien; spring terug en laat de armen zakken.",
+      "motion": {
+        "setup": "Stand feet together, arms by sides.",
+        "sequence": "Jump feet apart as arms arc overhead; jump feet together as arms lower.",
+        "visual": "Both feet leave floor during jack."
+      }
     },
     {
       "id": "BW068",
@@ -686,7 +1088,13 @@
       "muscles": "Cardiovascular, hip flexors",
       "movement": "Cardio",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight cardio movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand tall with elbows bent. Run in place, alternating knees toward hip height and pumping the opposite arms. Alternating high knees with a running bounce.",
+      "description_nl": "Sta rechtop met gebogen ellebogen. Ren op de plaats en til afwisselend de knieën richting heuphoogte terwijl de tegenovergestelde armen meebewegen.",
+      "motion": {
+        "setup": "Stand tall with elbows bent.",
+        "sequence": "Run in place, alternating knees toward hip height and pumping the opposite arms.",
+        "visual": "Alternating high knees with a running bounce."
+      }
     },
     {
       "id": "BW069",
@@ -696,7 +1104,13 @@
       "muscles": "Glutes, legs, cardiovascular",
       "movement": "Cardio",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight cardio movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand on the left leg with the right foot lifted. Bound to the right, land on the right leg and sweep the left leg behind; bound back and alternate. Side-to-side single-leg bounds with the free leg sweeping behind.",
+      "description_nl": "Sta op het linkerbeen met de rechtervoet opgetild. Spring zijwaarts naar rechts, land op het rechterbeen en zwaai het linkerbeen erachter; spring terug en wissel.",
+      "motion": {
+        "setup": "Stand on the left leg with the right foot lifted.",
+        "sequence": "Bound to the right, land on the right leg and sweep the left leg behind; bound back and alternate.",
+        "visual": "Side-to-side single-leg bounds with the free leg sweeping behind."
+      }
     },
     {
       "id": "BW070",
@@ -706,7 +1120,13 @@
       "muscles": "Shoulders, core",
       "movement": "Skill",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight skill movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Begin on hands and feet with the feet beside a wall. Walk the feet up the wall and the hands toward it until the chest faces the wall; hold, then walk down under control. Static handstand with visible wall contact.",
+      "description_nl": "Begin op handen en voeten met de voeten bij een muur. Loop met de voeten tegen de muur omhoog en met de handen naar de muur tot de borst ernaartoe wijst; houd vast en loop gecontroleerd terug.",
+      "motion": {
+        "setup": "Begin on hands and feet with the feet beside a wall.",
+        "sequence": "Walk the feet up the wall and the hands toward it until the chest faces the wall; hold, then walk down under control.",
+        "visual": "Static handstand with visible wall contact."
+      }
     },
     {
       "id": "BW071",
@@ -716,7 +1136,13 @@
       "muscles": "Shoulders, triceps, core",
       "movement": "Push",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Face away from a wall and kick up with the heels supported against it and hands on the floor. Bend the elbows to lower the head toward the floor, then press back to straight arms. Wall-supported inverted push-up with visible elbow bending.",
+      "description_nl": "Sta met de rug naar de muur, plaats de handen op de vloer en zwaai op tot de hielen de muur raken. Buig de ellebogen, laat het hoofd zakken en duw terug omhoog.",
+      "motion": {
+        "setup": "Face away from a wall and kick up with the heels supported against it and hands on the floor.",
+        "sequence": "Bend the elbows to lower the head toward the floor, then press back to straight arms.",
+        "visual": "Wall-supported inverted push-up with visible elbow bending."
+      }
     },
     {
       "id": "BW072",
@@ -726,7 +1152,13 @@
       "muscles": "Shoulders, core",
       "movement": "Skill",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight skill movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Place hands on the floor and kick up into a handstand in a clear space. Balance in a straight vertical line without touching a wall, then exit under control. Freestanding inverted hold with no wall contact.",
+      "description_nl": "Plaats de handen op de vloer en zwaai in een vrije ruimte op tot handstand. Houd de verticale lijn zonder muursteun vast en kom gecontroleerd terug.",
+      "motion": {
+        "setup": "Place hands on the floor and kick up into a handstand in a clear space.",
+        "sequence": "Balance in a straight vertical line without touching a wall, then exit under control.",
+        "visual": "Freestanding inverted hold with no wall contact."
+      }
     },
     {
       "id": "BW073",
@@ -736,7 +1168,13 @@
       "muscles": "Chest, shoulders, triceps",
       "movement": "Explosive",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight explosive movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "High plank, hands under shoulders. Lower into push-up, explosively press so hands leave floor and clap, land softly and absorb. Airborne hand clap between push-up phases.",
+      "description_nl": "Begin in een hoge plank en laat het lichaam zakken. Duw explosief zodat de handen loskomen, klap in de handen en vang jezelf gecontroleerd op.",
+      "motion": {
+        "setup": "High plank, hands under shoulders.",
+        "sequence": "Lower into push-up, explosively press so hands leave floor and clap, land softly and absorb.",
+        "visual": "Airborne hand clap between push-up phases."
+      }
     },
     {
       "id": "BW074",
@@ -746,7 +1184,13 @@
       "muscles": "Chest, triceps, shoulders",
       "movement": "Push",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "High plank with wide hands. Shift chest toward one hand, bending that elbow while opposite arm extends; alternate sides through full controlled archer reps. Full archer push-up with pronounced lateral shift.",
+      "description_nl": "Begin in een hoge plank met de handen breed. Verplaats de borst naar één hand, buig die elleboog terwijl de andere arm strekt, duw terug en wissel door de volledige gecontroleerde beweging.",
+      "motion": {
+        "setup": "High plank with wide hands.",
+        "sequence": "Shift chest toward one hand, bending that elbow while opposite arm extends; alternate sides through full controlled archer reps.",
+        "visual": "Full archer push-up with pronounced lateral shift."
+      }
     },
     {
       "id": "BW075",
@@ -756,7 +1200,13 @@
       "muscles": "Chest, shoulders, triceps, core",
       "movement": "Push",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Set a wide-foot plank with the working hand on the floor and the assisting hand on a low stable support beside it. Lower the chest and press back up, using light assistance from the elevated hand; switch sides. One primary arm works while the other hand visibly assists on a raised support.",
+      "description_nl": "Begin in een plank met de voeten breed, de werkende hand op de vloer en de andere hand op een lage stevige verhoging. Laat de borst zakken en duw omhoog met lichte hulp van de verhoogde hand; wissel.",
+      "motion": {
+        "setup": "Set a wide-foot plank with the working hand on the floor and the assisting hand on a low stable support beside it.",
+        "sequence": "Lower the chest and press back up, using light assistance from the elevated hand; switch sides.",
+        "visual": "One primary arm works while the other hand visibly assists on a raised support."
+      }
     },
     {
       "id": "BW076",
@@ -766,7 +1216,13 @@
       "muscles": "Chest, shoulders, triceps, core",
       "movement": "Push",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight push movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Set a wide-foot plank with one hand under the chest and the free hand behind the back. Lower the chest and press up with the working arm without rotating the trunk; switch sides. Unassisted one-arm push-up with the free hand behind the back.",
+      "description_nl": "Begin in een plank met de voeten breed, één hand onder de borst en de vrije hand achter de rug. Laat de borst zakken en duw met één arm omhoog zonder de romp te draaien; wissel.",
+      "motion": {
+        "setup": "Set a wide-foot plank with one hand under the chest and the free hand behind the back.",
+        "sequence": "Lower the chest and press up with the working arm without rotating the trunk; switch sides.",
+        "visual": "Unassisted one-arm push-up with the free hand behind the back."
+      }
     },
     {
       "id": "BW077",
@@ -776,7 +1232,13 @@
       "muscles": "Shoulders, wrists, core",
       "movement": "Skill",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight skill movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Start in a straight-arm high plank with hands on the floor. Lean the shoulders forward beyond the wrists while the toes stay grounded, then return. Straight arms and grounded toes during the forward lean.",
+      "description_nl": "Begin in een hoge plank met gestrekte armen. Leun met de schouders voorbij de polsen naar voren terwijl de tenen op de vloer blijven en kom terug.",
+      "motion": {
+        "setup": "Start in a straight-arm high plank with hands on the floor.",
+        "sequence": "Lean the shoulders forward beyond the wrists while the toes stay grounded, then return.",
+        "visual": "Straight arms and grounded toes during the forward lean."
+      }
     },
     {
       "id": "BW078",
@@ -786,7 +1248,13 @@
       "muscles": "Shoulders, wrists, core",
       "movement": "Skill",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight skill movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Place hands on the floor, lean shoulders forward and tuck both knees toward the chest. Lift both feet and hold the tucked balance briefly, then lower them. Unsupported planche balance with both knees tucked.",
+      "description_nl": "Plaats de handen op de vloer, leun met de schouders naar voren en trek beide knieën naar de borst. Til beide voeten op, houd de tuck planche kort vast en laat zakken.",
+      "motion": {
+        "setup": "Place hands on the floor, lean shoulders forward and tuck both knees toward the chest.",
+        "sequence": "Lift both feet and hold the tucked balance briefly, then lower them.",
+        "visual": "Unsupported planche balance with both knees tucked."
+      }
     },
     {
       "id": "BW079",
@@ -796,7 +1264,13 @@
       "muscles": "Shoulders, wrists, core",
       "movement": "Skill",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight skill movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Place hands on the floor, lean shoulders forward and extend both legs apart. Lift into a horizontal straddle planche, hold briefly, then lower with control. Horizontal planche with straight legs separated in a wide V.",
+      "description_nl": "Plaats de handen op de vloer, leun de schouders naar voren en strek beide benen uit elkaar. Til het lichaam horizontaal in een straddle planche, houd kort vast en zak.",
+      "motion": {
+        "setup": "Place hands on the floor, lean shoulders forward and extend both legs apart.",
+        "sequence": "Lift into a horizontal straddle planche, hold briefly, then lower with control.",
+        "visual": "Horizontal planche with straight legs separated in a wide V."
+      }
     },
     {
       "id": "BW080",
@@ -806,7 +1280,13 @@
       "muscles": "Shoulders, wrists, core",
       "movement": "Skill",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight skill movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Place hands on the floor with shoulders forward and both legs straight together. Lift into a horizontal full planche, hold briefly, then lower with control. Horizontal straight-body planche with legs together.",
+      "description_nl": "Plaats de handen op de vloer met de schouders naar voren en beide gestrekte benen tegen elkaar. Til het lichaam horizontaal in een volledige planche, houd kort vast en zak.",
+      "motion": {
+        "setup": "Place hands on the floor with shoulders forward and both legs straight together.",
+        "sequence": "Lift into a horizontal full planche, hold briefly, then lower with control.",
+        "visual": "Horizontal straight-body planche with legs together."
+      }
     },
     {
       "id": "BW081",
@@ -816,7 +1296,13 @@
       "muscles": "Core, hip flexors, triceps",
       "movement": "Skill",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight skill movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Sit on the floor with hands beside the hips and both knees bent toward the chest. Press down through the hands, lift hips and feet into a tucked support, hold, then lower. Floor-supported tuck with both knees bent, not a straight-leg L-sit.",
+      "description_nl": "Zit op de vloer met de handen naast de heupen en beide knieën naar de borst gebogen. Duw op de handen, til heupen en voeten op, houd de tuck vast en zak.",
+      "motion": {
+        "setup": "Sit on the floor with hands beside the hips and both knees bent toward the chest.",
+        "sequence": "Press down through the hands, lift hips and feet into a tucked support, hold, then lower.",
+        "visual": "Floor-supported tuck with both knees bent, not a straight-leg L-sit."
+      }
     },
     {
       "id": "BW082",
@@ -826,7 +1312,13 @@
       "muscles": "Core, hip flexors, shoulders",
       "movement": "Skill",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight skill movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Sit with legs straight together, hands beside hips. Press down through hands to lift hips and straight legs; hold. Full straight-leg L shape, legs together.",
+      "description_nl": "Zit met gestrekte benen tegen elkaar en de handen naast de heupen. Duw op de handen, til de heupen en gestrekte benen op en houd de L-vorm vast.",
+      "motion": {
+        "setup": "Sit with legs straight together, hands beside hips.",
+        "sequence": "Press down through hands to lift hips and straight legs; hold.",
+        "visual": "Full straight-leg L shape, legs together."
+      }
     },
     {
       "id": "BW083",
@@ -836,7 +1328,13 @@
       "muscles": "Core, hip flexors, shoulders",
       "movement": "Skill",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight skill movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Support the body on straight arms with hands beside the hips and legs straight together in front. Raise both straight legs above horizontal toward a V shape, hold briefly, then lower. Straight legs lifted above horizontal rather than held at L-sit height.",
+      "description_nl": "Steun op gestrekte armen met de handen naast de heupen en de benen gestrekt voor je. Til beide benen boven horizontaal richting een V, houd kort vast en laat zakken.",
+      "motion": {
+        "setup": "Support the body on straight arms with hands beside the hips and legs straight together in front.",
+        "sequence": "Raise both straight legs above horizontal toward a V shape, hold briefly, then lower.",
+        "visual": "Straight legs lifted above horizontal rather than held at L-sit height."
+      }
     },
     {
       "id": "BW084",
@@ -846,7 +1344,13 @@
       "muscles": "Abdominals, lats",
       "movement": "Core",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Lie on a bench and grip its stable edge beside the head with both hands; bend both knees toward the chest. Lift the hips into a tucked shoulder-supported lever, lower the tucked body as one unit and return. Dragon-flag lever with both knees tucked and a visible bench anchor.",
+      "description_nl": "Lig op een bankje en pak met beide handen de stevige rand naast het hoofd vast; trek de knieën naar de borst. Til de heupen op en laat de ingetrokken romp als één geheel zakken en weer omhoog komen.",
+      "motion": {
+        "setup": "Lie on a bench and grip its stable edge beside the head with both hands; bend both knees toward the chest.",
+        "sequence": "Lift the hips into a tucked shoulder-supported lever, lower the tucked body as one unit and return.",
+        "visual": "Dragon-flag lever with both knees tucked and a visible bench anchor."
+      }
     },
     {
       "id": "BW085",
@@ -856,7 +1360,13 @@
       "muscles": "Abdominals, lats",
       "movement": "Core",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Lie on a bench and grip its stable edge beside the head with both hands; extend both legs together. Raise the straight body onto the upper back, then lower the shoulder-to-ankle line slowly as one lever and return. Full straight-body dragon flag anchored to a bench.",
+      "description_nl": "Lig op een bankje en pak met beide handen de stevige rand naast het hoofd vast; houd de benen gestrekt tegen elkaar. Til het lichaam op de bovenrug en laat de rechte lijn langzaam als één hefboom zakken en terugkomen.",
+      "motion": {
+        "setup": "Lie on a bench and grip its stable edge beside the head with both hands; extend both legs together.",
+        "sequence": "Raise the straight body onto the upper back, then lower the shoulder-to-ankle line slowly as one lever and return.",
+        "visual": "Full straight-body dragon flag anchored to a bench."
+      }
     },
     {
       "id": "BW086",
@@ -866,7 +1376,13 @@
       "muscles": "Quadriceps, glutes, balance",
       "movement": "Squat",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight squat movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand on the left leg in front of a stable chair, with the right leg extended forward. Lower on the standing leg until the hips lightly touch the chair, then stand; switch sides. Pistol squat with the free leg forward and a visible chair target.",
+      "description_nl": "Sta op het linkerbeen voor een stevige stoel met het rechterbeen naar voren gestrekt. Zak tot de heupen de stoel licht raken en kom omhoog; wissel van been.",
+      "motion": {
+        "setup": "Stand on the left leg in front of a stable chair, with the right leg extended forward.",
+        "sequence": "Lower on the standing leg until the hips lightly touch the chair, then stand; switch sides.",
+        "visual": "Pistol squat with the free leg forward and a visible chair target."
+      }
     },
     {
       "id": "BW087",
@@ -876,7 +1392,13 @@
       "muscles": "Quadriceps, glutes, balance",
       "movement": "Squat",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight squat movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand on one leg, free leg extended forward. Lower into deepest controlled single-leg squat, then stand without target contact. Full-depth pistol squat with free leg forward.",
+      "description_nl": "Sta op één been met het andere been naar voren gestrekt. Zak gecontroleerd zo diep mogelijk in een pistol squat en kom zonder stoel weer omhoog.",
+      "motion": {
+        "setup": "Stand on one leg, free leg extended forward.",
+        "sequence": "Lower into deepest controlled single-leg squat, then stand without target contact.",
+        "visual": "Full-depth pistol squat with free leg forward."
+      }
     },
     {
       "id": "BW088",
@@ -886,7 +1408,13 @@
       "muscles": "Quadriceps, glutes, balance",
       "movement": "Squat",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight squat movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand on the left leg beside a stable support, holding it with the left hand; bend the right knee behind. Lower partway toward the floor with the free leg folded behind, then rise; switch sides. Supported partial shrimp squat with the free foot unheld.",
+      "description_nl": "Sta op het linkerbeen naast een stevige steun en houd die met de linkerhand vast; buig het rechterbeen achter je. Zak gedeeltelijk, kom omhoog en wissel van kant.",
+      "motion": {
+        "setup": "Stand on the left leg beside a stable support, holding it with the left hand; bend the right knee behind.",
+        "sequence": "Lower partway toward the floor with the free leg folded behind, then rise; switch sides.",
+        "visual": "Supported partial shrimp squat with the free foot unheld."
+      }
     },
     {
       "id": "BW089",
@@ -896,7 +1424,13 @@
       "muscles": "Quadriceps, glutes, balance",
       "movement": "Squat",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight squat movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand on the left leg and hold the bent right foot behind the body with the right hand. Lower the rear knee close to the floor, then stand up and switch sides. Full-depth shrimp squat with the rear foot held.",
+      "description_nl": "Sta op het linkerbeen en houd met de rechterhand de gebogen rechtervoet achter het lichaam vast. Laat de achterste knie dicht naar de vloer zakken, kom omhoog en wissel.",
+      "motion": {
+        "setup": "Stand on the left leg and hold the bent right foot behind the body with the right hand.",
+        "sequence": "Lower the rear knee close to the floor, then stand up and switch sides.",
+        "visual": "Full-depth shrimp squat with the rear foot held."
+      }
     },
     {
       "id": "BW090",
@@ -906,7 +1440,13 @@
       "muscles": "Quadriceps, glutes, balance",
       "movement": "Squat",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight squat movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand on the left leg with the right knee bent and the right foot lifted behind, without holding the foot. Hinge slightly forward and lower the trailing right knee toward the floor, then stand and switch sides. Single-leg squat with the unheld rear foot trailing behind.",
+      "description_nl": "Sta op het linkerbeen met het rechterbeen gebogen achter je zonder de voet vast te houden. Kantel iets voorover, laat de achterste knie richting de vloer zakken en kom omhoog; wissel.",
+      "motion": {
+        "setup": "Stand on the left leg with the right knee bent and the right foot lifted behind, without holding the foot.",
+        "sequence": "Hinge slightly forward and lower the trailing right knee toward the floor, then stand and switch sides.",
+        "visual": "Single-leg squat with the unheld rear foot trailing behind."
+      }
     },
     {
       "id": "BW091",
@@ -916,7 +1456,13 @@
       "muscles": "Quadriceps, glutes, calves",
       "movement": "Explosive",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight explosive movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Start in split stance. Jump vertically and switch legs in air; land softly in opposite split stance and repeat. Alternating airborne leg switch.",
+      "description_nl": "Begin in een spreidstand met één voet voor en één achter. Spring omhoog, wissel de benen in de lucht en land zacht in de tegenovergestelde spreidstand.",
+      "motion": {
+        "setup": "Start in split stance.",
+        "sequence": "Jump vertically and switch legs in air; land softly in opposite split stance and repeat.",
+        "visual": "Alternating airborne leg switch."
+      }
     },
     {
       "id": "BW092",
@@ -926,7 +1472,13 @@
       "muscles": "Legs, calves, cardiovascular",
       "movement": "Explosive",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight explosive movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand with feet hip-width, knees soft. Dip and jump vertically, pulling both knees toward chest in flight; land softly. Both knees tuck upward during jump.",
+      "description_nl": "Sta met de voeten op heupbreedte. Buig kort, spring omhoog en trek beide knieën tijdens de sprong richting de borst; land zacht.",
+      "motion": {
+        "setup": "Stand with feet hip-width, knees soft.",
+        "sequence": "Dip and jump vertically, pulling both knees toward chest in flight; land softly.",
+        "visual": "Both knees tuck upward during jump."
+      }
     },
     {
       "id": "BW093",
@@ -936,7 +1488,13 @@
       "muscles": "Glutes, quadriceps, calves",
       "movement": "Explosive",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight explosive movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand with feet hip-width, arms back. Countermove arms and hips, jump forward for distance, land on both feet and stabilize. Horizontal forward displacement and two-foot landing.",
+      "description_nl": "Sta met de voeten op heupbreedte en zwaai de armen naar achteren. Spring met beide voeten naar voren, land op beide voeten en vang de landing op.",
+      "motion": {
+        "setup": "Stand with feet hip-width, arms back.",
+        "sequence": "Countermove arms and hips, jump forward for distance, land on both feet and stabilize.",
+        "visual": "Horizontal forward displacement and two-foot landing."
+      }
     },
     {
       "id": "BW094",
@@ -946,7 +1504,13 @@
       "muscles": "Quadriceps, glutes, calves",
       "movement": "Explosive",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight explosive movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand on one leg, free leg lifted. Dip on working leg, jump upward from one foot and land under control on same leg. Single-leg takeoff and same-leg landing.",
+      "description_nl": "Sta op één been met het andere been opgetild. Buig het steunbeen, spring vanaf die voet omhoog en land gecontroleerd op hetzelfde been; wissel.",
+      "motion": {
+        "setup": "Stand on one leg, free leg lifted.",
+        "sequence": "Dip on working leg, jump upward from one foot and land under control on same leg.",
+        "visual": "Single-leg takeoff and same-leg landing."
+      }
     },
     {
       "id": "BW095",
@@ -956,7 +1520,13 @@
       "muscles": "Full body, cardiovascular",
       "movement": "Cardio",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight cardio movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand with feet hip-width apart. Squat down, put hands on the floor and jump both feet back; perform a push-up, jump feet forward and jump vertically. Burpee with a push-up and vertical jump.",
+      "description_nl": "Sta rechtop, zak en plaats de handen op de vloer. Spring met beide voeten naar plank, doe een push-up, spring terug naar voren en spring verticaal omhoog.",
+      "motion": {
+        "setup": "Stand with feet hip-width apart.",
+        "sequence": "Squat down, put hands on the floor and jump both feet back; perform a push-up, jump feet forward and jump vertically.",
+        "visual": "Burpee with a push-up and vertical jump."
+      }
     },
     {
       "id": "BW096",
@@ -966,7 +1536,13 @@
       "muscles": "Full body, cardiovascular",
       "movement": "Cardio",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight cardio movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand with room to move forward. Squat down, place hands on the floor, jump both feet back to plank and forward again, then broad jump forward and land on both feet. Burpee without a push-up ending in a forward broad jump.",
+      "description_nl": "Sta met ruimte voor je. Zak, plaats de handen op de vloer, spring met beide voeten naar plank en terug en maak zonder push-up een verre sprong naar voren.",
+      "motion": {
+        "setup": "Stand with room to move forward.",
+        "sequence": "Squat down, place hands on the floor, jump both feet back to plank and forward again, then broad jump forward and land on both feet.",
+        "visual": "Burpee without a push-up ending in a forward broad jump."
+      }
     },
     {
       "id": "BW097",
@@ -976,7 +1552,13 @@
       "muscles": "Core, shoulders, hip flexors",
       "movement": "Cardio",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight cardio movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Start in a high plank with one knee drawn forward and the other leg extended. Jump both feet briefly off the floor to exchange the forward and rear legs, then repeat the airborne switch. Explosive alternating knee drives with both feet airborne during each switch.",
+      "description_nl": "Begin in een hoge plank met één knie naar voren en het andere been gestrekt. Spring met beide voeten kort los van de vloer en wissel de benen in de lucht; herhaal.",
+      "motion": {
+        "setup": "Start in a high plank with one knee drawn forward and the other leg extended.",
+        "sequence": "Jump both feet briefly off the floor to exchange the forward and rear legs, then repeat the airborne switch.",
+        "visual": "Explosive alternating knee drives with both feet airborne during each switch."
+      }
     },
     {
       "id": "BW098",
@@ -986,17 +1568,29 @@
       "muscles": "Obliques, shoulders, glutes",
       "movement": "Core",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Side plank on one forearm and foot edge, body straight. Raise top arm and top leg into star shape; hold, lower and repeat. Side plank plus elevated top arm and leg forming a star.",
+      "description_nl": "Begin in een zijplank op één onderarm en de zijkant van de onderste voet. Til de bovenste arm en het bovenste been in een stervorm, houd even vast en laat zakken.",
+      "motion": {
+        "setup": "Side plank on one forearm and foot edge, body straight.",
+        "sequence": "Raise top arm and top leg into star shape; hold, lower and repeat.",
+        "visual": "Side plank plus elevated top arm and leg forming a star."
+      }
     },
     {
       "id": "BW099",
       "level": "professional",
-      "name": "Hollow-to-arch rock",
+      "name": "Hollow-to-arch roll",
       "category": "Core",
       "muscles": "Abdominals, back",
       "movement": "Core",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Lie on the back in a hollow hold with arms overhead and legs straight, lifted just off the floor. Roll sideways onto the front without hands or feet touching down, lift into an arch, then roll back to the hollow position. A full sideways roll between supine hollow and prone arch shapes.",
+      "description_nl": "Lig op de rug in een hollow hold met armen boven het hoofd en benen gestrekt van de vloer. Rol zijwaarts naar de buik zonder handen of voeten neer te zetten, maak een arch en rol terug.",
+      "motion": {
+        "setup": "Lie on the back in a hollow hold with arms overhead and legs straight, lifted just off the floor.",
+        "sequence": "Roll sideways onto the front without hands or feet touching down, lift into an arch, then roll back to the hollow position.",
+        "visual": "A full sideways roll between supine hollow and prone arch shapes."
+      }
     },
     {
       "id": "BW100",
@@ -1006,7 +1600,13 @@
       "muscles": "Glutes, hamstrings, shoulders",
       "movement": "Core",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight core movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Sit with legs straight, hands behind the hips and fingers pointing toward the feet. Lift the hips into a reverse plank, lift one straight leg, lower it and alternate while keeping the hips raised. Reverse plank with alternating straight-leg lifts.",
+      "description_nl": "Zit met gestrekte benen en de handen achter de heupen. Til de heupen in een omgekeerde plank, til afwisselend één gestrekt been en houd de heupen hoog.",
+      "motion": {
+        "setup": "Sit with legs straight, hands behind the hips and fingers pointing toward the feet.",
+        "sequence": "Lift the hips into a reverse plank, lift one straight leg, lower it and alternate while keeping the hips raised.",
+        "visual": "Reverse plank with alternating straight-leg lifts."
+      }
     },
     {
       "id": "BW101",
@@ -1016,7 +1616,13 @@
       "muscles": "Glutes, hamstrings",
       "movement": "Hip",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight hip movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Lie on the back with one heel on the floor, the other leg lifted and hips raised in a bridge. Slide the supporting heel away in small increments, then pull it back toward the body while keeping hips lifted; switch sides. Single-leg bridge with the supporting heel sliding outward and back.",
+      "description_nl": "Lig op de rug met één hiel op de vloer, het andere been opgetild en de heupen in een brug. Schuif de steunhiel in kleine stappen naar buiten en weer terug; wissel.",
+      "motion": {
+        "setup": "Lie on the back with one heel on the floor, the other leg lifted and hips raised in a bridge.",
+        "sequence": "Slide the supporting heel away in small increments, then pull it back toward the body while keeping hips lifted; switch sides.",
+        "visual": "Single-leg bridge with the supporting heel sliding outward and back."
+      }
     },
     {
       "id": "BW102",
@@ -1026,7 +1632,13 @@
       "muscles": "Adductors, glutes, quadriceps",
       "movement": "Squat",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight squat movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Stand in a very wide stance. Sink deeply toward one bent leg while keeping its heel down; straighten the other leg and lift its toes, then return and switch sides. Deep fixed-stance Cossack squat with the straight-leg toes lifted.",
+      "description_nl": "Sta zeer breed. Zak diep naar één gebogen been met de hiel op de vloer; houd het andere been gestrekt en til de tenen ervan op, kom terug en wissel.",
+      "motion": {
+        "setup": "Stand in a very wide stance.",
+        "sequence": "Sink deeply toward one bent leg while keeping its heel down; straighten the other leg and lift its toes, then return and switch sides.",
+        "visual": "Deep fixed-stance Cossack squat with the straight-leg toes lifted."
+      }
     },
     {
       "id": "BW103",
@@ -1036,17 +1648,29 @@
       "muscles": "Shoulders, core",
       "movement": "Skill",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight skill movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Kick into a handstand with heels supported by a stable wall and hands on the floor. Shift weight onto one hand, tap the opposite shoulder with the free hand and replace it; alternate. Wall-supported inverted shoulder taps.",
+      "description_nl": "Zwaai in een handstand met de hielen tegen een stevige muur. Verplaats het gewicht naar één hand, tik met de andere hand de tegenovergestelde schouder aan en wissel.",
+      "motion": {
+        "setup": "Kick into a handstand with heels supported by a stable wall and hands on the floor.",
+        "sequence": "Shift weight onto one hand, tap the opposite shoulder with the free hand and replace it; alternate.",
+        "visual": "Wall-supported inverted shoulder taps."
+      }
     },
     {
       "id": "BW104",
       "level": "professional",
-      "name": "Handstand shoulder tap progression",
+      "name": "Feet-elevated pike shoulder tap",
       "category": "Shoulders",
       "muscles": "Shoulders, core",
       "movement": "Skill",
       "equipment": "No dedicated equipment",
-      "description": "Bodyweight skill movement. Use controlled technique and a comfortable range; select a variation appropriate to your ability."
+      "description": "Place hands on the floor and feet on a stable chair with hips high in a pike. Shift weight onto one hand, tap the opposite shoulder with the free hand and replace it; alternate. Feet-elevated pike shoulder taps, with hips bent rather than a vertical handstand.",
+      "description_nl": "Plaats de handen op de vloer en de voeten op een stevige stoel met de heupen hoog in een pike. Verplaats het gewicht naar één hand, tik met de andere de tegenovergestelde schouder aan en wissel.",
+      "motion": {
+        "setup": "Place hands on the floor and feet on a stable chair with hips high in a pike.",
+        "sequence": "Shift weight onto one hand, tap the opposite shoulder with the free hand and replace it; alternate.",
+        "visual": "Feet-elevated pike shoulder taps, with hips bent rather than a vertical handstand."
+      }
     }
   ]
 }
