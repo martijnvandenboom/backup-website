@@ -57,7 +57,7 @@ These exercise movements have already been generated in this conversation. Their
 
 ### Not yet generated
 
-All catalogue exercises other than the IDs listed above. The next exercise to generate is `BW013` — Supported reverse lunge. Do not advance to BW014 until BW013 has a compliant animation saved and verified in this branch.
+All catalogue exercises other than the IDs listed above. BW013 — Supported reverse lunge remains rejected/incomplete and must be resolved separately. To avoid repeating the same failed generation, the next NEW exercise generation is `BW014` — Static split squat. BW013 remains outstanding and must not be marked complete or forgotten.
 
 ### Rejected / incomplete generation attempts
 
