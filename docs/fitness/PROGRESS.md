@@ -61,7 +61,7 @@ All catalogue exercises other than the IDs listed above. The next exercise to ge
 
 ### Rejected / incomplete generation attempts
 
-- `BW013` — Supported reverse lunge: three conversation image-generation attempts have been made, but none was verified as an exact solid `#f1f3f6` background or saved as a repository GIF. All three are **rejected / incomplete**. Regenerate BW013; do not count any repeated BW013 output as progress until a compliant GIF is saved and verified.
+- `BW013` — Supported reverse lunge: four conversation image-generation attempts have been made, but none was verified as an exact solid `#f1f3f6` background or saved as a repository GIF. All four are **rejected / incomplete**. Regenerate BW013; do not count any repeated BW013 output as progress until a compliant GIF is saved and verified.
 - An additional bodyweight-squat image was generated accidentally after BW010 was already complete. It is a duplicate, not a new exercise, and must not be counted or regenerated.
 
 ### File and commit tracking
