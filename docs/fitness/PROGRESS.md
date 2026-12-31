@@ -35,6 +35,8 @@ Use the supplied Fitness Coach reference as the visual source of truth: an athle
 
 **Approved generation background:** `#f1f3f6`. Use this exact solid background for every new animation and the regenerated coach portrait. The older asset background values documented above are legacy values and are not the approved new standard.
 
+**Mandatory background compliance — do not skip:** Every generated animation must use a uniform, solid background whose exact hex value is `#f1f3f6`. This is a hard acceptance criterion, not a visual approximation. Every image-generation prompt must explicitly state `solid background exactly #f1f3f6` (not merely “light grey” or “neutral grey”). Before accepting an output, inspect/verify the background color; if the exact color cannot be verified or is visibly different, reject the output and regenerate it. Never mark a non-compliant output complete, never save it as an approved animation, and never move to the next exercise until the current output meets this requirement. Keep the approved Fitness Coach appearance consistent as well.
+
 ### Generated exercises — do not regenerate
 
 These exercise movements have already been generated in this conversation. Their generated image outputs have not yet been verified as committed to this repository.
@@ -57,6 +59,10 @@ These exercise movements have already been generated in this conversation. Their
 
 All catalogue exercises other than the IDs listed above. The next exercise to generate is:
 
+
+### Rejected / incomplete generation attempts
+
+- `BW013` — Supported reverse lunge: an image-generation attempt was made, but its background was not confirmed to be the exact required solid `#f1f3f6`. Treat this output as **rejected / incomplete**. It is not an approved animation and must be regenerated with the mandatory background requirement before BW013 can be marked generated. No repository animation file has been confirmed for BW013.
 
 ### File and commit tracking
 
