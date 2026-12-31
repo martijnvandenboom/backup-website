@@ -18,6 +18,7 @@ Use the supplied Fitness Coach reference as the visual source of truth: an athle
 
 - The fitness hero shows the coach portrait (`fitness-coach.png`), and the player fallback image uses the same coach instead of the removed generic `universal-character.svg`.
 - Exercise `BW010` (Bodyweight squat) renders the real squat animation in the workout player only while playback is running, and the static poster on cards, while paused, after completion, and when reduced motion is requested.
+- The fitness shell uses border-box sizing and enforces the `hidden` attribute so the player cleanly replaces the builder on desktop; starting a workout scrolls to the top of the player.
 - `scripts/validate-fitness.mjs` checks the visual assets and their references.
 
 ## Remaining work
