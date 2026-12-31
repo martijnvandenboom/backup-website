@@ -6,12 +6,48 @@ const catalogue=JSON.parse(fs.readFileSync("static/fitness/exercises.json","utf8
 const html=fs.readFileSync("content/fitness/index.html","utf8");
 const js=fs.readFileSync("static/fitness/selection.js","utf8");
 const css=fs.readFileSync("static/fitness/selection.css","utf8");
+const animationMap={
+  BW001:"Animated Wall Push-Up Sequence.gif",
+  BW002:"Incline Push-Up Motion Sequence.gif",
+  BW003:"Knee Push-Up Motion Sequence.gif",
+  BW004:"Scapular Push-Up Animation Sequence.gif",
+  BW005:"Prone W-Raise Exercise Sequence.gif",
+  BW006:"Prone Y Raise Animation.gif",
+  BW007:"Wall Slide Exercise Sequence.gif",
+  BW008:"Animated Arm Circle Sequence.gif",
+  BW009:"Standing Chest Opener Animation.gif",
+  BW010:"bodyweight-squat.gif",
+  BW011:"Chair-Assisted Sit-to-Stand Animation.gif",
+  BW013:"Eight-Panel Lunge Sequence Animation.gif",
+  BW014:"static-split-squat.gif",
+  BW015:"Glute Bridge Exercise Sequence.gif",
+  BW017:"Calf Raise Exercise Animation.gif",
+  BW018:"Seated Heel Raise Motion Sequence.gif",
+  BW019:"Chair-Assisted Side Leg Lift Sequence.gif",
+  BW020:"Standing Leg Extension Exercise Sequence.gif",
+  BW022:"BW022_bird_dog_alternating_f1f3f6.gif",
+  BW023:"Modified Plank Breathing Sequence.gif",
+  BW024:"Animated Wall Plank Exercise Sequence.gif",
+  BW026:"Bent-Knee Fallout Animation.gif",
+  BW027:"BW027_heel_slides_one_each_leg.gif",
+  BW028:"Animated Cat-Cow Flow Grid.gif",
+  BW029:"Child’s Pose Movement Sequence.gif",
+  BW030:"BW030_left_full_then_right_half.gif",
+  BW031:"Animated Standing March Sequence.gif",
+  BW032:"Animated Side-to-Side Step Touch Sequence.gif",
+};
 
 for (const file of ["static/fitness/images/fitness-coach.png","static/fitness/animations/bodyweight-squat.gif","static/fitness/animations/bodyweight-squat-poster.png"]) {
   assert.ok(fs.existsSync(file)&&fs.statSync(file).size>0,`missing fitness visual asset: ${file}`);
 }
 assert.ok(html.includes('src="/fitness/images/fitness-coach.png"'),"fitness coach portrait must be referenced on the fitness page");
-assert.ok(js.includes("const exerciseMedia={BW010:")&&js.includes('"/fitness/animations/bodyweight-squat.gif"')&&js.includes('"/fitness/animations/bodyweight-squat-poster.png"'),"bodyweight squat animation and poster must be wired to exercise BW010");
+assert.equal(Object.keys(animationMap).length,28,"expected 28 wired exercise animations");
+for (const [id,file] of Object.entries(animationMap)) {
+  const poster=id==="BW010"?"bodyweight-squat-poster.png":`${id}-poster.png`;
+  assert.ok(fs.existsSync(`static/fitness/animations/${file}`),`${id}: missing animation ${file}`);
+  assert.ok(fs.existsSync(`static/fitness/animations/${poster}`),`${id}: missing poster ${poster}`);
+  assert.ok(js.includes(id)&&js.includes(`/fitness/animations/${file}`)&&js.includes(`/fitness/animations/${poster}`),`${id}: animation is not wired`);
+}
 assert.ok(js.includes('const coachImage="/fitness/images/fitness-coach.png"')&&js.includes("fitness-card-coach")&&js.includes("fitness-card-play")&&js.includes("data-play="),"exercise cards must show the coach portrait with an animation play control");
 assert.ok(!js.includes("demo-figure")&&!css.includes("demo-figure")&&!css.includes("fitness-breathe"),"generic movement characters and idle card motion must not be rendered");
 assert.ok(css.includes(".fitness-demo-media{background:#eef1f5}")&&css.includes(".fitness-card-visual.is-playing{background:#eef1f5}")&&css.includes(".fitness-card-animation{object-position:center;padding:6px 8px 10px;background:#eef1f5}"),"squat media boxes must match the animation background #eef1f5");
