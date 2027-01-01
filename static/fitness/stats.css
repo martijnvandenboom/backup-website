@@ -4,6 +4,12 @@
 .fitness-stats-header p{font-size:1.05rem;color:#d5e0e1;margin:0}
 .fitness-stats-section{max-width:760px;margin:0 auto;padding:0 1rem}
 .fitness-stats-empty{color:var(--fit-muted);font-size:.9rem;text-align:center;padding:2rem}
+.fitness-stats-empty-state{display:flex;flex-direction:column;align-items:center;text-align:center;padding:3rem 1rem;background:#f4faf7;border:1px solid var(--fit-line);border-radius:20px}
+.fitness-stats-empty-icon{font-size:3rem;margin-bottom:1rem}
+.fitness-stats-empty-state h2{margin:0 0 .5rem;color:#17212b;font-size:1.4rem}
+.fitness-stats-empty-state p{color:var(--fit-muted);font-size:1rem;max-width:400px;margin:0 0 1.5rem}
+.fitness-stats-empty-cta{display:inline-block;padding:.75rem 1.5rem;background:#183c37;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:1rem}
+.fitness-stats-empty-cta:hover{background:#1e6555}
 .fitness-stats-list{display:flex;flex-direction:column;gap:1rem}
 .fitness-stats-workout{border:1px solid var(--fit-line);border-radius:15px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
 .fitness-stats-workout-head{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.25rem;background:#f4faf7;border-bottom:1px solid var(--fit-line)}
