@@ -146,13 +146,6 @@ enableRobotsTXT         = true
     weight            = 6
 
   [[menu.main]]
-    name              = "Fitness Apps"
-    identifier        = "fitness-apps"
-    url               = "/fitness-apps/"
-    pre               = "<i class='fas fa-dumbbell'></i>"
-    weight            = 7
-
-  [[menu.main]]
     name              = "Archive"
     identifier        = "archive"
     url               = "/archive/"
@@ -214,13 +207,6 @@ enableRobotsTXT         = true
       url               = "/animations/"
       pre               = "<i class='fas fa-film'></i>"
       weight            = 6
-
-    [[Languages.nl.menu.main]]
-      name              = "Fitness Apps"
-      identifier        = "fitness-apps"
-      url               = "/fitness-apps/"
-      pre               = "<i class='fas fa-dumbbell'></i>"
-      weight            = 7
 
     [[Languages.nl.menu.main]]
       name              = "Archief"
