@@ -13,7 +13,6 @@
         {{ end }}
       </a>
     </h1>
-    <a class="nav fitness-apps-global-link" href="{{ "/fitness-apps/" | relLangURL }}"><i class="fas fa-dumbbell" aria-hidden="true"></i> Fitness Apps</a>
     <menu id="site-nav-menu" class="flyout-menu menu">
       {{ range .Site.Menus.main }}
         {{ if and (gt (len (findRE "fa[rsb]( fa-([a-z-]+))+" .Identifier)) 0) (not .Pre) }}
