@@ -255,7 +255,7 @@ body {
 /* Persistent Fitness Apps shortcut below both fixed header bars. */
 .global-floating-fitness-link {
   position: fixed;
-  top: 5.85em;
+  top: calc(5.85em + 4px);
   left: 1.25rem;
   z-index: 9999;
   display: inline-block;
