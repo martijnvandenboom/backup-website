@@ -10,9 +10,3 @@ comments = false
   changefreq = "monthly"
   priority = 0.8
 +++
-
-## Fitness-apps — gratis trainen en je voortgang volgen
-
-Ontdek de gratis fitness-apps van Van den Boom. Maak je eigen workouts, train thuis en houd je persoonlijke voortgang bij. Registratie op de website is gratis.
-
-[Ontdek de fitness-apps](/fitness-apps/)
