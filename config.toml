@@ -150,14 +150,14 @@ enableRobotsTXT         = true
     identifier        = "archive"
     url               = "/archive/"
     pre               = "<i class='fas fa-archive'></i>"
-    weight            = 7
+    weight            = 8
 
   [[menu.main]]
     name              = "Contact"
     identifier        = "contact"
     url               = "/contact/"
     pre               = "<i class='fas fa-envelope'></i>"
-    weight            = 8
+    weight            = 9
 
 [Languages]
 
@@ -213,14 +213,14 @@ enableRobotsTXT         = true
       identifier        = "archive"
       url               = "/archive/"
       pre               = "<i class='fas fa-archive'></i>"
-      weight            = 7
+      weight            = 8
 
     [[Languages.nl.menu.main]]
       name              = "Contact"
       identifier        = "contact"
       url               = "/contact/"
       pre               = "<i class='fas fa-envelope'></i>"
-      weight            = 8
+      weight            = 9
 
   [Languages.en]
     locale              = "en"

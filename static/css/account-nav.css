@@ -250,3 +250,43 @@ body {
 .darkmode #search-input::placeholder {
   color: var(--secondairy-text);
 }
+
+
+/* Persistent Fitness Apps shortcut below both fixed header bars. */
+.global-floating-fitness-link {
+  position: fixed;
+  top: calc(5.85em + 8px);
+  left: 1.25rem;
+  z-index: 9999;
+  display: inline-block;
+  margin: 0;
+  padding: .45rem .7rem;
+  color: #6689aa;
+  background: var(--base-color, #fff);
+  font-family: "Raleway", Helvetica, sans-serif;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  border: 0;
+  border-bottom: 1px dotted #8aa8c5;
+  box-shadow: none;
+  transition: color .2s ease, border-color .2s ease;
+}
+.global-floating-fitness-link:hover,
+.global-floating-fitness-link:focus-visible {
+  color: #1a73e8;
+  border-bottom-color: #1a73e8;
+  border-bottom-style: solid;
+}
+.darkmode .global-floating-fitness-link {
+  background: var(--base-color, #101425);
+  color: #91abc2;
+}
+@media (max-width: 736px) {
+  .global-floating-fitness-link {
+    top: 5.85em;
+    left: .5rem;
+    font-size: .7rem;
+  }
+}

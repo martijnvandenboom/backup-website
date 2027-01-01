@@ -5,4 +5,6 @@ type: blog
 description: Archive of historical posts.
 ---
 
-Archief
+[Fitness Apps](/fitness-apps/) — stel workouts samen, train thuis en volg je persoonlijke voortgang.
+
+---
