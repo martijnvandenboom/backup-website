@@ -116,21 +116,39 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
   const workoutId = randomToken(16);
   const now = Math.floor(Date.now() / 1000);
 
-  try {
-    await env.DB.prepare(
-      `INSERT INTO fitness_workouts (id, user_id, total_minutes, warmup_minutes, cooldown_minutes, completed_at, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?)`
-    ).bind(workoutId, userId, body.total_minutes, body.warmup_minutes, body.cooldown_minutes, now, now).run();
+  if (
+    !Number.isInteger(body.total_minutes) || body.total_minutes < 0 ||
+    !Number.isInteger(body.warmup_minutes) || body.warmup_minutes < 0 ||
+    !Number.isInteger(body.cooldown_minutes) || body.cooldown_minutes < 0 ||
+    body.exercises.length > 100 ||
+    body.exercises.some((ex, index) =>
+      !ex || typeof ex.exercise_id !== "string" || !ex.exercise_id ||
+      typeof ex.exercise_name !== "string" || !ex.exercise_name ||
+      !Number.isInteger(ex.duration_minutes) || ex.duration_minutes < 0 ||
+      !["warmup", "main", "cooldown"].includes(ex.phase) ||
+      !Number.isInteger(ex.step_index) || ex.step_index !== index
+    )
+  ) {
+    return json({ error: "Invalid workout details" }, 400);
+  }
 
-    for (const ex of body.exercises) {
-      const exId = randomToken(12);
-      await env.DB.prepare(
+  try {
+    // Save the workout and all its exercise rows atomically. A failed child insert
+    // must never leave a misleading session header with an empty exercise list.
+    const statements = [
+      env.DB.prepare(
+        `INSERT INTO fitness_workouts (id, user_id, total_minutes, warmup_minutes, cooldown_minutes, completed_at, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?)`
+      ).bind(workoutId, userId, body.total_minutes, body.warmup_minutes, body.cooldown_minutes, now, now),
+      ...body.exercises.map(ex => env.DB.prepare(
         `INSERT INTO fitness_workout_exercises (id, workout_id, exercise_id, exercise_name, duration_minutes, phase, step_index, created_at)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
-      ).bind(exId, workoutId, ex.exercise_id, ex.exercise_name, ex.duration_minutes, ex.phase, ex.step_index, now).run();
-    }
+      ).bind(randomToken(12), workoutId, ex.exercise_id, ex.exercise_name, ex.duration_minutes, ex.phase, ex.step_index, now)),
+    ];
+    await env.DB.batch(statements);
   } catch (e) {
-    return json({ error: "Failed to save workout", detail: String(e) }, 500);
+    console.error("[fitness/workouts] Atomic workout save failed", e);
+    return json({ error: "Failed to save workout" }, 500);
   }
 
   return json({ ok: true, workoutId });
