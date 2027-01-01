@@ -87,10 +87,13 @@
           cooldown: "Cool-down"
         })[exercise.phase] || exercise.phase || "Workout";
         const minutes = Number(exercise.duration_minutes);
-        return `<li>
+        const skipped = exercise.status === "skipped";
+        const stateLabel = skipped ? "Skipped" : "Completed";
+        return `<li class="${skipped ? "is-skipped" : "is-completed"}">
           <span class="fitness-stats-ex-name">${escapeHtml(exercise.exercise_name)}</span>
           <span class="fitness-stats-ex-phase">${escapeHtml(phase)}</span>
-          <span class="fitness-stats-ex-min">${Number.isFinite(minutes) ? minutes : 0} min</span>
+          <span class="fitness-stats-ex-status">${stateLabel}</span>
+          <span class="fitness-stats-ex-min">${Number.isFinite(minutes) ? minutes : 0} min planned</span>
         </li>`;
       }).join("");
       const total = Number(workout.total_minutes);
