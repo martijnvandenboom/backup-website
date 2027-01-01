@@ -22,10 +22,28 @@ function rememberCurrentLanguage() {
 
 rememberCurrentLanguage();
 document.querySelectorAll("#lang-menu a[lang]").forEach((link) => {
-  link.addEventListener("click", () => {
+  link.addEventListener("click", async (event) => {
     const language = link.lang.toLowerCase().startsWith("nl") ? "nl" : "en";
     document.cookie = `vdb-language=${language}; Path=/; Max-Age=31536000; SameSite=Lax`;
     try { localStorage.setItem("vdb-language", language); } catch {}
+    const user = auth.currentUser;
+    if (user?.emailVerified) {
+      event.preventDefault();
+      try {
+        const token = await user.getIdToken();
+        const response = await fetch("/api/auth/profile", {
+          method: "PATCH",
+          headers: { "Authorization": "Bearer " + token, "Content-Type": "application/json", "Accept": "application/json" },
+          credentials: "same-origin",
+          cache: "no-store",
+          body: JSON.stringify({ preferredLanguage: language }),
+        });
+        if (!response.ok) console.error("[language] Could not save account language preference", { status: response.status, response: (await response.text()).slice(0, 1000), preferredLanguage: language });
+      } catch (error) {
+        console.error("[language] Failed to save account language preference", error);
+      }
+      window.location.assign(link.href);
+    }
   });
 });
 
@@ -170,6 +188,15 @@ onAuthStateChanged(auth, async (user) => {
       if (monitorLink) monitorLink.hidden = !isAdmin;
       if (usersLink) usersLink.hidden = !isAdmin;
       if (fitnessLink) fitnessLink.hidden = data.authenticated !== true;
+      const preferredLanguage = data.user?.profile?.preferredLanguage;
+      const currentLanguage = document.documentElement.lang.toLowerCase().startsWith("en") ? "en" : "nl";
+      if ((preferredLanguage === "en" || preferredLanguage === "nl") && preferredLanguage !== currentLanguage) {
+        const target = preferredLanguage === "en" ? "/en/" : "/";
+        if (window.location.pathname !== target) {
+          window.location.replace(target);
+          return;
+        }
+      }
       const displayName = data.user?.profile?.displayName;
       if (typeof displayName === "string" && displayName.trim()) {
         displayLabel = displayName.trim();
