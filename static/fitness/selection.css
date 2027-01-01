@@ -29,3 +29,16 @@
 
 #fitness-player-finish{display:inline-flex;align-items:center;justify-content:center}
 #fitness-player-finish[hidden]{display:none}
+
+/* The player control layout sets display on buttons, so explicitly honour the
+   HTML hidden state when the session is finished. */
+#fitness-player .fitness-player-controls #fitness-player-pause[hidden],
+#fitness-player .fitness-player-controls #fitness-player-skip[hidden],
+#fitness-player .fitness-player-controls #fitness-player-finish[hidden]{
+  display:none !important;
+}
+#fitness-player .fitness-player-controls #fitness-player-finish:not([hidden]){
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
