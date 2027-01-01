@@ -27,3 +27,5 @@
 .fitness-stats-back{margin:1.25rem 0 0}
 .fitness-stats-back a{color:#315d55;font-weight:650;text-decoration:none}
 .fitness-stats-back a:hover{text-decoration:underline}
+
+.fitness-stats-no-exercises{margin:0;padding:1rem 1.25rem;color:#52616d;font-size:.9rem;line-height:1.5;background:#f7f9fa}
