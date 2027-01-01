@@ -5,10 +5,6 @@ type: blog
 description: Archive of historical posts.
 ---
 
-## Nieuw: gratis fitness-apps
-
-Maak je eigen workouts, train thuis en volg je persoonlijke voortgang. Registreren is gratis.
-
-[Ontdek de fitness-apps](/fitness-apps/)
+[Fitness Apps](/fitness-apps/) — stel workouts samen, train thuis en volg je persoonlijke voortgang.
 
 ---
