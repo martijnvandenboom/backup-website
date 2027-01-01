@@ -55,6 +55,9 @@ assert.ok(css.includes("height:190px;background:#eff2f6;overflow:hidden")&&css.i
 assert.ok(fs.existsSync("static/fitness/gym/index.html"),"Gym Fitness page missing");
 assert.ok(html.includes('title = "Home Fitness"')||html.includes("Home Fitness"),"fitness page must be renamed to Home Fitness");
 assert.ok(js.includes("data-keep-href")||fs.readFileSync("static/fitness/stats/index.html","utf8").includes("data-keep-href"),"fitness subpages must protect their back link from i18n rewrite");
+assert.ok(fs.existsSync("static/fitness/support.js")&&fs.existsSync("functions/api/fitness/vote.ts")&&fs.existsSync("migrations/0008_fitness_votes.sql"),"support vote widget/API/migration missing");
+assert.ok(css.includes(".fitness-support-btn")&&css.includes(".fitness-support-popup"),"support vote styles missing");
+assert.ok(html.includes("/fitness/support.js")||fs.readFileSync("layouts/fitness/single.html","utf8").includes("support.js"),"support widget must load on fitness pages");
 assert.ok(css.includes(".fitness-demo-media")&&css.includes(".fitness-card-play"),"exercise media and play control styles missing from fitness stylesheet");
 
 assert.equal(catalogue.exercises.length,103,"expected 103 catalogue entries");
