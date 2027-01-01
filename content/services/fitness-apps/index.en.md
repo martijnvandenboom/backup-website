@@ -1,8 +1,8 @@
 +++
-title = "Free fitness apps"
-meta_title = "Free fitness apps for workouts and progress | Van den Boom"
-description = "Explore free fitness apps to build your own workouts, train at home and keep track of your personal progress."
-summary = "Build workouts, train at home and track your personal progress for free."
+title = "Fitness Apps"
+meta_title = "Fitness Apps for workouts and progress | Van den Boom"
+description = "Explore Fitness Apps to build your own workouts, train at home and keep track of your personal progress."
+summary = "Build workouts, train at home and track your personal progress."
 author = "van den Boom"
 date = "2027-01-01"
 weight = 9
