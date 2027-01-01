@@ -52,6 +52,9 @@ assert.ok(js.includes('const coachImage="/fitness/images/fitness-coach.png"')&&j
 assert.ok(!js.includes("demo-figure")&&!css.includes("demo-figure")&&!css.includes("fitness-breathe"),"generic movement characters and idle card motion must not be rendered");
 assert.ok(css.includes(".fitness-demo-media{background:#eef1f5}")&&css.includes(".fitness-card-visual.is-playing{background:#eef1f5}")&&css.includes(".fitness-card-animation{object-position:center;padding:6px 8px 10px;background:#eef1f5}"),"squat media boxes must match the animation background #eef1f5");
 assert.ok(css.includes("height:190px;background:#eff2f6;overflow:hidden")&&css.includes("margin:1rem 0;background:#eff2f6;border-radius:16px"),"coach portrait boxes must match the portrait background #eff2f6");
+assert.ok(fs.existsSync("static/fitness/gym/index.html"),"Gym Fitness page missing");
+assert.ok(html.includes('title = "Home Fitness"')||html.includes("Home Fitness"),"fitness page must be renamed to Home Fitness");
+assert.ok(js.includes("data-keep-href")||fs.readFileSync("static/fitness/stats/index.html","utf8").includes("data-keep-href"),"fitness subpages must protect their back link from i18n rewrite");
 assert.ok(css.includes(".fitness-demo-media")&&css.includes(".fitness-card-play"),"exercise media and play control styles missing from fitness stylesheet");
 
 assert.equal(catalogue.exercises.length,103,"expected 103 catalogue entries");
