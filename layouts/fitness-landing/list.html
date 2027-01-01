@@ -1,24 +1,39 @@
 <!doctype html>
-<html lang="{{ .Page.Language.Lang | default "en" }}">
+{{ $nl := eq .Page.Language.Lang "nl" }}
+{{ $lang := cond $nl "nl" "en" }}
+<html lang="{{ $lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="{{ .Description | default .Summary | plainify }}">
-  <meta name="theme-color" content="#101d25">
+  <meta name="theme-color" content="#eef1f5">
   <title>{{ .Title }} · vandenboom.icu</title>
-  <link rel="stylesheet" href="/fitness-landing.css">
+  {{ range .AllTranslations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+  {{ end }}<link rel="stylesheet" href="/fitness-landing.css">
 </head>
 <body>
   <main class="fitness-landing">
-    <nav class="fl-nav" aria-label="Main navigation">
-      <a class="fl-brand" href="/">vandenboom<span>.icu</span></a>
+    <nav class="fl-nav" aria-label="{{ cond $nl "Hoofdnavigatie" "Main navigation" }}">
+      <a class="fl-brand" href="{{ "/" | relLangURL }}">vandenboom<span>.icu</span></a>
       <div class="fl-nav-actions">
-        <a class="fl-login" href="/login/">{{ if eq .Page.Language.Lang "nl" }}Inloggen{{ else }}Log in{{ end }}</a>
-        <a class="fl-nav-cta" href="/register/">{{ if eq .Page.Language.Lang "nl" }}Gratis registreren{{ else }}Register free{{ end }}</a>
+        <div class="fl-lang">{{ range .AllTranslations }}<a href="{{ .RelPermalink }}" lang="{{ .Language.Lang }}" data-lang="{{ .Language.Lang }}"{{ if eq .Language.Lang $lang }} aria-current="true"{{ end }}>{{ upper .Language.Lang }}</a>{{ end }}</div>
+        <a class="fl-login" href="/login/?lang={{ $lang }}">{{ cond $nl "Inloggen" "Log in" }}</a>
+        <a class="fl-nav-cta" href="/register/?lang={{ $lang }}">{{ cond $nl "Registreren" "Register" }}</a>
       </div>
     </nav>
     {{ .Content }}
-    <footer class="fl-footer">© {{ now.Year }} vandenboom.icu · {{ if eq .Page.Language.Lang "nl" }}Train op jouw tempo. Volg je vooruitgang.{{ else }}Train at your pace. Track your progress.{{ end }}</footer>
+    <footer class="fl-footer">© {{ now.Year }} vandenboom.icu</footer>
   </main>
+  <script>
+    // The fitness app and sign-in pages read the language from this preference.
+    (() => {
+      const remember = (lang) => {
+        document.cookie = "vdb-language=" + lang + "; Path=/; Max-Age=31536000; SameSite=Lax";
+        try { localStorage.setItem("vdb-language", lang); } catch {}
+      };
+      document.querySelectorAll("a[href^='/fitness/'], a[href^='/login/'], a[href^='/register/'], a[data-lang]").forEach((link) =>
+        link.addEventListener("click", () => remember(link.dataset.lang || "{{ $lang }}")));
+    })();
+  </script>
 </body>
 </html>
