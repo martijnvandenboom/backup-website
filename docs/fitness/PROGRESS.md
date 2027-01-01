@@ -74,3 +74,18 @@ All catalogue exercises other than the IDs listed above. BW013 — Supported rev
 - Record each completed exercise here immediately after its animation file is successfully saved to the branch.
 - Do not mark an animation as committed unless the file is confirmed on `dev/fitness-prototype`.
 - Keep all work on `dev/fitness-prototype`; never modify `main` or Production without explicit approval.
+
+
+## Canonical Fitness Coach image — do not substitute
+
+The user has explicitly confirmed that the **one correct main character image** is the existing repository asset below. This exact file is the visual source of truth for the fitness app:
+
+- **Repository:** `martijnvandenboom/backup-website`
+- **Branch:** `dev/fitness-prototype`
+- **Exact path:** `static/fitness/images/fitness-coach.png`
+- **Git blob SHA at confirmation:** `4a989edb7b79c6d42feef820f07a55e8610843d6`
+- **Raw image URL:** `https://raw.githubusercontent.com/martijnvandenboom/backup-website/dev/fitness-prototype/static/fitness/images/fitness-coach.png`
+
+**Mandatory instruction for all future work:** When asked to show, inspect, reuse, reference, or generate material based on the app's main fitness character, retrieve and use this exact repository image. Do not generate a replacement, use a generic AI fitness woman, infer the reference from a text description, or show an unrelated image. Preserve the same character identity and appearance in every exercise asset and app screen. If the file cannot be retrieved, say so and ask for access or an upload; never silently substitute another character.
+
+This explicit user confirmation supersedes any generic character description or earlier generated substitute. Keep this note in sync if the canonical asset is deliberately changed by the user.
