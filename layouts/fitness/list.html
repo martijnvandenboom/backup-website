@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="{{ .Page.Language | default "en" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <meta name="theme-color" content="#101d25">
+  <title>{{ .Title }} · vandenboom.icu</title>
+  <link rel="stylesheet" href="/fitness/app-shell.css">
+  <link rel="stylesheet" href="/fitness/selection.css">
+</head>
+<body>
+  <main class="fitness-app-shell">
+    <a class="fitness-app-back" href="/" aria-label="Back to website">← vandenboom.icu</a>
+    {{ .Content }}
+  </main>
+  <script type="module" src="/fitness/access.js"></script>
+  <script defer src="/fitness/i18n.js"></script>
+  <script defer src="/fitness/selection.js"></script>
+</body>
+</html>
