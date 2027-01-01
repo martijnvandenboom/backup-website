@@ -63,7 +63,117 @@ function beginTimer(seconds){remaining=seconds;deadline=Date.now()+seconds*1000;
 function showStep(announce=true){if(stepIndex>=steps.length){finish();return}transition=false;const s=steps[stepIndex];beginTimer(s.seconds);if(announce)speak((I.language==="nl"?({"Warm-up":"Warming-up","Main workout":"Hoofdtraining","Cool-down":"Cooling-down"}[s.phase]||s.phase):s.phase)+". "+s.name+". "+s.instruction)}
 function tick(){if(paused)return;remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));paint();if(remaining>0)return;if(transition){transition=false;showStep(true);return}steps[stepIndex].completed=true;completedSeconds+=steps[stepIndex].seconds;stepIndex++;if(stepIndex>=steps.length){finish();return}transition=true;beginTimer(5);speak(tr("Next exercise: ")+steps[stepIndex].name+". "+tr("Get into position")+". "+tr("Starting in a few seconds. Prepare for the next movement."))}
 async function start(){if(!selected.size||mainTarget()<=0||total()!==mainTarget())return;if(!confirm(tr("Start your ")+target()+tr(" minute workout?")+"\n\n"+tr("Warm-up: ")+warmup()+tr(" min")+"\n"+tr("Main workout: ")+mainTarget()+tr(" min")+"\n"+tr("Cool-down: ")+cooldown()+tr(" min")+"\n\n"+tr("The coach will speak the instructions.")))return;steps=makeSteps();stepIndex=0;completedSeconds=0;totalSeconds=steps.reduce((n,s)=>n+s.seconds,0);paused=false;transition=false;finished=false;$("fitness-player").hidden=false;root.querySelectorAll(":scope > *:not(#fitness-player)").forEach(el=>el.hidden=true);$("fitness-player-pause").textContent=tr("Pause");window.scrollTo(0,0);try{if(navigator.wakeLock)wakeLock=await navigator.wakeLock.request("screen")}catch(e){}showStep();clearInterval(interval);interval=setInterval(tick,250)}
-async function finish(){finished=true;const demo=$("fitness-player-image").parentElement.querySelector(".fitness-demo");if(demo)demo.classList.remove("is-playing");clearInterval(interval);if(canSpeak())window.speechSynthesis.cancel();speak(tr("Workout complete. Great work. Take a moment to recover."));$("fitness-player-phase").textContent=tr("Completed");$("fitness-player-phase-count").textContent="";$("fitness-player-step").textContent=tr("SESSION FINISHED");$("fitness-player-name").textContent=tr("Workout complete!");$("fitness-player-instruction").textContent=tr("You completed your planned session.");$("fitness-player-count").textContent="00:00";$("fitness-player-next").textContent="";$("fitness-player-progress").style.width="100%";$("fitness-player-pause").disabled=true;$("fitness-player-skip").disabled=true;if(wakeLock){wakeLock.release();wakeLock=null}try{const token=window.fitnessAuth&&window.fitnessAuth.getToken();if(token){const completed=steps.filter(s=>s.completed===true);const recorded=steps.filter(s=>s.completed===true||s.skipped===true);const exercises=recorded.map(s=>({exercise_id:s.exercise.id,exercise_name:s.exercise.name,duration_minutes:Math.round(s.seconds/60),phase:s.phase==="Warm-up"?"warmup":s.phase==="Main workout"?"main":"cooldown",step_index:steps.indexOf(s),status:s.skipped===true?"skipped":"completed"}));const minutesFor=phase=>Math.round(completed.filter(s=>s.phase===phase).reduce((n,s)=>n+s.seconds,0)/60);const payload={total_minutes:Math.round(completed.reduce((n,s)=>n+s.seconds,0)/60),warmup_minutes:minutesFor("Warm-up"),cooldown_minutes:minutesFor("Cool-down"),exercises};const response=await fetch("/api/fitness/workouts",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json","Accept":"application/json"},credentials:"same-origin",body:JSON.stringify(payload)});if(!response.ok)throw new Error("Workout history save failed: "+response.status)}}catch(error){console.error("[fitness] Failed to save completed workout:",error);$("fitness-player-instruction").textContent=tr("Workout completed, but saving your statistics failed. Please keep this page open and try again.")}}
+async function finish(){
+  finished=true;
+  const demo=$("fitness-player-image").parentElement.querySelector(".fitness-demo");
+  if(demo)demo.classList.remove("is-playing");
+  clearInterval(interval);
+  if(canSpeak())window.speechSynthesis.cancel();
+  speak(tr("Workout complete. Great work. Take a moment to recover."));
+  $("fitness-player-phase").textContent=tr("Completed");
+  $("fitness-player-phase-count").textContent="";
+  $("fitness-player-step").textContent=tr("SESSION FINISHED");
+  $("fitness-player-name").textContent=tr("Workout complete!");
+  $("fitness-player-instruction").textContent="Workout finished. Saving session details…";
+  $("fitness-player-count").textContent="00:00";
+  $("fitness-player-next").textContent="";
+  $("fitness-player-progress").style.width="100%";
+  $("fitness-player-pause").disabled=true;
+  $("fitness-player-skip").disabled=true;
+  if(wakeLock){wakeLock.release();wakeLock=null}
+
+  const completed=steps.filter(s=>s.completed===true);
+  const skipped=steps.filter(s=>s.skipped===true);
+  const recorded=steps.filter(s=>s.completed===true||s.skipped===true);
+  const exercises=recorded.map(s=>({
+    exercise_id:s.exercise.id,
+    exercise_name:s.exercise.name,
+    duration_minutes:Math.round(s.seconds/60),
+    phase:s.phase==="Warm-up"?"warmup":s.phase==="Main workout"?"main":"cooldown",
+    step_index:steps.indexOf(s),
+    status:s.skipped===true?"skipped":"completed"
+  }));
+  const minutesFor=phase=>Math.round(completed.filter(s=>s.phase===phase).reduce((n,s)=>n+s.seconds,0)/60);
+  const payload={
+    total_minutes:Math.round(completed.reduce((n,s)=>n+s.seconds,0)/60),
+    warmup_minutes:minutesFor("Warm-up"),
+    cooldown_minutes:minutesFor("Cool-down"),
+    exercises
+  };
+  const diagnostics={
+    timestamp:new Date().toISOString(),
+    page:location.href,
+    source:"static/fitness/selection.js",
+    functionName:"finish",
+    plannedSteps:steps.length,
+    completedSteps:completed.length,
+    skippedSteps:skipped.length,
+    exerciseRows:exercises.length,
+    statusByExercise:exercises.map(e=>({exercise_id:e.exercise_id,name:e.exercise_name,status:e.status,step_index:e.step_index}))
+  };
+  console.group("[fitness] Workout save diagnostics");
+  console.info("Source location: static/fitness/selection.js — finish() (see stack below)");
+  console.info("Session summary",diagnostics);
+  console.debug("POST payload",payload);
+  console.debug("Diagnostic call-site stack",new Error("Workout save call site").stack);
+  try{
+    if(!window.fitnessAuth)throw new Error("window.fitnessAuth is missing (static/fitness/access.js)");
+    console.info("Requesting fresh Firebase ID token");
+    const token=await window.fitnessAuth.getFreshToken();
+    if(!token)throw new Error("Firebase returned no ID token. Check sign-in state and email verification in static/fitness/access.js.");
+    console.info("Sending request",{
+      method:"POST",
+      endpoint:"/api/fitness/workouts",
+      source:"static/fitness/selection.js",
+      exerciseRows:payload.exercises.length
+    });
+    const response=await fetch("/api/fitness/workouts",{
+      method:"POST",
+      headers:{Authorization:"Bearer "+token,"Content-Type":"application/json","Accept":"application/json"},
+      credentials:"same-origin",
+      cache:"no-store",
+      body:JSON.stringify(payload)
+    });
+    const responseText=await response.text();
+    let responseBody;
+    try{responseBody=responseText?JSON.parse(responseText):null}
+    catch(parseError){responseBody={raw:responseText.slice(0,4000),parseError:parseError.message}}
+    console.info("API response",{
+      status:response.status,
+      statusText:response.statusText,
+      ok:response.ok,
+      responseBody,
+      endpoint:"/api/fitness/workouts"
+    });
+    if(!response.ok){
+      const error=new Error("POST /api/fitness/workouts failed: HTTP "+response.status+" "+response.statusText);
+      error.responseBody=responseBody;
+      throw error;
+    }
+    console.info("Workout save confirmed",{
+      workoutId:responseBody?.workoutId||responseBody?.id||null,
+      completed:completed.length,
+      skipped:skipped.length
+    });
+    $("fitness-player-instruction").textContent="Saved successfully: "+completed.length+" completed, "+skipped.length+" skipped.";
+    window.dispatchEvent(new CustomEvent("fitness-workout-saved",{detail:{workoutId:responseBody?.workoutId||responseBody?.id||null,completed:completed.length,skipped:skipped.length}}));
+  }catch(error){
+    console.error("[fitness] WORKOUT SAVE FAILED",{
+      message:error?.message||String(error),
+      name:error?.name,
+      stack:error?.stack,
+      responseBody:error?.responseBody||null,
+      source:"static/fitness/selection.js",
+      functionName:"finish",
+      timestamp:new Date().toISOString(),
+      session:diagnostics
+    });
+    $("fitness-player-instruction").textContent="Workout finished, but saving failed: "+(error?.message||"Unknown error")+". Open the browser console for the exact file and line number.";
+    $("fitness-player-instruction").setAttribute("role","alert");
+  }finally{
+    console.groupEnd();
+  }
+}
 function stop(){clearInterval(interval);paused=false;transition=false;finished=false;if(canSpeak())window.speechSynthesis.cancel();if(wakeLock){wakeLock.release();wakeLock=null}$("fitness-player").hidden=true;root.querySelectorAll(":scope > *:not(#fitness-player)").forEach(el=>el.hidden=false);$("fitness-player-pause").disabled=false;$("fitness-player-skip").disabled=false;$("fitness-player-pause").textContent=tr("Pause")}
 level.addEventListener("change",()=>{category="All";renderCats();render()});search.addEventListener("input",render);duration.addEventListener("change",()=>{warmupDuration.value=String(recommendedPart());normaliseWarmup();distribute();renderPlan()});warmupDuration.addEventListener("change",()=>{distribute();renderPlan()});
 $("fitness-recommend").addEventListener("click",()=>{const pool=exercises.filter(e=>e.level===level.value),chosen=[];["Push","Squat","Hip","Core","Cardio"].forEach(m=>{const e=pool.find(x=>x.movement===m&&!chosen.includes(x));if(e)chosen.push(e)});pool.forEach(e=>{if(chosen.length<Math.min(5,Math.max(1,Math.floor(mainTarget()/3)))&&!chosen.includes(e))chosen.push(e)});selected=new Set(chosen.map(e=>e.id));distribute();render()});
