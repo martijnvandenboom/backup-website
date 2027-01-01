@@ -20,4 +20,16 @@
 .fitness-stats-ex-name{font-size:.8rem;font-weight:650;color:#17212b}
 .fitness-stats-ex-phase{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:#176b59}
 .fitness-stats-ex-min{font-size:.75rem;color:#647381}
-@media(max-width:560px){.fitness-stats-header h1{font-size:2rem}.fitness-stats-section{padding:0 .75rem}.fitness-stats-workout-head{padding:.75rem 1rem}.fitness-stats-ex-list{padding:.75rem 1rem;grid-template-columns:1fr}}
+@media(max-width:560px){.fitness-stats-header h1{font-size:2rem}.fitness-stats-section{padding:0 .75rem}.fitness-stats-workout-head{padding:.75rem 1rem}.fitness-stats-ex-list{padding:.75rem 1rem;grid-template-columns:1fr}.fitness-stats-preview{padding:1rem}.fitness-stats-preview-list{grid-template-columns:1fr}}
+.fitness-stats-preview{margin:2rem 0;padding:1.5rem;background:#fff;border:1px solid var(--fit-line);border-radius:15px}
+.fitness-stats-preview-card{border:1px solid var(--fit-line);border-radius:12px;overflow:hidden}
+.fitness-stats-preview-head{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.25rem;background:#f4faf7;border-bottom:1px solid var(--fit-line)}
+.fitness-stats-preview-date{font-size:.85rem;color:var(--fit-muted)}
+.fitness-stats-preview-total{font-size:.9rem;font-weight:700;color:var(--fit-accent)}
+.fitness-stats-preview-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.5rem;padding:1rem 1.25rem}
+.fitness-stats-preview-list li{display:flex;flex-direction:column;gap:.15rem;padding:.55rem .75rem;background:#f5f7f8;border-radius:10px}
+.fitness-stats-preview-name{font-size:.8rem;font-weight:650;color:#17212b}
+.fitness-stats-preview-phase{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:#176b59}
+.fitness-stats-preview-min{font-size:.75rem;color:#647381}
+.fitness-stats-preview-note{padding:1rem 1.25rem;color:var(--fit-muted);font-size:.9rem}
+.fitness-stats-preview-note p{margin:0}
