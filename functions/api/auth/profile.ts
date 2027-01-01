@@ -88,6 +88,7 @@ const EDITABLE_PROFILE_FIELDS: Record<string, { column: string; maxLength: numbe
   country: { column: "country", maxLength: 100 },
   address: { column: "address", maxLength: 250 },
   birthDate: { column: "birth_date", maxLength: 10 },
+  preferredLanguage: { column: "preferred_language", maxLength: 2 },
 };
 
 export const onRequestPatch: PagesFunction<AuthEnv> = async ({ request, env }) => {
@@ -128,6 +129,9 @@ export const onRequestPatch: PagesFunction<AuthEnv> = async ({ request, env }) =
     const value = typeof rawValue === "string" ? rawValue.trim() : null;
     if (value !== null && value.length > field.maxLength) {
       return json({ error: "A profile setting is too long" }, 400);
+    }
+    if (key === "preferredLanguage" && value !== null && value !== "en" && value !== "nl") {
+      return json({ error: "Preferred language must be en or nl" }, 400);
     }
     if (key === "birthDate" && value !== null) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return json({ error: "Birth date must use YYYY-MM-DD" }, 400);
