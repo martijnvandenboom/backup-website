@@ -1,6 +1,6 @@
-import { json, type AuthEnv } from "../../../lib/auth";
-import { verifiedFirebaseIdentity } from "../../../lib/firebase";
-import { randomToken, sha256 } from "../../../lib/auth";
+import { json, type AuthEnv } from "../../lib/auth";
+import { verifiedFirebaseIdentity } from "../../lib/firebase";
+import { randomToken, sha256 } from "../../lib/auth";
 
 function requireIdentity(request: Request, env: AuthEnv) {
   return verifiedFirebaseIdentity(request, env);
