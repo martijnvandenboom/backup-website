@@ -1,0 +1,53 @@
+{{ define "main" }}
+<section class="section is-fullheight">
+  <style>
+    .archive-fitness-link {
+      display: inline-block;
+      margin: 0 0 1.6rem;
+      padding: .35rem 0;
+      color: #43856b;
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(67, 133, 107, .28);
+      transition: color .2s ease, border-color .2s ease;
+    }
+    .archive-fitness-link:hover,
+    .archive-fitness-link:focus {
+      color: #285d48;
+      border-bottom-color: currentColor;
+    }
+  </style>
+  <a class="archive-fitness-link" href="{{ "fitness-apps/" | relLangURL }}">Fitness Apps</a>
+  {{ $type := .Type }}
+  {{ $.Scratch.Set "count" 1 }}
+
+    {{ range (.Site.RegularPages.GroupByDate "2006") }}
+      {{ if and (gt .Key 1) (gt (where .Pages "Type" $type) 0) }}
+
+        {{ range (where .Pages "Type" $type) }}
+          {{ if (eq ($.Scratch.Get "count") 1) }}
+            {{ $.Scratch.Set "count" 0 }}
+            <h1 class="title is-4 has-text-weight-normal">{{ .Date.Format "2006" }}</h1>
+          {{ end }}
+        {{ end }}
+
+        {{ $.Scratch.Set "count" 1 }}
+
+          <ul class="article__list">
+          {{ range (where .Pages "Type" $type) }}
+            {{ if (ne .Params.hidden true) }}
+              <li>
+                <a class="is-block" href="{{ .RelPermalink }}">
+                  <span class="has-text-grey-dark">{{ .Date.Format "02 Jan" }}</span> — {{ .Title }}
+                </a>
+              </li>
+            {{ end }}
+          {{ end }}
+          </ul>
+
+    {{ end }}
+  {{ end }}
+</section>
+{{ end }}
