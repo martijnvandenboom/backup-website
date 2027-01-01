@@ -87,19 +87,25 @@
           cooldown: "Cool-down"
         })[exercise.phase] || exercise.phase || "Workout";
         const minutes = Number(exercise.duration_minutes);
-        return `<li>
+        const skipped = exercise.status === "skipped";
+        const stateLabel = skipped ? "Skipped" : "Completed";
+        return `<li class="${skipped ? "is-skipped" : "is-completed"}">
           <span class="fitness-stats-ex-name">${escapeHtml(exercise.exercise_name)}</span>
           <span class="fitness-stats-ex-phase">${escapeHtml(phase)}</span>
-          <span class="fitness-stats-ex-min">${Number.isFinite(minutes) ? minutes : 0} min</span>
+          <span class="fitness-stats-ex-status">${stateLabel}</span>
+          <span class="fitness-stats-ex-min">${Number.isFinite(minutes) ? minutes : 0} min planned</span>
         </li>`;
       }).join("");
       const total = Number(workout.total_minutes);
+      const detailsHtml = exercises.length
+        ? `<ul class="fitness-stats-ex-list">${exerciseHtml}</ul>`
+        : `<p class="fitness-stats-no-exercises">Exercise details were not saved for this session.</p>`;
       return `<article class="fitness-stats-workout">
         <div class="fitness-stats-workout-head">
           <span class="fitness-stats-workout-date">${dateText} ${timeText}</span>
           <span class="fitness-stats-workout-total">${Number.isFinite(total) ? total : 0} min total</span>
         </div>
-        <ul class="fitness-stats-ex-list">${exerciseHtml}</ul>
+        ${detailsHtml}
       </article>`;
     }).join("");
   };

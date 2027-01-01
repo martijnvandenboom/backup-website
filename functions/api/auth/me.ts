@@ -12,7 +12,7 @@ export const onRequestGet: PagesFunction<AuthEnv> = async ({ request, env }) => 
   if (!identity.emailVerified) return json({ authenticated: false, error: "Verify your email address first" }, 403);
 
   const user = await env.DB.prepare(
-    "SELECT id,email,role,status,first_name,last_name,display_name,phone,country,address,birth_date FROM users WHERE firebase_uid=? LIMIT 1"
+    "SELECT id,email,role,status,first_name,last_name,display_name,phone,country,address,birth_date,preferred_language FROM users WHERE firebase_uid=? LIMIT 1"
   ).bind(identity.uid).first<{
     id: string;
     email: string;
@@ -25,6 +25,7 @@ export const onRequestGet: PagesFunction<AuthEnv> = async ({ request, env }) => 
     country: string | null;
     address: string | null;
     birth_date: string | null;
+    preferred_language: string | null;
   }>();
 
   if (!user || user.status !== "active") {
@@ -45,6 +46,7 @@ export const onRequestGet: PagesFunction<AuthEnv> = async ({ request, env }) => 
         country: user.country,
         address: user.address,
         birthDate: user.birth_date,
+        preferredLanguage: user.preferred_language,
       },
     },
   });

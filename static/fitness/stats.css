@@ -27,3 +27,11 @@
 .fitness-stats-back{margin:1.25rem 0 0}
 .fitness-stats-back a{color:#315d55;font-weight:650;text-decoration:none}
 .fitness-stats-back a:hover{text-decoration:underline}
+
+.fitness-stats-no-exercises{margin:0;padding:1rem 1.25rem;color:#52616d;font-size:.9rem;line-height:1.5;background:#f7f9fa}
+
+.fitness-stats-ex-list li.is-skipped{opacity:.78;background:#fff8ed}
+.fitness-stats-ex-status{display:inline-flex;align-items:center;font-size:.78rem;font-weight:700;color:#176b4b}
+.fitness-stats-ex-list li.is-skipped .fitness-stats-ex-status{color:#9a5a12}
+.fitness-stats-ex-list li.is-skipped .fitness-stats-ex-status::before{content:"";display:inline-block;width:.4rem;height:.4rem;margin-right:.4rem;border-radius:50%;background:currentColor}
+.fitness-stats-ex-list li.is-completed .fitness-stats-ex-status::before{content:"";display:inline-block;width:.4rem;height:.4rem;margin-right:.4rem;border-radius:50%;background:currentColor}
