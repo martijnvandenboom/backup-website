@@ -1,8 +1,8 @@
 +++
-title = "Gratis fitness-apps"
-meta_title = "Gratis fitness-apps voor workouts en voortgang | Van den Boom"
-description = "Ontdek gratis fitness-apps om je eigen workouts samen te stellen, thuis te trainen en je persoonlijke voortgang bij te houden."
-summary = "Gratis workouts samenstellen, thuis trainen en je persoonlijke voortgang volgen."
+title = "Fitness Apps"
+meta_title = "Fitness Apps voor workouts en voortgang | Van den Boom"
+description = "Ontdek Fitness Apps om je eigen workouts samen te stellen, thuis te trainen en je persoonlijke voortgang bij te houden."
+summary = "Workouts samenstellen, thuis trainen en je persoonlijke voortgang volgen."
 author = "van den Boom"
 date = "2027-01-01"
 weight = 9
