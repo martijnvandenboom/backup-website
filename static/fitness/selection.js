@@ -172,9 +172,14 @@ async function finish(){
     $("fitness-player-instruction").setAttribute("role","alert");
   }finally{
     console.groupEnd();
+    $("fitness-player-pause").hidden=true;
+    $("fitness-player-skip").hidden=true;
+    $("fitness-player-finish").hidden=false;
+    $("fitness-player-finish").focus();
   }
 }
 function stop(){clearInterval(interval);paused=false;transition=false;finished=false;if(canSpeak())window.speechSynthesis.cancel();if(wakeLock){wakeLock.release();wakeLock=null}$("fitness-player").hidden=true;root.querySelectorAll(":scope > *:not(#fitness-player)").forEach(el=>el.hidden=false);$("fitness-player-pause").disabled=false;$("fitness-player-skip").disabled=false;$("fitness-player-pause").textContent=tr("Pause")}
+$("fitness-player-finish").addEventListener("click",()=>{window.location.assign("/fitness/")});
 level.addEventListener("change",()=>{category="All";renderCats();render()});search.addEventListener("input",render);duration.addEventListener("change",()=>{warmupDuration.value=String(recommendedPart());normaliseWarmup();distribute();renderPlan()});warmupDuration.addEventListener("change",()=>{distribute();renderPlan()});
 $("fitness-recommend").addEventListener("click",()=>{const pool=exercises.filter(e=>e.level===level.value),chosen=[];["Push","Squat","Hip","Core","Cardio"].forEach(m=>{const e=pool.find(x=>x.movement===m&&!chosen.includes(x));if(e)chosen.push(e)});pool.forEach(e=>{if(chosen.length<Math.min(5,Math.max(1,Math.floor(mainTarget()/3)))&&!chosen.includes(e))chosen.push(e)});selected=new Set(chosen.map(e=>e.id));distribute();render()});
 $("fitness-clear").addEventListener("click",()=>{selected.clear();durations={};render()});$("fitness-start").addEventListener("click",start);$("fitness-exit").addEventListener("click",stop);
