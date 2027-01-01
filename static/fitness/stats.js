@@ -94,12 +94,15 @@
         </li>`;
       }).join("");
       const total = Number(workout.total_minutes);
+      const detailsHtml = exercises.length
+        ? `<ul class="fitness-stats-ex-list">${exerciseHtml}</ul>`
+        : `<p class="fitness-stats-no-exercises">Exercise details were not saved for this session.</p>`;
       return `<article class="fitness-stats-workout">
         <div class="fitness-stats-workout-head">
           <span class="fitness-stats-workout-date">${dateText} ${timeText}</span>
           <span class="fitness-stats-workout-total">${Number.isFinite(total) ? total : 0} min total</span>
         </div>
-        <ul class="fitness-stats-ex-list">${exerciseHtml}</ul>
+        ${detailsHtml}
       </article>`;
     }).join("");
   };
