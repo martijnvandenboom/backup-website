@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="{{ .Page.Language.Lang | default "en" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="{{ .Description | default .Summary | plainify }}">
+  <meta name="theme-color" content="#101d25">
+  <title>{{ .Title }} · vandenboom.icu</title>
+  <link rel="stylesheet" href="/fitness-landing.css">
+</head>
+<body>
+  <main class="fitness-landing">
+    <nav class="fl-nav" aria-label="Main navigation">
+      <a class="fl-brand" href="/">vandenboom<span>.icu</span></a>
+      <div class="fl-nav-actions">
+        <a class="fl-login" href="/login/">{{ if eq .Page.Language.Lang "nl" }}Inloggen{{ else }}Log in{{ end }}</a>
+        <a class="fl-nav-cta" href="/register/">{{ if eq .Page.Language.Lang "nl" }}Gratis registreren{{ else }}Register free{{ end }}</a>
+      </div>
+    </nav>
+    {{ .Content }}
+    <footer class="fl-footer">© {{ now.Year }} vandenboom.icu · {{ if eq .Page.Language.Lang "nl" }}Train op jouw tempo. Volg je vooruitgang.{{ else }}Train at your pace. Track your progress.{{ end }}</footer>
+  </main>
+</body>
+</html>
