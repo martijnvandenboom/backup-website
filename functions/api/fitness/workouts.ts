@@ -42,7 +42,7 @@ export const onRequestGet: PagesFunction<AuthEnv> = async ({ request, env }) => 
   const result = [];
   for (const w of workouts.results) {
     const exercises = await env.DB.prepare(
-      `SELECT exercise_id, exercise_name, duration_minutes, phase, step_index
+      `SELECT exercise_id, exercise_name, duration_minutes, phase, step_index, status
        FROM fitness_workout_exercises
        WHERE workout_id = ?
        ORDER BY step_index`
@@ -52,6 +52,7 @@ export const onRequestGet: PagesFunction<AuthEnv> = async ({ request, env }) => 
       duration_minutes: number;
       phase: string;
       step_index: number;
+      status: string;
     }>();
 
     result.push({
@@ -66,6 +67,7 @@ export const onRequestGet: PagesFunction<AuthEnv> = async ({ request, env }) => 
         duration_minutes: e.duration_minutes,
         phase: e.phase,
         step_index: e.step_index,
+        status: e.status,
       })),
     });
   }
@@ -96,6 +98,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
       duration_minutes: number;
       phase: string;
       step_index: number;
+      status: string;
     }>;
   };
   try {
@@ -126,6 +129,7 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
       typeof ex.exercise_name !== "string" || !ex.exercise_name ||
       !Number.isInteger(ex.duration_minutes) || ex.duration_minutes < 0 ||
       !["warmup", "main", "cooldown"].includes(ex.phase) ||
+      !["completed", "skipped"].includes(ex.status) ||
       !Number.isInteger(ex.step_index) || ex.step_index !== index
     )
   ) {
@@ -141,9 +145,9 @@ export const onRequestPost: PagesFunction<AuthEnv> = async ({ request, env }) =>
          VALUES (?, ?, ?, ?, ?, ?, ?)`
       ).bind(workoutId, userId, body.total_minutes, body.warmup_minutes, body.cooldown_minutes, now, now),
       ...body.exercises.map(ex => env.DB.prepare(
-        `INSERT INTO fitness_workout_exercises (id, workout_id, exercise_id, exercise_name, duration_minutes, phase, step_index, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
-      ).bind(randomToken(12), workoutId, ex.exercise_id, ex.exercise_name, ex.duration_minutes, ex.phase, ex.step_index, now)),
+        `INSERT INTO fitness_workout_exercises (id, workout_id, exercise_id, exercise_name, duration_minutes, phase, step_index, status, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      ).bind(randomToken(12), workoutId, ex.exercise_id, ex.exercise_name, ex.duration_minutes, ex.phase, ex.step_index, ex.status, now)),
     ];
     await env.DB.batch(statements);
   } catch (e) {
