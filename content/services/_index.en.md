@@ -10,9 +10,3 @@ comments = false
   changefreq = "monthly"
   priority = 0.8
 +++
-
-## Fitness apps — train for free and track your progress
-
-Explore Van den Boom's free fitness apps. Create your own workouts, train at home and follow your personal progress. Registration on the website is free.
-
-[Discover the fitness apps](/fitness-apps/)
