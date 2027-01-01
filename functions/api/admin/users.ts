@@ -1,20 +1,20 @@
 import { json } from "../../lib/auth";
 import { firebaseAdminDeleteUser, requireAdmin, type AdminEnv } from "../../lib/admin";
 
-type UserRow={id:string;firebase_uid:string|null;email:string;status:string;role:string;first_name:string|null;last_name:string|null;display_name:string|null;email_verified_at:number|null;created_at:number;updated_at:number;last_login_at:number|null};
+type UserRow={id:string;firebase_uid:string|null;email:string;status:string;role:string;first_name:string|null;last_name:string|null;display_name:string|null;email_verified_at:number|null;created_at:number;updated_at:number;last_login_at:number|null;support_vote:string|null;support_vote_at:number|null};
 
 export const onRequestGet: PagesFunction<AdminEnv> = async ({request,env}) => {
   const access=await requireAdmin(request,env); if(access instanceof Response)return access;
   const url=new URL(request.url), q=(url.searchParams.get("q")??"").trim().slice(0,100), status=url.searchParams.get("status")??"all";
   const page=Math.max(1,Math.min(10000,Number(url.searchParams.get("page")??1)||1)), limit=50, offset=(page-1)*limit;
   try {
-    const stats=await env.DB.prepare("SELECT COUNT(*) AS total,SUM(status='active') AS active,SUM(status='pending') AS pending,SUM(status='suspended') AS suspended,SUM(email_verified_at IS NOT NULL) AS verified, SUM(last_login_at IS NULL) AS neverLoggedIn FROM users").first<Record<string,number|null>>();
+    const stats=await env.DB.prepare("SELECT COUNT(*) AS total,SUM(status='active') AS active,SUM(status='pending') AS pending,SUM(status='suspended') AS suspended,SUM(email_verified_at IS NOT NULL) AS verified, SUM(last_login_at IS NULL) AS neverLoggedIn, (SELECT COUNT(*) FROM fitness_votes WHERE vote='yes') AS supportYes, (SELECT COUNT(*) FROM fitness_votes WHERE vote='no') AS supportNo FROM users").first<Record<string,number|null>>();
     const where:string[]=[]; const values:(string|number)[]=[];
     if(["active","pending","suspended"].includes(status)){where.push("status=?");values.push(status);}
     if(q){where.push("(email LIKE ? OR COALESCE(display_name,'') LIKE ? OR COALESCE(first_name,'') LIKE ? OR COALESCE(last_name,'') LIKE ?)");const needle="%"+q+"%";values.push(needle,needle,needle,needle);}
     const clause=where.length?" WHERE "+where.join(" AND "):"";
     const count=await env.DB.prepare("SELECT COUNT(*) AS total FROM users"+clause).bind(...values).first<{total:number}>();
-    const result=await env.DB.prepare("SELECT id,firebase_uid,email,status,role,first_name,last_name,display_name,email_verified_at,created_at,updated_at,last_login_at FROM users"+clause+" ORDER BY created_at DESC LIMIT ? OFFSET ?").bind(...values,limit,offset).all<UserRow>();
+    const result=await env.DB.prepare("SELECT users.id,users.firebase_uid,users.email,users.status,users.role,users.first_name,users.last_name,users.display_name,users.email_verified_at,users.created_at,users.updated_at,users.last_login_at,v.vote AS support_vote,v.updated_at AS support_vote_at FROM users LEFT JOIN fitness_votes v ON v.user_id=users.id"+clause+" ORDER BY users.created_at DESC LIMIT ? OFFSET ?").bind(...values,limit,offset).all<UserRow>();
     return json({stats:stats??{},users:result.results??[],page,limit,total:count?.total??0,deletionAvailable:!!(env.FIREBASE_ADMIN_CLIENT_EMAIL&&env.FIREBASE_ADMIN_PRIVATE_KEY&&env.FIREBASE_PROJECT_ID)});
   } catch { return json({error:"Unable to read user statistics"},503); }
 };
